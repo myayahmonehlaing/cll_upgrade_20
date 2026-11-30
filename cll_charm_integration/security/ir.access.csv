@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_charm_oauth_token_manager,charm.oauth.token.manager,model_charm_oauth_token,cll_charm_integration.group_charm_admin,crud,
+access_charm_webhook_log_user,charm.webhook.log.user,model_charm_webhook_log,cll_charm_integration.group_charm_user,ru,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_charm_webhook_log_admin,charm.webhook.log.admin,model_charm_webhook_log,cll_charm_integration.group_charm_admin,crud,
+access_charm_credit_note_wizard,charm.credit.note.wizard,model_charm_credit_note_wizard,cll_charm_integration.group_charm_admin,crud,

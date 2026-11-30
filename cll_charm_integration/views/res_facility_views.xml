@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_facility_form_inherit" model="ir.ui.view">
+        <field name="name">res.facility.form.inherit</field>
+        <field name="model">res.facility</field>
+        <field name="inherit_id" ref="cll_facility_prefix.res_facility_view_form"/>
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field name="is_sync"/>
+                <!-- <field name="charm_facility_id" invisible="not is_sync"/> -->
+                <div class="alert alert-warning" invisible="is_sync">
+                    <i class="fa fa-exclamation-triangle" style="color: #f39c12;"/>
+                    <strong>Note:</strong>
+                        This facility will not receive CharmHealth webhook data
+                        unless sync is enabled.
+                </div>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_res_facility_list_inherit" model="ir.ui.view">
+        <field name="name">res.facility.list.inherit</field>
+        <field name="model">res.facility</field>
+        <field name="inherit_id" ref="cll_facility_prefix.res_facility_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="code" position="after">
+                <field name="is_sync" widget="boolean_toogle"/>
+            </field>
+        </field>
+    </record>
+</odoo>
