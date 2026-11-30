@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+        <record id="view_quotation_tree_inherit_sale_import" model="ir.ui.view">
+            <field name="name">sale.order.tree.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_quotation_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//list" position="inside">
+                    <field name="date_order" string="Order Date" widget="date" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_order_form_inherit_sale_import" model="ir.ui.view">
+            <field name="name">sale.order.form.view.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <!-- <xpath expr="//page[@name='order_lines']/field[@name='order_line']/list[1]/field[@name='price_unit']" position="after">
+                    <field name="ehr_discount" optional="1" />
+                </xpath> -->
+                <field name="date_order" position="attributes">
+                    <attribute name="groups"></attribute>
+                </field>
+                <xpath expr="//group[@name='order_details']/div[@class='o_td_label'][1]" position="attributes">
+                    <!-- Replace with empty or another element -->
+                    <attribute name="groups"></attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
