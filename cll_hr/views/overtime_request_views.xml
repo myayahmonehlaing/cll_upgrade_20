@@ -1,0 +1,97 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <record id="view_overtime_request_search" model="ir.ui.view">
+        <field name="name">overtime.request.search</field>
+        <field name="model">overtime.request</field>
+        <field name="arch" type="xml">
+            <search string="Overtime Requests">
+                <field name="employee_id" string="Employee" filter_domain="[('employee_id', 'ilike', self)]"/>
+                <group>
+                    <filter string="Status" name="state" domain="" context="{'group_by':'state'}"/>
+                    <filter string="Date" name="duty_from_dt" domain="" context="{'group_by':'duty_from_dt'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_overtime_request_tree">
+      <field name="name">overtime.request.tree</field>
+      <field name="model">overtime.request</field>
+      <field name="arch" type="xml">
+        <list  duplicate="false" edit="false"
+        decoration-info="state == 'confirm'"
+              decoration-success="state == 'approve'"
+              decoration-danger="state == 'refuse'"
+              decoration-warning="state =='approve1'"
+              decoration-muted="state == 'cancel'">
+          <field name="employee_fingerprint"/>
+          <field name="employee_id"/>
+          <field name="duty_from_dt" />
+          <field name="duty_to_dt" />
+          <field name="from_time_dt" />
+          <field name="to_time_dt" />
+          <field name="duration_float" widget="float_time"/>
+          <field name="state" widget="badge" decoration-info="state == 'confirm'" decoration-warning="state == 'approve1'" decoration-success="state == 'approve'" decoration-danger="state == 'refuse'"
+          decoration-muted="state == 'cancel'"/>
+          <field name="description" optional="False"/>
+          <field name="remark" optional="False"/>
+          <!-- <button type="object" name="action_approve" invisible="state != 'confirm'" string="Approve" class="oe_highlight"/>
+          <button type="object" name="action_validate" invisible=" state != 'approve1'" string="Validate" class="oe_highlight"/>
+          <button type="object" name="action_refuse" invisible="state != 'confirm'" string="Refuse"/> -->
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_overtime_request_form">
+      <field name="name">overtime.request.form</field>
+      <field name="model">overtime.request</field>
+      <field name="arch" type="xml">
+        <form duplicate="false">
+          <header>
+            <field name="can_approve" invisible="1"/>
+            <field name="first_approve" invisible="1"/>
+            <button type="object" name="action_approve" invisible=" state != 'confirm' or not first_approve" string="Approve" class="oe_highlight"/>
+            <button type="object" name="action_validate" invisible=" state != 'approve1' or not can_approve" string="Validate" class="oe_highlight"/>
+            <button type="object" name="action_refuse" invisible=" state in ('refuse', 'cancel') or not can_approve" string="Refuse"/>
+            <button type="object" name="action_refuse" invisible=" state != 'confirm' or not first_approve or can_approve" string="Refuse"/>
+            <field name="state" widget="statusbar"/>
+          </header>
+          <sheet>
+            <group name="col_left">
+              <field name="employee_fingerprint" />
+              <field name="employee_id" required="True"/>
+              <field name="duty_from_dt" class="oe_inline" required="True"/>
+              <field name="duty_to_dt" class="oe_inline" required="True"/>
+              <field name="from_time_dt" class="oe_inline" required="True"/>
+              <field name="to_time_dt" class="oe_inline" required="True"/>
+              <field name="duration_float" class="oe_inline" widget="float_time" readonly="1"/>
+              <field name="description" placeholder="Add a description..." widget="text"/>
+              <field name="remark" placeholder="Add a Remark..." widget="text" invisible="state != 'refuse'"/>
+            </group>
+          </sheet>
+          <chatter/>
+        </form>
+      </field>
+    </record>
+
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="action_overtime_request">
+      <field name="name">Overtime Request</field>
+      <field name="res_model">overtime.request</field>
+      <field name="search_view_id" ref="view_overtime_request_search"/>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Top menu item -->
+
+    <!-- <menuitem name="CLL Requests" id="menu_cll_overtime" parent="hr_attendance.menu_hr_attendance_root" sequence="11"/> -->
+
+    <!-- menu categories -->
+
+    <menuitem name="Overtime Requests" id="menu_cll_overtime_request" parent="menu_hr_attendance_attendances" action="action_overtime_request" sequence="21"/>
+
+  </data>
+</odoo>

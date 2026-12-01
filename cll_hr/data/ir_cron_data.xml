@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!--The daily function late_check_in_records verifies whether employees are tardy.-->
+        <record forcecreate="True" id="ir_cron_late_check_in" model="ir.cron">
+            <field name="name">Attendance: Late Check-in</field>
+            <field name="model_id" ref="model_hr_attendance"/>
+            <field name="state">code</field>
+            <field name="code">model.late_check_in_records()</field>
+            <field name="user_id" ref="base.user_root" />
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+
+        </record>
+
+<!--        <record forcecreate="True" id="ir_leave_allocation" model="ir.cron">-->
+<!--            <field name="name">Employee: Leave allocation alert</field>-->
+<!--            <field name="model_id" ref="model_hr_contract"/>-->
+<!--            <field name="state">code</field>-->
+<!--            <field name="code">model.cron_leave_allocation()</field>-->
+<!--            <field name="user_id" ref="base.user_root" />-->
+<!--            <field name="interval_number">1</field>-->
+<!--            <field name="interval_type">days</field>-->
+<!--          -->
+<!--        </record>-->
+
+        <record id="ir_cron_confirm_probation_employee" model="ir.cron">
+            <field name="name">Confirm Probation Employees</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_confirm_probation_employee()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

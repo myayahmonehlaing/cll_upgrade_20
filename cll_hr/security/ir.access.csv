@@ -1,0 +1,61 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_late_check_in_manager,access.hr.late.check.in.manager,hr.late.check.in,hr.group_hr_manager,rud
+access_hr_late_check_in_officer,access.hr.late.check.in.officer,hr.late.check.in,hr.group_hr_user,ru
+access_hr_late_check_in_user,access.hr.late.check.in.user,hr.late.check.in,base.group_user,r
+access_hr_job_grade,access.hr.job.grade,hr.job.grade,base.group_user,crud
+access_hr_attendance_status_user,hr.attendance.type.user,hr.attendance.type,hr_attendance.group_hr_attendance_own_reader,r
+access_hr_attendance_status_employee,hr.attendance.type.employee,hr.attendance.type,hr_attendance.group_hr_attendance_manager,crud
+access_hr_attendance_request_user_own,hr.attendance.request.user.own,hr.attendance.request,hr_attendance.group_hr_attendance_own_reader,r
+access_hr_attendance_request_employee,hr.attendance.request.employee,hr.attendance.request,hr_attendance.group_hr_attendance_manager,crud
+access_duty_swap_user,duty.swap.user,duty.swap,hr_attendance.group_hr_attendance_own_reader,r
+access_duty_swap_employee,duty.swap.employee,duty.swap,hr_attendance.group_hr_attendance_manager,crud
+access_overtime_request_user,overtime.request.user,overtime.request,hr_attendance.group_hr_attendance_own_reader,r
+access_overtime_request_employee,overtime.request.employee,overtime.request,hr_attendance.group_hr_attendance_manager,crud
+access_late_checkin_refuse_wizard,access_late_checkin_refuse_wizard,late.checkin.refuse.wizard,hr_attendance.group_hr_attendance_manager,crud
+access_hr_attendance_request_user,hr.attendance.request.user,hr.attendance.request,group_hr_attendance_user,cru
+access_hr_attendance_request_hr,hr.attendance.request.hr,hr.attendance.request,group_hr_attendance_hr_manager,cru
+access_hr_overtime_request_user,hr.overtime.request.user,overtime.request,group_hr_attendance_user,cru
+access_hr_overtime_request_hr,hr.overtime.request.hr,overtime.request,group_hr_attendance_hr_manager,cru
+access_hr_duty_swap_user,hr.duty_swap.user,duty.swap,group_hr_attendance_user,cru
+access_hr_duty_swap_hr,hr.duty_swap.hr,duty.swap,group_hr_attendance_hr_manager,cru
+access_hr_late_deduction,access.hr.late.deduction,hr.late.deduction,group_hr_attendance_hr_manager,crud
+access_hr_res_config_settings,access.res.config.settings,res.config.settings,group_hr_attendance_hr_manager,r
+access_hr_attendance_hr,hr.attendance.hr,hr.attendance,group_hr_attendance_hr_manager,cru
+hr_holidays.access_hr_holidays_employee_request,hr.holidays.employee.request,hr.leave,base.group_user,cru
+hr_holidays.access_hr_holidays_employee_allocation,hr.holidays.employee.allocation,hr.leave.allocation,base.group_user,r
+hr_holidays.access_hr_holidays_user_allocation,hr.holidays.user.allocation,hr.leave.allocation,hr_holidays.group_hr_holidays_user,r
+hr_holidays.access_hr_holidays_manager_request,hr.holidays.manager.request,hr.leave,hr_holidays.group_hr_holidays_manager,crud
+access_hr_payslip_pit_line_payroll_manager,payslip_pit_line_group_hr_payroll_manager,hr.payslip.pit.line,hr_payroll.group_hr_payroll_manager,crud
+hr_late_checkin_rule,Late Check In Company rule,hr.late.check.in,,crud,"['|',('employee_id.company_id','=',False),('employee_id.company_id', 'in', company_ids)]"
+hr.hr_employee_comp_rule,Employee multi company rule,hr.employee,,crud,"['|', ('share', '=', True),('company_id', 'in', company_ids + [False])]"
+hr.hr_leave_allocation_rule_officer_read,Allocations: see all time off: read all,hr.leave.allocation,hr_holidays.group_hr_holidays_user,r,"[('employee_id.user_id', '=', user.id)]"
+hr_employee_public_user_rule,Employee User rule,hr.employee.public,base.group_user,crud,"[('user_id', '=', user.id)]"
+hr_employee_public_att_user_rule,Employee Attendance User rule,hr.employee.public,group_hr_attendance_user,crud,"[('user_id', '=', user.id)]"
+hr_employee_public_manager_rule,Employee Manager rule,hr.employee.public,group_hr_attendance_custom_manager,r
+hr_attendance_custom_manager,Attendance : Manager,hr.attendance,cll_hr.group_hr_attendance_custom_manager,r
+hr_attendance_hr_manager,Attendance : HR,hr.attendance,group_hr_attendance_hr_manager,crud
+hr_holidays.hr_leave_allocation_rule_officer_read,Allocations: see all time off: read all,hr.leave.allocation,hr_holidays.group_hr_holidays_user,r,"['|','|','|',
+            ('employee_id.approver1_super_id.user_id', '=', user.id),
+            ('employee_id.approver1_hod_id.user_id', '=', user.id),
+            ('employee_id.approver2_hr_id.user_id', '=', user.id),
+            ('employee_id.user_id', '=', user.id)]"
+planning.planning_rule_user_is_published,Planning: user can only see published shifts,planning.slot,planning.group_planning_user,r,"[
+            '|',
+                ('user_ids', 'in', user.id),
+                '|',
+                    ('resource_ids', '=', False),
+                    ('switch_employee_ids', '!=', False),
+            ('state', '!=', '1_draft'),
+        ]"
+duty_swap_employee_company,Duty Change/Swap Request multi company rule,duty.swap,,cru,"['|', '|', '|',('employee1_id.company_id','=',False),('employee1_id.company_id', 'in', company_ids), ('employee2_id.company_id','=',False),('employee2_id.company_id', 'in', company_ids)]"
+duty_swap_hr_manager,duty change/swap request : HR,duty.swap,group_hr_attendance_hr_manager,crud
+duty_swap_manual,Manual Duty Change/Swap Request: own Request,duty.swap,hr_attendance.group_hr_attendance_own_reader,cru,"[('employee1_id.user_id', '=', user.id)]"
+duty_swap_employee,user: read and modify own duty change/swap request only,duty.swap,base.group_user,r,"[('employee1_id.user_id','=',user.id)]"
+hr_attendance_type_multi_company,Attendance Type multi company rule,hr.attendance.type,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+hr_attendance_request_employee_company,Employee Request multi company rule,hr.attendance.request,,crud,"['|',('employee_id.company_id','=',False),('employee_id.company_id', 'in', company_ids)]"
+hr_attendance_request_hr_manager,Attendance Request HR,hr.attendance.request,cll_hr.group_hr_attendance_hr_manager,crud
+hr_attendance_request_attendance_manual,Attendance Request: own Request,hr.attendance.request,cll_hr.group_hr_attendance_user,crud,"[('employee_id.user_id', '=', user.id)]"
+hr_overtime_request_employee_company,Overtime Request multi company rule,overtime.request,,cru,"['|',('employee_id.company_id','=',False),('employee_id.company_id', 'in', company_ids)]"
+hr_overtime_hr_manager,Overtime request : HR,overtime.request,cll_hr.group_hr_attendance_hr_manager,crud
+hr_overtime_request_user,Overtime Request: own Request,overtime.request,cll_hr.group_hr_attendance_user,crud,"[('employee_id.user_id', '=', user.id)]"
+

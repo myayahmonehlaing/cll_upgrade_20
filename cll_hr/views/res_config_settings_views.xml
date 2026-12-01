@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    Adding fields in res.config.settings
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.employee.late.check.in</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id"
+               ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_attendance']" position="inside">
+                <block title="HR Setting">
+<!--                    <setting id="deduction_amount" company_dependent="1"-->
+<!--                         help="Amount to be deducted from payslip.-->
+<!--                                (If Per Minutes is chosen then for each-->
+<!--                                minute given amount is deducted,-->
+<!--                                if Per Total is chosen then given amount is-->
+<!--                                deducted from the payslip.)">-->
+<!--                        <field name="deduction_amount" widget="monetary"/>-->
+<!--                        <field name="deduction_type"/>-->
+<!--                    </setting>-->
+<!--                <setting id="late_check_in_after" company_dependent="1"-->
+<!--                         help="When should the late check-in count down starts.">-->
+<!--                    <field name="late_check_in_after"/><span>Minutes</span>-->
+<!--                </setting>-->
+                <setting id="maximum_minutes" company_dependent="1"
+                         help="Maximum time limit a employee was considered as late.">
+                    <field name="maximum_minutes"/><span>Minutes</span>
+                </setting>
+                <setting id="max_users" company_dependent="1"
+                         help="Maximum users limit for mobile application.">
+                    <field name="max_users"/><span>Users</span>
+                </setting>
+            </block>
+            </xpath>
+
+           <xpath expr="//block[@id='hr_payroll_settings']" position="inside">
+               <setting string="Define the rounding interval in minutes for OT hours (e.g., 5, 10, 15).." id="ot_rounding_minutes"
+                    title="Define the rounding interval in minutes for OT hours (e.g., 5, 10, 15)..">
+                    <field name="ot_rounding_minutes" class="w-25"/><span>Minutes</span>
+                </setting>
+           </xpath>
+           <xpath expr="//block[@id='hr_payroll_settings']" position="inside">
+               <setting string="Payslip Start Day" id="payslip_start_day"
+                    title="Define the start day of the payslip period (e.g., 1 for the first day of the month).">
+                    <field name="payslip_start_day" class="w-25"/>
+                </setting>
+               <setting string="Payslip End Day" id="payslip_end_day"
+                    title="Define the end day of the payslip period (e.g., 30 for the last day of the month).">
+                    <field name="payslip_end_day" class="w-25"/>
+                </setting>
+           </xpath>
+        </field>
+    </record>
+<!--    <menuitem id="hr_attendance.menu_hr_attendance_settings" name="Configuration" parent="hr_attendance.menu_hr_attendance_root"-->
+<!--        sequence="99" groups="hr_attendance.group_hr_attendance_manager"/>-->
+
+<!--     <menuitem id="hr_attendance_setting" name="Setting" parent="hr_attendance.menu_hr_attendance_settings"-->
+<!--        sequence="1" action="hr_attendance.action_hr_attendance_settings"/>-->
+</odoo>

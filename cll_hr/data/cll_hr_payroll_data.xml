@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+      <data noupdate="1">
+<!--        <record id="late" model="hr.payslip.input.type">-->
+<!--           <field name="name">Late</field>-->
+<!--           <field name="code">LATE</field>-->
+<!--           <field name="country_id" eval="False"/>-->
+<!--        </record>-->
+        
+        <record id="late_deduction_rule" model="hr.salary.rule">
+           <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.DED')])]"/>
+           <field name="name">Late Deduction</field>
+           <field name="sequence">198</field>
+           <field name="code">LATE</field>
+           <field name="condition_select">python</field>
+           <field name="condition_python">result = 'LATE' in inputs</field>
+           <field name="amount_select">code</field>
+           <field name="amount_python_compute">
+result = -inputs['LATE'].amount
+result_name = inputs['LATE'].name
+           </field>
+           <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+        </record>
+    <record id="Non_late_bonus_rule" model="hr.salary.rule">
+            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.ALW')])]"/>
+            <field name="name">Non Late Bonus</field>
+            <field name="sequence">100 </field>
+            <field name="code">NLB</field>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result =(employee.job_grd.nlb_amount !=0 )and ('LATE' not in inputs)</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+result = employee.job_grd.nlb_amount
+            </field>
+            <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+    </record>
+    <record id="Non_absent_bonus_rule" model="hr.salary.rule">
+            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.ALW')])]"/>
+            <field name="name">Non Absent Bonus</field>
+            <field name="sequence">101 </field>
+            <field name="code">NAB</field>
+            <field name="condition_select">python</field>
+            <field name="condition_python">result =( employee.job_grd.nab_amount !=0) and  ('ABSENT90' not in worked_days )</field>
+            <field name="amount_select">code</field>
+            <field name="amount_python_compute">
+result = employee.job_grd.nab_amount
+           </field>
+           <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+        </record>
+        <record id="overtime_request_salary_rule" model="hr.salary.rule">
+           <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.ALW')])]"/>
+           <field name="name">Overtime Pay</field>
+           <field name="sequence">5</field>
+           <field name="code">OVERTIMEPAY</field>
+           <field name="condition_select">python</field>
+           <field name="condition_python">result = 'OVERTIMEPAY' in worked_days</field>
+           <field name="amount_select">code</field>
+           <field name="amount_python_compute">
+                    result = ( employee.wage * 12 / 52 / 48 * 2) * worked_days['OVERTIMEPAY'].number_of_hours
+           </field>
+           <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+        </record>
+
+        <record id="daily_allowance_deduction_rule" model="hr.salary.rule">
+           <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.DED')])]"/>
+           <field name="name">DA Deduction</field>
+           <field name="sequence">199</field>
+           <field name="code">DADEDUCT</field>
+           <field name="condition_select">python</field>
+           <field name="condition_python">result = 'LEAVE120' in worked_days</field>
+           <field name="amount_select">code</field>
+           <field name="amount_python_compute">
+result = -(employee.daily_allowance / 30)* (worked_days['LEAVE120'].number_of_days)
+           </field>
+           <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+        </record>
+
+        <record id="net_pay_before_pit_rule" model="hr.salary.rule">
+           <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.NET')])]"/>
+           <field name="name">NET Pay Before PIT</field>
+           <field name="sequence">197</field>
+           <field name="code">NPIT</field>
+           <field name="condition_select">none</field>
+           <field name="amount_select">code</field>
+           <field name="amount_python_compute">
+result = result_rules['BASIC']['total'] + result_rules['DA']['total'] + result_rules['PF']['total'] +result_rules['UNPAID']['total'] + result_rules['ABSENT']['total']
+           </field>
+           <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+        </record>
+
+        <record id="new_basic_salary_rule" model="hr.salary.rule">
+           <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.ALW')])]"/>
+           <field name="name">New Basic OT</field>
+           <field name="sequence">5</field>
+           <field name="code">NBOT</field>
+           <field name="condition_select">none</field>
+           <field name="amount_select">code</field>
+           <field name="amount_python_compute">
+result = int(((employee.wage * 12 / 52 / 48 * 2) * payslip.overtime_hours + 500) / 1000) * 1000
+           </field>
+          <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+        </record>
+         <record id="extra_daily_allowance_rule" model="hr.salary.rule">
+           <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.ALW')])]"/>
+           <field name="name">Extra DA</field>
+           <field name="sequence">7</field>
+           <field name="code">EXDA</field>
+           <field name="condition_select">none</field>
+           <field name="amount_select">code</field>
+           <field name="amount_python_compute">
+result = int(((employee.daily_allowance / 208) * payslip.overtime_hours + 500) / 1000) * 1000
+           </field>
+           <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+        </record>
+
+
+     <record id="out_of_employee_rule" model="hr.salary.rule">
+           <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.DED')])]"/>
+           <field name="name">Out of employee</field>
+           <field name="sequence">11</field>
+           <field name="code">OUT</field>
+           <field name="condition_select">python</field>
+           <field name="condition_python">result = 'OUT' in worked_days</field>
+           <field name="amount_select">code</field>
+           <field name="amount_python_compute">
+amount = employee.wage+employee.daily_allowance +employee.profession_fee +   result_rules['YSI']['total'] + result_rules['BT']['total']
+if 'OA' in inputs:
+    amount += inputs['OA'].amount
+result = -(amount/30) * worked_days['OUT'].number_of_days
+           </field>
+           <field name="struct_ids" eval="[(6, 0, [ref('hr_payroll.structure_002')])]"/>
+        </record>
+      </data>
+
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_pit_variables" model="ir.config_parameter">
+            <field name="key">cll_hr.pit_variables</field>
+            <field name="value">{"variable": ["NPIT", "PIT"],"month_range": [4, 3]}</field>
+        </record>
+    </data>
+</odoo>

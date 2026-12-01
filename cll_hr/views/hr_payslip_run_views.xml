@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <record id="hr_payslip_run_filter_inherit" model="ir.ui.view">
+        <field name="name">hr.payslip.run.search.inherit</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_filter"/>
+        <field name="arch" type="xml">
+                <filter  name="done_filter" position="after">
+                    <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                </filter>
+        </field>
+    </record>
+
+<!--    <record id="hr_payslip_run_tree_inherit" model="ir.ui.view">-->
+<!--        <field name="name">hr.payslip.run.tree.inherit</field>-->
+<!--        <field name="model">hr.payslip.run</field>-->
+<!--        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_tree"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//list" position="attributes">-->
+<!--                <attribute name="delete">0</attribute>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="hr_payslip_run_form_inherit" model="ir.ui.view">-->
+<!--        <field name="name">hr.payslip.run.form.inherit</field>-->
+<!--        <field name="model">hr.payslip.run</field>-->
+<!--        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--                 <xpath expr="//form" position="attributes">-->
+<!--                      <attribute name="delete">0</attribute>-->
+<!--                 </xpath>-->
+<!--&lt;!&ndash;                 <field name="state" position="after">&ndash;&gt;-->
+<!--&lt;!&ndash;                      <field name="active" invisible="1"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                 </field>&ndash;&gt;-->
+<!--                 <xpath expr="//div[@name='button_box']" position="before">-->
+<!--                          <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>-->
+<!--                 </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+</odoo>

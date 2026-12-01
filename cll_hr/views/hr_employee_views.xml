@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_employee_view_search_inherit_cll_hr" model="ir.ui.view">
+        <field name="name">hr.employee.search.view.inherit.cll.hr</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter" position="inside">
+                <separator/>
+                <filter name="is_mobile_allow" string="Mobile Users" domain="[('is_mobile_allow', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_view_form_inherit_cll_hr" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.inherit.cll.hr</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='personal_information']/group" position="inside">
+                <group string="Custom Fields">
+                    <field name="approver1_super_id" string="N.Leave Approver Level1(Supervisor)" required="True"/>
+                    <field name="approver1_hod_id" string="N.Leave Approver Level1(HOD)" required="True"/>
+                    <field name="approver2_hr_id" string="N.Leave Approver Level2(HR Officer)" required="True"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='parent_id']" position="after">
+                  <field name="senior_id"  />
+            </xpath>
+            <xpath expr="//field[@name='job_id']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='sex']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+             <xpath expr="//field[@name='children']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='work_email']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>
+            <xpath expr="//field[@name='birthday']" position="before">
+                <field name="age"/>
+            </xpath>
+            <xpath expr="//field[@name='marital']" position="after">
+                <field name="spouse"/>
+            </xpath>
+            <xpath expr="//field[@name='study_field']" position="after">
+                <field name="degree" widget="url"/>
+                <field name="university"/>
+                <field name="diploma" widget="url"/>
+                <field name="certificates" widget="url"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="service_years"/>
+                <field name="date_permanent"/>
+                <field name="employee_status" widget="radio" required="True"/>
+            </xpath>
+            <xpath expr="//group[@name='user']" position="inside">
+                <field name="share" readonly="False"/>
+            </xpath>
+             <xpath expr="//field[@name='country_of_birth']" position="after">
+                <field name="contract_number"/>
+                  <field name="race"/>
+                  <field name="religion"/>
+                  <field name="blood_type"/>
+<!--                  <field name="sama_license_expired_date"/>-->
+<!--                  <field name="sama_license_number"/>-->
+
+            </xpath>
+
+             <xpath expr="//field[@name='children']" position="after">
+                <field name="children_under_18"/>
+                <field name="father_name"/>
+            </xpath>
+
+             <xpath expr="//field[@name='study_field']" position="after">
+                <field name="phd" widget="url"/>
+                <field name="master" widget="url"/>
+                <field name="overseas_training" widget="url"/>
+            </xpath>
+            <xpath expr="//field[@name='registration_number']" position="after">
+                 <field name="id_card_issue_date"/>
+                 <field name="rfid_card_number"/>
+            </xpath>
+            <xpath expr="//group[@name='note']" position="before">
+                 <group string="Work Info">
+                    <field name="current_position_effective_date"/>
+                    <field name="current_department_effective_date" />
+                    <field name="previous_position"/>
+                     <field name="previous_position_effective_date"/>
+                     <field name="previous_department"/>
+                     <field name="previous_department_effective_date"/>
+                     <field name="previous_position_and_department_effective_date"/>
+                     <field name="previous_business_unit"/>
+                     <field name="current_business_unit_effective_date"/>
+                     <field name="previous_job_company_name"/>
+                     <field name="previous_job_position"/>
+                     <field name="previous_job_experience_from"/>
+                     <field name="previous_job_experience_to"/>
+                 </group>
+            </xpath>
+            <xpath expr="//field[@name='university']" position="attributes">
+                <attribute name="string">University Name</attribute>
+            </xpath>
+            <xpath expr="//field[@name='bank_account_ids']" position="after">
+                <field name="emergency_contact" string="Emergency Contact Name"/>
+                <field name="emergency_phone" class="o_force_ltr" string="Emergency Contact Phone"/>
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="before">
+                <field name="house_hold_list" widget="url"/>
+            </xpath>
+            <xpath expr="//page[@name='personal_information']/group/group[3]" position="replace">
+                <group string="Medical" name="medical">
+                    <field name="sama_license_number" widget="url"/>
+                    <field name="sama_license_expired_date"/>
+                    <field name="tha_kha_license_number" widget="url"/>
+                    <field name="tha_kha_license_expired_date"/>
+                    <field name="tha_na_license_number" widget="url"/>
+                    <field name="tha_na_license_expired_date"/>
+                    <field name="mmc_specialist_license_number" widget="url"/>
+                    <field name="mmc_specialist_license_expired_date"/>
+                    <field name="graduation_certificate_bachelor" widget="url"/>
+                    <field name="graduation_certificate_diploma" widget="url"/>
+                    <field name="graduation_certificate_master" widget="url"/>
+                    <field name="graduation_certificate_phd" widget="url"/>
+                    <field name="mmc_certificate_registration" widget="url"/>
+                    <field name="certificate_other" widget="url"/>
+                    <field name="current_bls_certification" widget="url"/>
+                    <field name="current_pals_certification" widget="url"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='work_permit_name']" position="replace">
+                <field name="work_permit" widget="url"/>
+            </xpath>
+            <xpath expr="//field[@name='has_work_permit']" position="replace"/>
+            <xpath expr="//field[@name='visa_no']" position="attributes">
+                <attribute name="widget">url</attribute>
+            </xpath>
+            <xpath expr="//field[@name='permit_no']" position="attributes">
+                <attribute name="widget">url</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='identification_id']" position="attributes">-->
+<!--                <attribute name="widget">url</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='ssnid']" position="attributes">-->
+<!--                <attribute name="widget">url</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='passport_id']" position="attributes">-->
+<!--                <attribute name="widget">url</attribute>-->
+<!--            </xpath>-->
+
+            <xpath expr="//field[@name='resource_calendar_id']" position="after">
+                <field name="calendar_type" widget="radio"/>
+                <field name="default_overtime_hours"/>
+            </xpath>
+            <xpath expr="//group[@name='payroll_group']" position="after">
+
+                <group name="Alert Info">
+                         <field name="six_months_alert_date"/>
+                        <field name="one_year_alert_date"/>
+                </group>
+
+            </xpath>
+
+
+        </field>
+    </record>
+
+<!--    &lt;!&ndash;Smart button in hr.employee.public to show the late check in records&ndash;&gt;-->
+<!--    <record id="hr_employee_public_view_form" model="ir.ui.view">-->
+<!--        <field name="name">hr.employee.public.view.form.inherit.employee.late.check.in</field>-->
+<!--        <field name="model">hr.employee.public</field>-->
+<!--        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <div name="button_box" position="inside">-->
+<!--                <button name="action_to_open_late_check_in_records"-->
+<!--                        type="object"-->
+<!--                        class="oe_stat_button"-->
+<!--                        icon="fa-clock-o">-->
+<!--                    <field name="late_check_in_count" widget="statinfo" string="Late Check-In"/>-->
+<!--                </button>-->
+<!--            </div>-->
+<!--        </field>-->
+<!--    </record>-->
+    <!--Smart button in hr.employee to show the late check in records-->
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.inherit.employee.late.check.in</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_to_open_late_check_in_records"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-clock-o">
+                    <field name="late_check_in_count" widget="statinfo" string="Late Check-In"/>
+                </button>
+            </div>
+            <xpath expr="//field[@name='work_location_id']" position="after">
+                <field name="job_grd" options="{'no_create':True ,'no_open':True}"/>
+<!--                <field name="fingerprintid"/>-->
+                <field name="work_location_ids" widget="many2many_tags"/>
+                <field name="is_free_location" widget="boolean_toggle"/>
+                <field name="is_mobile_allow" widget="boolean_toggle"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="job_grade_view_form" model="ir.ui.view">
+        <field name="name">job.grade.form</field>
+        <field name="model">hr.job.grade</field>
+        <field name="arch" type="xml">
+            <form string="Late Deduction">
+                <sheet>
+                    <group>
+                        <field name="name" string="Name" class="oe_inline"/>
+                        <field name="nab_amount" string="Name" class="oe_inline"/>
+                        <field name="nlb_amount" string="Name" class="oe_inline"/>
+                        <field name="non_absent" class="oe_inline"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="job_grade_view_tree" model="ir.ui.view">
+        <field name="name">Job.Grade.tree</field>
+        <field name="model">hr.job.grade</field>
+        <field name="arch" type="xml">
+            <list string="Job Grade" editable="top">
+                <field name="name" string="Name"/>
+                <field name="nab_amount" class="oe_inline"/>
+                <field name="nlb_amount" class="oe_inline"/>
+                <field name="non_absent" class="oe_inline"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="job_grade_action" model="ir.actions.act_window">
+        <field name="name">Job Grade</field>
+        <field name="res_model">hr.job.grade</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_job_grade" name="Job Grade" action="job_grade_action" parent="hr.menu_config_employee" sequence="3"/>
+
+<!--    <record id="hr_contract_view_form_inherit" model="ir.ui.view">-->
+<!--        <field name="name">hr.contract.form.inherit</field>-->
+<!--        <field name="model">hr.contract</field>-->
+<!--        <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//form/sheet/group/group/field[@name='date_end']" position="after">-->
+<!--                <field name="six_months_alert_date"/>-->
+<!--                <field name="one_year_alert_date"/>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+</odoo>

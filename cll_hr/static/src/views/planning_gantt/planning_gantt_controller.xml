@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+<!--    <t t-name="cll_hr.PlanningGanttView.Buttons" t-inherit="planning.PlanningGanttView.Buttons" t-inherit-mode="extension">-->
+<!--         <xpath expr="//button[@t-if='model.metaData.canCreate']" position="attributes">-->
+<!--            <attribute name="class">d-none</attribute>-->
+<!--        </xpath>-->
+<!--    </t>-->
+
+<!--    <t t-name="cll_hr.web_gantt.GanttRenderer" t-inherit="web_gantt.GanttRenderer.Pill">-->
+<!--&lt;!&ndash;        <xpath expr="//div[@t-att-class='pill.className']" position="attributes">&ndash;&gt;-->
+<!--&lt;!&ndash;           <attribute name="class">d-none</attribute>&ndash;&gt;-->
+<!--&lt;!&ndash;        </xpath>&ndash;&gt;-->
+<!--        <xpath expr="//div[@class='o_gantt_pill_wrapper']" position="replace">-->
+<!--            <div class="o_gantt_pill position-relative h-100 align-items-center"-->
+<!--                t-att-class="pill.className"-->
+<!--                t-on-click.synthetic="(ev) => this.onPillClicked(ev, pill)"-->
+<!--            >-->
+<!--                <span-->
+<!--                    t-if="pill._progress"-->
+<!--                    class="position-absolute h-100 o_gantt_progress"-->
+<!--                    t-attf-style="width:{{ pill._progress }}%;"-->
+<!--                />-->
+<!--                <span class="o_gantt_pill_title text-truncate mx-1" t-esc="pill.displayName" />-->
+<!--                <div t-if="pill.disableDrag" class="o_gantt_lock fa fa-lock ms-auto me-2" />-->
+<!--            </div>-->
+<!--        </xpath>-->
+<!--    </t>-->
+</templates>
