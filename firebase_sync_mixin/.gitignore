@@ -1,0 +1,13 @@
+*.pyc
+*/models/*pyc
+*/__pycache__/
+*/models/__pycache__/
+# Firebase service account credentials
+/key/*.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables
+.env

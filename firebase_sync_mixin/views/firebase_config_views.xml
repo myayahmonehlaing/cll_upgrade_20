@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="firebase_sync_config_view_form" model="ir.ui.view">
+        <field name="name">firebase.sync.config.view.form</field>
+        <field name="model">firebase.sync.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                      <field name="collection_name"/>
+                      <field name="model_name"/>
+                      <field name="field_list"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- this record for creating tree view for firebase.sync.config-->
+    <record id="firebase_sync_config_view_tree" model="ir.ui.view">
+        <field name="name">firebase.sync.config.view.tree</field>
+        <field name="model">firebase.sync.config</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="collection_name"/>
+                <field name="model_name"/>
+                <field name="field_list"/>
+            </list>
+        </field>
+    </record>
+    <!-- this record for creating menu action for firebase.sync.config-->
+    <record id="firebase_sync_config_action" model="ir.actions.act_window">
+        <field name="name">Firebase Sync Models</field>
+        <field name="res_model">firebase.sync.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p>
+                Use this menu to sync Odoo Models to record
+                for Firebase.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_firebase_sync" name="Firebase" parent="base.menu_custom"/>
+    <menuitem id="firebase_sync_config_menu"
+              name="Sync Models"
+              parent="menu_firebase_sync"
+              action="firebase_sync_config_action"
+              />
+</odoo>
