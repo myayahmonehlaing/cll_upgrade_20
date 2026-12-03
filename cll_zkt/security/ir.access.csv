@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_gcc_zk_api_user,access.cll_zk_api,model_cll_zk_api,base.group_user,crud,
