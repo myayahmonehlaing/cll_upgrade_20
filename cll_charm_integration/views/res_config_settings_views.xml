@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_charm" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.charm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+           <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Charm Configuration">
+                <setting id="charm_oauth_setting" string="CharmHealth OAuth Configuration" 
+                         help="Configure OAuth credentials for CharmHealth API integration. These credentials are required for real-time invoice synchronization."
+                         groups="cll_charm_integration.group_charm_admin">
+                    <div class="mt16">
+                        <div class="row">
+                            <div class="col-12 col-lg-6">
+                                <label for="charm_oauth_client_id" class="o_light_label"/>
+                                <field name="charm_oauth_client_id" class="o_form_input" placeholder="Enter Client ID"/>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <label for="charm_oauth_client_secret" class="o_light_label"/>
+                                <field name="charm_oauth_client_secret" class="o_form_input" placeholder="Enter Client Secret" password="True"/>
+                            </div>
+                        </div>
+                        <div class="row mt16">
+                            <div class="col-12 col-lg-6">
+                                <label for="charm_oauth_refresh_token" class="o_light_label"/>
+                                <field name="charm_oauth_refresh_token" class="o_form_input" placeholder="Enter Refresh Token" password="True"/>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <label for="charm_oauth_token_url" class="o_light_label"/>
+                                <field name="charm_oauth_token_url" class="o_form_input" placeholder="https://accounts106.charmtracker.com/oauth/v2/token"/>
+                            </div>
+                        </div>
+                        <div class="row mt16">
+                            <div class="col-12 col-lg-6">
+                                <label for="charm_oauth_redirect_uri" class="o_light_label"/>
+                                <field name="charm_oauth_redirect_uri" class="o_form_input" placeholder="https://sandbox3.charmtracker.com/ehr/physician/mySpace.do?ACTION=SHOW_OAUTH_JSON"/>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <label for="charm_base_url" class="o_light_label"/>
+                                <field name="charm_base_url" class="o_form_input" placeholder="https://ehr.charmtracker.com"/>
+                            </div>
+                        </div>
+                        <div class="row mt16">
+                            <div class="col-12 col-lg-6">
+                                <label for="charm_api_key" class="o_light_label"/>
+                                <field name="charm_api_key" class="o_form_input" placeholder="Enter API Key (fallback)"/>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <button name="action_test_oauth_connection" type="object" string="Test Connection" class="btn btn-primary"/>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mt16" role="alert" invisible="not charm_oauth_client_id">
+                            <i class="fa fa-info-circle"/>
+                            <span>OAuth credentials configured. Click "Test Connection" to verify.</span>
+                        </div>
+                        <div class="alert alert-warning mt16" role="alert" invisible="charm_oauth_client_id">
+                            <i class="fa fa-exclamation-triangle"/>
+                            <span>Please configure OAuth credentials to enable CharmHealth integration.</span>
+                        </div>
+                    </div>
+                </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

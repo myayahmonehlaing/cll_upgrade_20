@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View -->
+    <record id="view_charm_webhook_log_list" model="ir.ui.view">
+        <field name="name">charm.webhook.log.list</field>
+        <field name="model">charm.webhook.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="received_at" widget="datetime"/>
+                <field name="action"/>
+                <field name="invoice_number"/>
+                <field name="state" widget="badge"/>
+                <field name="retry_count"/>
+                <field name="error_message" optional="hide"/>
+                <field name="odoo_record_id" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    
+    <!-- Search View -->
+    <record id="view_charm_webhook_log_search" model="ir.ui.view">
+        <field name="name">charm.webhook.log.search</field>
+        <field name="model">charm.webhook.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="invoice_number"/>
+                <field name="invoice_id"/>
+                <field name="action"/>
+                <filter name="state" string="Status"/>
+                <filter name="validation_failed" string="Validation Failed" domain="[('state', '=', 'validation_failed')]"/>
+                <filter name="failed" string="Failed Only" domain="[('state', '=', 'failed')]"/>
+                <filter name="today" string="Today" domain="[('received_at', '&gt;=', current_date)]"/>
+                <group>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_action" string="Action" context="{'group_by': 'action'}"/>
+                    <filter name="group_by_facility" string="Facility" context="{'group_by': 'facility_id'}"/>
+                    <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Form View -->
+    <record id="view_charm_webhook_log_form" model="ir.ui.view">
+        <field name="name">charm.webhook.log.form</field>
+        <field name="model">charm.webhook.log</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_retry" type="object" string="Retry" invisible="state not in ['failed', 'retry', 'validation_failed']" class="btn-primary"/>
+                    <button name="action_mark_skipped" type="object" string="Mark as Skipped" invisible="state not in ['received', 'processing']"/>
+                    <button name="action_validate_manually" type="object" string="Re-validate" 
+                            invisible="state != 'validation_failed'" class="btn-warning"/>
+                    <button name="action_view_sale_order" type="object" string="View Sale Order" 
+                            invisible="state != 'success' or not sale_order_id"/>
+                    <button name="action_view_payments" type="object" string="View Payments" 
+                            invisible="state != 'success' or not account_payment_ids"/>
+                    <field name="state" widget="statusbar" statusbar_visible="received,processing,failed,validation_failed,success"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="received_at" readonly="1"/>
+                            <field name="action" readonly="1"/>
+                            <field name="source_ip" readonly="1"/>
+                            <field name="invoice_number" readonly="1"/>
+                            <field name="invoice_id" readonly="1"/>
+                            <field name="patient_id" readonly="1"/>
+                            <field name="company_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <!-- <field name="state"/> -->
+                            <field name="job_state" invisible="job_state != 'pending'" readonly="1"/>
+                            <field name="job_uuid" invisible="not job_uuid" readonly="1"/>
+                            <field name="enqueued_at" invisible="not enqueued_at" readonly="1"/>
+                            <field name="job_started_at" invisible="not job_started_at" readonly="1"/>
+                            <field name="job_completed_at" invisible="not job_completed_at" readonly="1"/>
+                            <field name="sale_order_id" readonly="1" 
+                                   invisible="not sale_order_id"/>
+                            <field name="total_payment_amount" readonly="1"/>
+                            <field name="retry_count" readonly="1"/>
+                            <field name="processed_at" readonly="1"/>
+                            <field name="next_retry_at" invisible="state != 'retry'" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="validation_errors" string="Validation Errors" 
+                              invisible="not error_summary or state not in ('validation_failed', 'failed')">
+                            <div class="alert alert-danger" role="alert">
+                                <strong>Validation Failed!</strong>
+                                <field name="error_summary" nolabel="1" readonly="1"/>
+                            </div>
+                            <field name="validation_errors" nolabel="1" readonly="1"/>
+                            <div class="alert alert-info" role="alert">
+                                <strong>How to fix:</strong><br/>
+                                1. Check the errors above<br/>
+                                2. Fix the missing products, facilities, or patients in Odoo<br/>
+                                3. Click "Re-validate" or "Retry" button above<br/>
+                                Note: This webhook will be automatically retried daily at midnight
+                            </div>
+                        </page>
+                        <page name="full_response" string="Full Invoice Data">
+                            <field name="full_invoice_response" widget="ace" readonly="1"/>
+                        </page>
+                        <page string="Webhook Payload">
+                            <field name="webhook_payload" widget="ace" readonly="1" />
+                        </page>
+                        <page string="Headers">
+                            <field name="raw_headers" widget="ace" readonly="1"/>
+                        </page>
+                        <page name="payments" string="Payments" 
+                              invisible="not account_payment_ids">
+                            <field name="account_payment_ids" nolabel="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="amount"/>
+                                    <field name="payment_method_id"/>
+                                    <!-- <field name="ref"/> -->
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Error Details" invisible="not error_message">
+                            <field name="error_message" readonly="1"/>
+                            <field name="error_traceback" readonly="1"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action -->
+    <record id="action_charm_webhook_log" model="ir.actions.act_window">
+        <field name="name">Charm Webhook Logs</field>
+        <field name="res_model">charm.webhook.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_charm_webhook_log_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No webhook logs found.
+            </p>
+            <p>
+                Webhook logs will appear here when CharmHealth sends invoice events.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Menu -->
+    <menuitem id="menu_charm_root" name="Charm Health" sequence="100" web_icon="cll_charm_integration,static/description/icon.png" groups="group_charm_user"/>
+    <menuitem id="menu_charm_webhook_logs" name="Webhook Logs" parent="menu_charm_root" action="action_charm_webhook_log" sequence="10" groups="group_charm_user"/>
+</odoo>

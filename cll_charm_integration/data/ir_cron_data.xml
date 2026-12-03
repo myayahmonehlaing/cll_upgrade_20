@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="False">
+        <!-- Daily retry cron -->
+        <record id="cron_charm_daily_retry" model="ir.cron">
+            <field name="name">Charm Webhook Daily Retry</field>
+            <field name="model_id" ref="model_charm_webhook_log"/>
+            <field name="state">code</field>
+            <field name="code">model._schedule_daily_retry()</field>
+            <field name="interval_number">24</field>
+            <field name="interval_type">hours</field>
+            <field name="active">True</field>
+            <field name="nextcall">2025-06-10 00:05:00</field>
+        </record>
+        
+        <!-- Cleanup old logs -->
+        <record id="cron_charm_cleanup_logs" model="ir.cron">
+            <field name="name">Cleanup Old Webhook Logs</field>
+            <field name="model_id" ref="model_charm_webhook_log"/>
+            <field name="state">code</field>
+            <field name="code">model.cleanup_old_logs()</field>
+            <field name="interval_number">24</field>
+            <field name="interval_type">hours</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="cron_charm_refresh_token" model="ir.cron">
+            <field name="name">Refresh Charm OAuth Token</field>
+            <field name="model_id" ref="model_charm_oauth_token"/>
+            <field name="state">code</field>
+            <field name="code">model.refresh_all_tokens()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="cron_charm_cleanup_tokens" model="ir.cron">
+            <field name="name">Cleanup Expired OAuth Tokens</field>
+            <field name="model_id" ref="model_charm_oauth_token"/>
+            <field name="state">code</field>
+            <field name="code">model.cleanup_expired_tokens()</field>
+            <field name="interval_number">24</field>
+            <field name="interval_type">hours</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="cron_charm_credit_note_sync" model="ir.cron">
+            <field name="name">Daily Credit Note Sync from Charm</field>
+            <field name="model_id" ref="model_charm_credit_note_wizard"/>
+            <field name="state">code</field>
+            <field name="code">model.run_daily_credit_note_sync()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+            <field name="nextcall">2026-08-25 02:00:00</field>
+        </record>
+    </data>
+</odoo>
