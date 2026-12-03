@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record forcecreate="True" id="firebase_date_fields" model="ir.config_parameter">
+            <field name="key">firebase_sync_mixin.date_fields</field>
+            <field name="value">['date_from','date_to','request_date_from','request_date_to','date_start','date_end','request_date','duty_from_dt','duty_to_dt','from_time_dt', 'to_time_dt', 'from_start_dt_start1', 'from_start_dt_end1', 'from_start_dt_start2', 'from_start_dt_end2', 'to_start_dt_start1', 'to_start_dt_end1', 'to_start_dt_start2', 'to_start_dt_end2', 'off_start_dt_start1', 'off_start_dt_start2', 'off_start_dt_end1', 'off_start_dt_end2', 'check_in', 'check_out']</field>
+        </record>
+    </data>
+</odoo>

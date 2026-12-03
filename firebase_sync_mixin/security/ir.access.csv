@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_cll_firebase,firebase_sync_mixin.cll_firebase,model_firebase_model,base.group_user,crud,
+access_firebase_sync_config,firebase_sync_mixin.firebase_sync_config,model_firebase_sync_config,base.group_user,crud,
+access_firebase_sync_queue,firebase_sync_mixin.firebase_sync_queue,model_firebase_sync_queue,base.group_user,cru,
+access_firebase_sync_log,firebase_sync_mixin.firebase_sync_log,model_firebase_sync_log,base.group_user,cru,
