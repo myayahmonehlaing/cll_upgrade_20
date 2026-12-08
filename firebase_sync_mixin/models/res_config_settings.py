@@ -12,7 +12,7 @@ class ResConfigSettings(models.TransientModel):
 
     def set_values(self):
         super(ResConfigSettings, self).set_values()
-        self.env['ir.config_parameter'].set_param(
+        self.env['ir.config_parameter'].set_str(
             'firebase_sync_mixin.is_live', self.is_live)
 
     @api.model
@@ -20,6 +20,6 @@ class ResConfigSettings(models.TransientModel):
         res = super(ResConfigSettings, self).get_values()
         params = self.env['ir.config_parameter'].sudo()
         res.update(
-            is_live=params.get_param('firebase_sync_mixin.is_live')
+            is_live=params.get_str('firebase_sync_mixin.is_live')
         )
         return res

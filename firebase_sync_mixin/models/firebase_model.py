@@ -43,7 +43,7 @@ class FirebaseModel(models.Model):
     _description = "Firebase Model"
 
     def get_firebase_key(self):
-        is_live = self.env['ir.config_parameter'].sudo().get_param('firebase_sync_mixin.is_live')
+        is_live = self.env['ir.config_parameter'].sudo().get_str('firebase_sync_mixin.is_live')
         return "firebase_key.json" if is_live else 'testing_key.json'
 
     def get_firebase_document_ids(self, db, collection_name):
