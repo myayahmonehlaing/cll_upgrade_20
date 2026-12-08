@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="ir_cron_zkt_record" model="ir.cron">
+        <field name="name">Attendance Sync Logs</field>
+        <field name="model_id" ref="model_zkt_record"/>
+        <field name="state">code</field>
+        <field name="code">model.with_context(sync_to_odoo=True).fetch_and_sync_attendance()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+    </data>
+</odoo>

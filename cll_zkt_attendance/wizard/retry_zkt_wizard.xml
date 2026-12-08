@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+        <record id="view_retry_zkt_wizard_form" model="ir.ui.view">
+            <field name="name">retry.zkt.wizard.form</field>
+            <field name="model">retry.zkt.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Retry ZKT Attendance Sync">
+                    <group>
+                        <field name="target_date"/>
+                    </group>
+                    <footer>
+                        <button string="Retry Sync"
+                                type="object"
+                                name="action_retry_fetch"
+                                class="btn-primary"/>
+                        <button string="Cancel"
+                                class="btn-secondary"
+                                special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_retry_zkt_wizard" model="ir.actions.act_window">
+            <field name="name">Retry ZKT Attendance Sync</field>
+            <field name="res_model">retry.zkt.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="view_retry_zkt_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

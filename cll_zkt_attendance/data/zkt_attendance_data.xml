@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding='UTF-8'?>
+<odoo>
+    <data noupdate="1">
+        <record id="zkt_department_fields_param" model="ir.config_parameter">
+            <field name="key">zkt.department.data</field>
+            <field name="value" eval="'1'"/>
+        </record>
+    </data>
+</odoo>

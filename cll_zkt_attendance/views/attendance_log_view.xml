@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.actions.server" id="action_sync_zkt_attendance">
+        <field name="name">Sync to Odoo</field>
+        <field name="model_id" ref="model_zkt_record"/>
+        <field name="binding_model_id" ref="model_zkt_record" />
+        <field name="state">code</field>
+        <field name="binding_view_types">list</field>
+        <field name="code">
+            if records:
+                records.action_sync()
+        </field>
+    </record>
+
+    <record id="view_zkt_record_filter" model="ir.ui.view">
+        <field name="name">zkt.record.filter</field>
+        <field name="model">zkt.record</field>
+        <field name="arch" type="xml">
+            <search string="Search Records">
+                <field name="first_name" string="Employee"/>
+                <field name="emp_code"/>
+                <filter string="Synced" domain="[('status', '=', 'success')]" name="synced"/>
+                <separator/>
+                <filter name="tosync_state" string="To Sync" invisible="1" domain="[('status', 'in', ('draft', 'fail'))]"/>
+                <separator/>
+                <group >
+                    <filter name="group_state" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_att_date" string="Date" context="{'group_by':'att_date'}"/>
+                </group>
+                <searchpanel>
+                    <field name="status" string="Status"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="zkt_record_view_form" model="ir.ui.view">
+        <field name="name">zkt.record.view.form</field>
+        <field name="model">zkt.record</field>
+        <field name="arch" type="xml">
+            <form duplicate="false" string="ZKT Records" create="false" edit="false">
+                <header>
+                    <field name="status" widget="statusbar"/>
+                    <button name="action_sync" string="Sync" type="object" invisible="status == 'success'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <field name="attendance_id" invisible="1"/>
+                        <button class="oe_stat_button" type="object" name="action_view_attendance" icon="fa-check" invisible ="not attendance_id">
+                            <field name="attendance_count" widget="statinfo" string="Attendance Record"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="emp_code"/>
+                            <field name="first_name"/>
+                            <field name="dept_code"/>
+                            <field name="dept_name"/>
+                        </group>
+                        <group>
+                            <field name="att_date"/>
+                            <field name="first_punch"/>
+                            <field name="last_punch"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="zkt_records_tree" model="ir.ui.view">
+        <field name="name">zkt.records.tree</field>
+        <field name="model">zkt.record</field>
+        <field name="arch" type="xml">
+            <list string="ZKT Records" decoration-success="status=='success'" decoration-danger="status in ['fail','draft']" create="false" edit="false">
+                <header>
+                    <button name="%(cll_zkt_attendance.action_retry_zkt_wizard)d" context="{'manual_sync': True}" string="Fetch Records" type="action" class="btn-primary ms-1" display="always"/>
+                </header>
+
+                <field name="emp_code"/>
+                <field name="first_name"/>
+                <field name="dept_name"/>
+                <field name="att_date"/>
+                <field name="first_punch"/>
+                <field name="last_punch"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+    <!-- Action to open Attendance Log list/form view -->
+    <record id="action_zkt_records" model="ir.actions.act_window">
+        <field name="name">ZKT Records</field>
+        <field name="res_model">zkt.record</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_zkt_record_filter"/>
+        <field name="context">{'search_default_tosync_state': 1, 'default_group_att_date': 1}</field>
+
+    </record>
+
+    <!-- Menu item under Attendances -->
+    <menuitem id="menu_zkt_records" name="ZKT Records" parent="hr_attendance.menu_hr_attendance_root" action="action_zkt_records" sequence="30"/>
+</odoo>
