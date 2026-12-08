@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_health_claim_form">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="claim">
+                <t t-call="web.external_layout">
+                    <div class="page o_content_pdf">
+                        <h2>Employee Benefit</h2>
+                        <h3>
+                            <span t-out="claim.name"/>
+                        </h3>
+                        <div class="row o_header">
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-4 fw-bold">Employee:</div>
+                                    <div class="col-8 text-muted">
+                                        <span t-field="claim.employee_id.name"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4 fw-bold">Fingerprint ID:</div>
+                                    <div class="col-8 text-muted">
+                                        <span t-field="claim.fingerprint_id"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-4 fw-bold">Date:</div>
+                                    <div class="col-8 text-muted">
+                                        <span t-field="claim.create_date"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="row">
+                                    <div class="col-4 fw-bold">Status:</div>
+                                    <div class="col-8 text-muted">
+                                        <span t-field="claim.state"/>
+                                    </div>
+                                </div>
+                                <div class="row" t-if="claim.facility_id">
+                                    <div class="col-4 fw-bold">Facility:</div>
+                                    <div class="col-8 text-muted">
+                                        <span t-field="claim.facility_id.name"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="oe_structure"></div>
+                        <table class="o_table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Medical Type</th>
+                                    <th>Expense Category</th>
+                                    <th class="text-end">Amount (<span t-esc="claim.currency_id.name"/>
+)</th>
+                                    <th class="text-end">Amount (<span t-esc="claim.company_id.currency_id.name"/>
+)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="claim.claim_line_ids" t-as="line">
+                                    <td>
+                                        <span t-field="line.expense_date" t-options='{"widget": "date"}'/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.medical_type_id.name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.product_id.name"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.amount" t-options='{"widget": "monetary", "display_currency": line.currency_id}'/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.amount_company_currency" t-options='{"widget": "monetary", "display_currency": line.company_currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="oe_structure"></div>
+                        <div class="row justify-content-end o_total">
+                            <div class="col-4">
+                                <table class="o_subtable">
+                                    <tbody>
+                                        <tr>
+                                            <td>Total Claimed (<span t-esc="claim.currency_id.name"/>
+):</td>
+                                            <td class="text-end">
+                                                <span t-esc="sum(line.amount for line in claim.claim_line_ids)" t-options='{"widget": "monetary", "display_currency": claim.currency_id}'/>
+                                            </td>
+                                        </tr>
+                                        <t t-if="claim.currency_id != claim.company_id.currency_id">
+                                            <tr>
+                                                <td>Total Claimed (<span t-esc="claim.company_id.currency_id.name"/>
+):</td>
+                                                <td class="text-end">
+                                                    <span t-esc="sum(line.amount_company_currency for line in claim.claim_line_ids)" t-options='{"widget": "monetary", "display_currency": claim.company_id.currency_id}'/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_health_claim_form" model="ir.actions.report">
+        <field name="name">Health Claim Form</field>
+        <field name="model">health.claim</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">cll_health_claim.report_health_claim_form</field>
+        <field name="print_report_name">'Health Claim - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_health_claim"/>
+    </record>
+</odoo>

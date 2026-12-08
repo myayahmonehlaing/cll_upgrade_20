@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record model="res.groups.privilege" id="cll_health_claim.module_cll_health_claim">
+            <field name="name">Health Claim</field>
+        </record>
+
+        <record id="group_health_claim_user" model="res.groups">
+            <field name="name">User: Read his own record</field>
+            <field name="privilege_id" ref="cll_health_claim.module_cll_health_claim"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">The user will have access to his own record on his user / employee profile</field>
+        </record>
+
+
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('cll_health_claim.group_health_claim_user'))]"/>
+        </record>
+
+        <record id="group_health_claim_manager" model="res.groups">
+            <field name="name">Manager: Manage attendances</field>
+            <field name="privilege_id" ref="cll_health_claim.module_cll_health_claim"/>
+            <field name="implied_ids" eval="[(4, ref('cll_health_claim.group_health_claim_user'))]"/>
+            <field name="comment">The user will have access to the attendance records and reporting of employees where he's set as an attendance manager</field>
+        </record>
+
+        <record id="group_health_claim_edit" model="res.groups">
+            <field name="name">Health Claim Edit</field>
+<!--            <field name="privilege_id" ref="base.module_category_usability"/>-->
+        </record>
+
+        <record id="group_health_claim_config" model="res.groups">
+            <field name="name">Health Claim Config</field>
+<!--            <field name="privilege_id" ref="base.module_category_usability"/>-->
+        </record>
+
+        <record id="group_health_claim_finance" model="res.groups">
+            <field name="name">Finance</field>
+            <field name="privilege_id" ref="cll_health_claim.module_cll_health_claim"/>
+            <field name="implied_ids" eval="[(4, ref('cll_health_claim.group_health_claim_manager'))]"/>
+        </record>
+
+        <record id="group_health_claim_hr" model="res.groups">
+            <field name="name">HR</field>
+            <field name="privilege_id" ref="cll_health_claim.module_cll_health_claim"/>
+            <field name="implied_ids" eval="[(4, ref('cll_health_claim.group_health_claim_finance'))]"/>
+        </record>
+
+        <record id="group_health_claim_admin" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="privilege_id" ref="cll_health_claim.module_cll_health_claim"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="implied_ids" eval="[(4, ref('cll_health_claim.group_health_claim_hr'))]"/>
+        </record>
+
+    </data>
+</odoo>
