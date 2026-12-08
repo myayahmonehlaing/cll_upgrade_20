@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_activity_data_health_approval" model="mail.activity.type">
+            <field name="name">Claim Approval</field>
+            <field name="icon">fa-check-circle</field>
+            <field name="sequence">6</field>
+            <field name="res_model">health.claim</field>
+        </record>
+    </data>
+</odoo>

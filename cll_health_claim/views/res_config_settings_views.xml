@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_config_settings_view_form" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.cll.health.claim</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="199"/>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <app data-string="Health Claim" string="Health Claim" name="cll_health_claim">
+                        <block title="Accounting">
+                            <setting company_dependent="1" help="Default health claim journal paid by employees." string="Health Claim Journal">
+                                <field name="health_claim_journal_id" options="{'no_create': False}"/>
+                            </setting>
+                        </block>
+                    </app>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="action_health_claim_configuration" model="ir.actions.act_window">
+            <field name="name">Settings</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="context">{'module' : 'cll_health_claim', 'bin_size': False}</field>
+        </record>
+
+    </data>
+</odoo>
