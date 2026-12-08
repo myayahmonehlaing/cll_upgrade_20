@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "CLL ZKT Attendance",
+    "version": "20.0.0.0.1",
+    "category": "Human Resources",
+    "summary": "",
+    "description": "",
+    "author": "smei",
+    "website": "https://www.smei.com.mm",
+    "company": "SME Intellect Co.,Ltd",
+    "depends": ["base", "mail", "hr", "hr_attendance", "cll_hr"],
+    "external_dependencies": {"python": ["python-dotenv", "pydantic"]},
+    "data": [
+        "security/ir.access.csv",
+        "data/ir_cron_data.xml",
+        "data/zkt_attendance_data.xml",
+        "views/res_config_settings_views.xml",
+        "wizard/retry_zkt_wizard.xml",
+        "views/attendance_log_view.xml",
+    ],
+    "license": "LGPL-3",
+    "installable": True,
+    "auto_install": False,
+    "application": False,
+}
