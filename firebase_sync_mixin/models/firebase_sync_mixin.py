@@ -45,7 +45,7 @@ class FirebaseSyncMixin(models.Model):
         collection_name, _ = self.env["firebase.sync.config"].get_config_firebase(
             model_name=self._name
         )
-        date_fields = eval(self.env["ir.config_parameter"].sudo().get_param(
+        date_fields = eval(self.env["ir.config_parameter"].sudo().get_str(
             "firebase_sync_mixin.date_fields", []
         ))
 
