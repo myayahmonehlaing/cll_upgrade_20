@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.cll.inter.company.rules</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account_inter_company_rules.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']" position="inside">
+                <field name="company_id" invisible="1"/>
+
+                <setting id="sub_inter_company" string="Inter-Company Sub-con Transactions" company_dependent="1" help="Automatically generate counterpart documents for orders/invoices between companies" groups="base.group_multi_company" title="Configure company rules to automatically create SO/PO when one of your company sells/buys to another of your company.">
+                    <field name="module_cll_purchase_inter_company_rules_sub" widget="upgrade_boolean"/>
+                    <div class="mt16">
+                        <div name="module_cll_inter_company_rules_company_id" invisible="not module_cll_purchase_inter_company_rules_sub">
+                            <field name="sub_rule_type" class="oe_inline o_light_label" widget="radio"/>
+                        </div>
+                        <div class="content-group" name="module_inter_company_rules_set_so_po" invisible="not module_cll_purchase_inter_company_rules_sub">
+                            <div class="row ml16" invisible="sub_rule_type == 'not_synchronize'">
+                                <label for="sub_intercompany_user_id" class="col-4 col-lg-4 o_light_label"/>
+                                <field name="sub_intercompany_user_id" options="{'no_create_edit': True}" require="1"/>
+                            </div>
+                            <div class="row ml16" invisible="sub_rule_type != 'sub_purchase'">
+                                <label for="sub_warehouse_id" string="Use Warehouse" class="col-4 col-lg-4 o_light_label"/>
+                                <field name="sub_warehouse_id" options="{'no_create_edit': True}"/>
+                            </div>
+                            <div class="row ml32" invisible="sub_rule_type != 'sub_purchase'">
+                                <field name="auto_validation_sub" class="col-1 col-lg-1"/>
+                                <label for="auto_validation_sub" class="col o_light_label"/>
+                            </div>
+                        </div>
+<!--                        <div class="alert alert-info" role="alert" invisible="sub_rule_type == 'not_synchronize' or not module_cll_purchase_inter_company_rules_sub">-->
+<!--                            <field name="intercompany_transaction_message" readonly='1' class="oe_inline"/>-->
+<!--                        </div>-->
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
