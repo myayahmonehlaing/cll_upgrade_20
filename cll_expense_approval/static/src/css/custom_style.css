@@ -1,0 +1,10 @@
+/* File path: my_expense_styling/static/src/css/custom_style.css */
+.my-custom-width {
+    max-width: 250px !important;
+    width:250px !important;
+}
+.o_list_renderer th[data-name="number"],
+.o_list_renderer td[data-name="number"] {
+    width: 120px !important;
+    min-width: 120px !important;
+}

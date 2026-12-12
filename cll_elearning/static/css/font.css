@@ -1,0 +1,42 @@
+@font-face {
+    font-family: 'Amiko';
+    src: url('/cll_elearning/static/fonts/Amiko-Bold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'ProductSans';
+    src: url('/cll_elearning/static/fonts/ProductSans-Bold.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+.certification-logo img{
+    position: relative;
+    top: -10px;
+}
+
+.certification-top {
+    font-family: 'Amiko' !important;
+    margin-top: -5px;
+}
+
+.certificate-title{
+    margin: 0;
+    line-height: 1.0;
+}
+
+.certification-content{
+    margin-top: -5px;
+}
+
+.signature-name,
+.user-name,
+.certification-name{
+    font-family: 'ProductSans' !important;
+}
+
+.certification-sign {
+    margin-top: 80px;
+}

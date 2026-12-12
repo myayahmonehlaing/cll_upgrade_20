@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_expense_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.expense.form.inherit</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+             <button name="action_split_wizard" position="after">
+                  <button name="action_view_sheet" type="object" string="View Report" class="oe_highlight" invisible="not sheet_id or nb_attachment &gt;= 1" data-hotkey="w"/>
+             </button>
+             <xpath expr="//form/header/button[@name='action_approve'][1]" position="attributes">
+                    <attribute name="invisible">
+                        nb_attachment == 0 or not can_approve or state != 'submitted' or use_approval
+                    </attribute>
+             </xpath>
+             <xpath expr="//form/header/button[@name='action_approve'][2]" position="attributes">
+                    <attribute name="invisible">
+                        nb_attachment &gt;= 1 or not can_approve or state != 'submitted' or use_approval
+                    </attribute>
+             </xpath>
+             <xpath expr="//form/header/button[@name='action_refuse']" position="attributes">
+                    <attribute name="invisible">
+                        state not in ('submitted', 'approved') or use_approval
+                    </attribute>
+             </xpath>
+             <xpath expr="//form/header/button[@name='action_reset'][1]" position="attributes">
+                    <attribute name="invisible">
+                        not can_reset or state in 'draft' or use_approval
+                    </attribute>
+             </xpath>
+             <xpath expr="//form/header/button[@name='action_reset'][2]" position="attributes">
+                    <attribute name="invisible">
+                        not can_reset or state in ('draft', 'posted', 'in_payment','paid') or use_approval
+                    </attribute>
+             </xpath>
+
+<!--             <xpath expr="//form/header/button[@name='action_post'][1]" position="attributes">-->
+<!--                    <attribute name="invisible">-->
+<!--                       nb_attachment == 0 or state != 'approved' or use_approval-->
+<!--                    </attribute>-->
+<!--             </xpath>-->
+<!--             <xpath expr="//form/header/button[@name='action_post'][2]" position="attributes">-->
+<!--                    <attribute name="invisible">-->
+<!--                        nb_attachment  &gt;= 1 or state != 'approved' or use_approval-->
+<!--                    </attribute>-->
+<!--             </xpath>-->
+
+<!--              <xpath expr="/form/sheet/group/group/div[4]/field[@name='total_amount']" position="attributes">-->
+<!--                    <attribute name="readonly">True</attribute>-->
+<!--              </xpath>-->
+
+
+        </field>
+    </record>
+
+
+</odoo>

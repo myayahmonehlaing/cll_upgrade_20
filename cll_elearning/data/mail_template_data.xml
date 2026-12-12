@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="survey.mail_template_certification" model="mail.template">
+            <field name="report_template_ids" eval="[(5,)]"/>
+        </record>
+    </data>
+</odoo>

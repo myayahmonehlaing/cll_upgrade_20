@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_expense_sheet_form_inherit" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.form.inherit</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="inherit_id" ref="cll_expense_approval.view_hr_expense_sheet_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="intercompany_debit_note_ids" widget="many2many_tags" invisible="1" />
+                <field name="can_create_debit_note" invisible="1" />
+                <button name="action_create_debit_note" type="object" 
+                        string="Create Debit Note" class="oe_highlight" 
+                        invisible="not can_create_debit_note" />
+            </xpath>
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <field name="intercompany_debit_note_count" invisible="1" />
+                <button name="action_open_intercompany_debit_note_view"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        type="object"
+                        invisible="intercompany_debit_note_count == 0">
+                    <field name="intercompany_debit_note_count" widget="statinfo" string="Debit Note Form"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

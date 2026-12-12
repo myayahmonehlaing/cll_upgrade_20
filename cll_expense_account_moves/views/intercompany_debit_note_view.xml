@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="debit_note_view_tree" model="ir.ui.view">
+        <field name="name">Debit Note List View</field>
+        <field name="model">intercompany.debit.note</field>
+        <field name="arch" type="xml">
+            <list string="Debit Note" delete="0">
+                <field name="name" optional="show"/>
+                <field name="facility_id" optional="show"/>
+                <field name="invoice_date" optional="show"/>
+                <field name="exp_number" optional="show"/>
+                <field name="journal_id" optional="show"/>
+                <field name="currency_id" optional="show"/>
+                <field name="currency_rate" optional="show"/>
+                <field name="attachment_ids" widget="many2many_binary" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'confirm'" decoration-danger="state == 'cancel'" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="debit_note_view_form" model="ir.ui.view"> 
+        <field name="name">Debit Note Form View</field>
+        <field name="model">intercompany.debit.note</field>
+        <field name="arch" type="xml">
+            <form delete="0">
+                <header>
+                    <button string="Confirm" name="action_confirm" invisible="state != 'draft'" type="object" class="oe_highlight" data-hotkey="v"/>
+                    <button string="Cancel" name="action_cancel" invisible="state not in ['confirm']" type="object" data-hotkey="v"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirm,cancel"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <field name="expense_sheet_id" invisible="1"/>
+                        <button name="action_open_expense_report"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o"
+                                type="object"
+                                invisible="not expense_sheet_id">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_text">Expense Report</span>
+                                </div>
+                        </button>
+
+                        <field name="invoice_count" invisible="1"/>
+                        <button name="action_open_invoices_view"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o"
+                                type="object"
+                                invisible="invoice_count == 0">
+                                <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div> 
+                    <div class="oe_title">
+                        <label for="name" string="Sequence Code"/>
+                        <h1>
+                            <field name="name" placeholder="Sequence Code" readonly="state != 'draft'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="facility_id" readonly="0"/>
+                            <field name="company_id" invisible="1" options="{'no_create': True}"/>
+                            <field name="invoice_date" readonly="0"/>
+                        </group>
+                        <group>
+                            <field name="exp_number" readonly="0"/>
+                            <label for="journal_id" string="Journal"/>
+                            <div class="o_row">
+                                <field name="journal_id" class="oe_inline" readonly="state != 'draft'"/>
+                                <span> In </span>
+                                <field name="currency_id" class="oe_inline" readonly="0"/>
+                            </div>
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="currency_rate" readonly="state != 'draft'" invisible="currency_id == company_currency_id"/>
+                            <field name="attachment_ids" readonly="state != 'draft'" widget="many2many_binary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="debit_note_lines">
+                            <field name="debit_note_line" readonly="state != 'draft'">
+                                <form string="Debit Note Line">
+                                    <group>
+                                        <group>
+                                            <field name="debit_note_id" invisible="1" force_save="1"/>
+                                            <field name="partner_id"/>
+                                            <field name="product_id"/>
+                                            <field name="name"/>
+                                            <field name="account_id"/>
+                                        </group>
+                                        <group>
+                                            <field name="quantity"/>
+                                            <field name="product_uom_id"/>
+                                            <field name="currency_id" invisible="1"/>
+                                            <field name="price"/>
+                                            <field name="total_amt"/>
+                                        </group>
+                                    </group>
+                                </form>
+                                <list string="Debit Note Line" editable="bottom">
+                                    <field name="currency_id" column_invisible="1" force_save="1" optional="hide"/>
+                                    <field name="debit_note_id" column_invisible="1" optional="hide"/>
+                                    <field name="partner_id" optional="show"/>
+                                    <field name="product_id" optional="show"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="account_id" optional="show" 
+                                           groups="account.group_account_readonly"
+                                           options="{'no_quick_create': True}"
+                                           domain="[('account_type', 'not in', ('asset_receivable', 'liability_payable', 'off_balance'))]"
+                                           required="1"/>
+                                    <field name="quantity" optional="show"/>
+                                    <field name="product_uom_id" readonly="0" optional="show"/>
+                                    <field name="currency_id" column_invisible="1" optional="show"/>
+                                    <field name="price" optional="show"/>
+                                    <field name="total_amt" optional="show" widget="monetary"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer" colspan="2" name="expense_total">
+                                <div class="oe_inline o_td_label">
+                                    <label for="total_db_amount"/>
+                                </div>
+                                <field name="total_db_amount" nolabel="1" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <div class="clearfix"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+  
+    <record id="action_debit_note_menu" model="ir.actions.act_window">
+        <field name="name">Debit Note</field>
+        <field name="res_model">intercompany.debit.note</field>
+        <field name="view_mode">list,form</field>
+        <!-- <field name="view_id" ref="view_move_tree"/> -->
+        <!-- <field name="search_view_id" ref="view_account_move_filter"/> -->
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Debit Note
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_action_debit_note_menu" name="Debit Note" action="action_debit_note_menu" 
+              parent="account.menu_finance_receivables" sequence="100" 
+              groups="account.group_account_invoice" />
+    
+</odoo>

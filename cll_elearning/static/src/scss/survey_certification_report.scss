@@ -1,0 +1,135 @@
+
+@font-face {
+    font-family: "certification-modern";
+    src: url("/survey/static/src/fonts/Trueno-wml2.otf") format("opentype");
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: "certification-modern";
+    src: url("/survey/static/src/fonts/TruenoBd.otf") format("opentype");
+    font-weight: bold;
+}
+
+#o_survey_course_certification.certification-wrapper {
+    position: relative;
+    margin-left: -4mm;
+    margin-right: -4mm;
+    overflow: hidden;
+    width: fit-content;
+
+    .certification {
+        margin-top:15px;
+        position: relative;
+        text-align: center;
+        background-image: url("/cll_elearning/static/src/img/cll_health_background_logo1.jpg");
+        background-position: 50% 70%;
+        background-size: 50% ;
+        background-repeat: no-repeat;
+
+        .certification-top {
+
+            h1 {
+                font-size: 60pt;
+                text-transform: uppercase;
+                line-height: 20pt;
+
+                span {
+                    font-size: 20pt;
+                   }
+            }
+        }
+        .certification-logo {
+
+            padding-top:35px;
+
+            }
+
+        .certification-content {
+            p {
+                font-size: 12pt;
+                color: #575c5f;
+
+                .user-name {
+                    font-size: 30pt;
+                    line-height: 1.5;
+                    color: #282f33;
+
+                }
+
+                .certification-name {
+                    font-size: 18pt;
+                    line-height: 2;
+                    text-transform: uppercase;
+                    color: #282f33;
+                }
+            }
+        }
+
+        .certification-bottom {
+            position: absolute;
+
+            .certification-date-wrapper {
+                width: 80mm;
+                padding: 10mm;
+                text-align: center;
+
+            }
+
+        }
+
+    }
+
+    &.cll_health {
+
+        .certification {
+            font-family: "certification-modern", sans-serif;
+            width: 290mm;
+            height: 185mm;
+            text-align: center;
+
+            .certification-top {
+                padding-top: 15mm;
+                padding-bottom: 10mm;
+                color: #282f33;
+
+                h1 b {
+                    font-weight: bold;
+                }
+            }
+
+            .certification-sign .signature{
+                  margin-top:20px;
+                  display: inline-block;
+                  width : 120px;
+                  line-height : 25px;
+                  font-size: 12pt;
+                  white-space: nowrap;
+
+                  .signature-entity{
+                        color: #575c5f;
+                      }
+                }
+        }
+
+        .certification-bottom {
+                width: 310mm;
+                height:94px;
+                background-image: url("/cll_elearning/static/src/img/cll_health_bottom_line.svg");
+                background-repeat: no-repeat;
+                background-size: 100% auto;
+                background-position: bottom center;
+
+             .certification-number {
+                right:20px;
+                text-align: right;
+                color: #6b6d70;
+                position: absolute;
+                font-size: 10pt;
+                bottom:25px;
+            }
+
+            }
+
+    }
+}

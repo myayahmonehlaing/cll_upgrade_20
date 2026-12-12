@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- QWeb Reports -->
+        <record id="survey_certification_report" model="ir.actions.report">
+            <field name="name">Certifications</field>
+            <field name="model">survey.certification</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">cll_elearning.certification_report_view</field>
+            <field name="print_report_name">'Certification - %s' % (object.survey_id.display_name)</field>
+            <field name="attachment">'certification.pdf'</field>
+            <field name="binding_model_id" ref="model_survey_certification"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="survey.paperformat_survey_certification"/>
+        </record>
+    </data>
+</odoo>

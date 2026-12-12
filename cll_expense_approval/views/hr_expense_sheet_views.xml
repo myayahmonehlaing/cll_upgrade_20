@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+      <record id="view_hr_expense_sheet_search" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.search</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="arch" type="xml">
+            <search string="Expense Sheet">
+                <field name="name"/>
+                <separator/>
+                <filter invisible="1" string="My Activities" name="filter_activities_my"
+                    domain="[('activity_user_id', '=', uid)]"/>
+                <separator invisible="1"/>
+                <filter invisible="1" string="Late Activities" name="activities_overdue"
+                    domain="[('my_activity_date_deadline', '&lt;', 'today')]"
+                    help="Show all records whose next activity date is past"/>
+                <filter invisible="1" string="Today Activities" name="activities_today"
+                    domain="[('my_activity_date_deadline', '=', 'today')]"/>
+                <filter invisible="1" string="Future Activities" name="activities_upcoming_all"
+                    domain="[('my_activity_date_deadline', '&gt;', 'today')]"/>
+                <separator/>
+                <filter string="Warnings" name="activities_exception"
+                    domain="[('activity_exception_decoration', '!=', False)]"/>
+                <group>
+                    <filter name="group_user" string="Responsible" context="{'group_by':'user_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by':'date'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by':'state'}"/>
+                    <filter name="group_approval_status" string="Approval Status" context="{'group_by':'approval_condition_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_hr_expense_sheet_list" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.list</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="date"/>
+                <field name="user_id"/>
+                <field name="company_id" optional="hide"/>
+                <field name="total_amount" widget="monetary" sum="Total"/>
+                 <field name="currency_id" optional="hide"/>
+                <field name="state" decoration-success="state == 'done'" decoration-info="state == 'draft'"
+                       decoration-warning="state == 'submit'" decoration-danger="state == 'refused'"
+                       decoration-muted="state == 'cancel'" widget="badge" />
+                <field name="approval_condition_status" widget="badge" optional="hide"
+                      decoration-info="approval_condition_status == 'To Submit'" decoration-danger="'Refused' in approval_condition_status or 'Cancelled' in approval_condition_status "
+                            decoration-success="approval_condition_status == 'All Approved'" decoration-warning="'waiting' in approval_condition_status" />
+
+            </list>
+        </field>
+    </record>
+    <record id="view_hr_expense_sheet_form" model="ir.ui.view">
+        <field name="name">hr.expense.sheet.form</field>
+        <field name="model">hr.expense.sheet</field>
+        <field name="arch" type="xml">
+            <form string="Expense Sheet">
+            <header>
+                <field name="user_status" invisible="1"/>
+                <field name="use_approval" invisible="1"/>
+                <button name="action_validate" string="Validate" type="object" invisible="state != 'draft' or use_approval" class="btn-primary"/>
+                <button name="action_post" groups="cll_account_move_approval.post_and_register_payment_permission_group" string="Post Journal Entries" type="object" invisible="state != 'approved'" class="btn-primary"/>
+                <button name="action_draft" string="Set to Draft" type="object" invisible="not can_reset or state not in ('refused','cancel','posted')" />
+                <button name="action_submit" string="Submit" type="object" invisible="state != 'draft' or not use_approval" class="btn-primary" data-hotkey="q"/>
+                <button name="approve_approval_approver" string="Approve" type="object" invisible="user_status != 'submit'" class="btn-primary" data-hotkey="v"/>
+                <button name="action_withdraw"
+                    string="Withdraw"
+                    invisible = "user_status != 'approve' or state !='submit' "
+                    type="object"
+                    groups="hr_expense.group_hr_expense_team_approver"
+                    data-hotkey="w"/>
+                <button name="%(cll_base_approval_rule.approval_refuse_wizard_action)d"  type="action" string="Refuse"  invisible="state in ['approved', 'refused', 'cancel'] or user_status != 'submit'" data-hotkey="z"/>
+                <field name="state" widget="statusbar" statusbar_visible="draft,submit,approved,posted,done"/>
+             </header>
+            <sheet>
+                <div class="oe_button_box" name="button_box">
+                        <button name="action_open_account_move" class="oe_stat_button" icon="fa-bars" type="object" invisible="not account_move_ids" groups="account.group_account_invoice">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Journal Entry</span>
+                            </div>
+                        </button>
+                 </div>
+                  <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                </div>
+                <group>
+                    <group>
+                          <field name="date" readonly=" state != 'draft' and user_status != 'submit'"/>
+                          <field name="user_id"  readonly=" state != 'draft'"/>
+                          <field name="company_id"  readonly=" state != 'draft'"/>
+                    </group>
+                    <group>
+                       <field name="employee_id"  context="{'default_company_id': company_id}" widget="many2one_avatar_employee"
+                                   options="{'relation': 'hr.employee'}" readonly=" state != 'draft' and user_status != 'submit'"/>
+                       <field name="manager_id" readonly=" state != 'draft' and user_status != 'submit'"/>
+                       <field name="department_id" readonly=" state != 'draft' and user_status != 'submit'"/>
+                       <field name="use_facility" invisible="1"/>
+                       <field name="facility_id"  readonly="state != 'draft'" options="{'no_create': True}" invisible="not use_facility" required="use_facility"/>
+                       <field name="advance_id" readonly=" state != 'draft' and user_status != 'submit'"/>
+                      <field name="is_multiple_currency" />
+                      <field name="currency_rate" readonly="state in ('approved','done','refused')" invisible="not is_multiple_currency"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Expense">
+                    <field name="expense_ids"  readonly=" state != 'draft'"
+                    context="{'default_employee_id': employee_id}" >
+                        <list >
+                            <field name="company_currency_id" column_invisible="True"/>
+                            <field name="employee_id" widget="many2one_avatar_employee" readonly="not is_editable"/>
+                            <field name="name" readonly="not is_editable"/>
+
+                            <!--  Optional -->
+
+                            <field name="visiting_professional_id" />
+                            <field name="department_id" optional="hide" readonly="True"/>
+                            <field name="date" optional="show" readonly="not is_editable"/>
+                            <field name="product_id" optional="show" readonly="not is_editable" required="1"/>
+                            <field name="payment_mode" optional="show" readonly="not is_editable"/>
+                            <field name="account_id" optional="hide" groups="account.group_account_readonly" readonly="not is_editable"/>
+                            <field name="journal_id" optional="hide" groups="account.group_account_readonly" readonly="True"/>
+                            <field name="payment_method_line_id" optional="hide" groups="account.group_account_readonly" readonly="not is_editable"/>
+                            <field name="manager_id" optional="hide" readonly="not is_editable"/>
+                            <field name="company_id" optional="hide" groups="base.group_multi_company" readonly="True"/>
+                            <field name="total_amount" sum="Total Amount" widget="monetary" readonly="not is_editable or product_has_cost" options="{'currency_field': 'company_currency_id'}" decoration-bf="1"/>
+                            <field name="total_amount_currency" widget="monetary" readonly="not is_editable or not is_multiple_currency or product_has_cost" options="{'currency_field': 'currency_id'}" optional="hide" decoration-bf="1" groups="base.group_multi_currency"/>
+                            <field name="nb_attachment" widget="nb_attachment" nolabel="1" readonly="True"/>
+                            <field name="currency_id" optional="hide" readonly="not is_editable or product_has_cost" groups="base.group_multi_currency"/>
+                            <!--  Always Shown end -->
+                             <field name="state" optional="show" readonly="True" decoration-info="state == 'draft'" decoration-success="state in ['approved', 'posted', 'in_payment', 'paid']" decoration-warning="state == 'submitted'" decoration-danger="state == 'refused'" widget="badge"/>
+                        </list>
+                    </field>
+                    </page>
+                     <page string="Description">
+                        <field name="description" />
+                    </page>
+                    <page name="approvers" string="Approvers" invisible="not use_approval">
+                        <group>
+                            <group>
+                                <field name="approval_condition_ids" widget="many2many_checkboxes" readonly="state !='draft'"/>
+                            </group>
+                            <group>
+                                  <field name="optional_approver_id" string="Director" options="{'no_create': True}" readonly="state !='draft'"/>
+                                  <field name="approval_rule_id"  readonly="1" options="{'no_create': True}" force_save="1"/>
+                            </group>
+                        </group>
+                         <field name="approver_ids" mode="list" string="Approvers" readonly="True">
+                             <list  decoration-success="status=='approved'"  decoration-primary="status == 'submit'" decoration-warning="status == 'waiting'" decoration-danger="status in ['refused','cancel']" no_open="1">
+                                    <field name="company_id" column_invisible="True"/>
+                                    <field name="user_id" string="Approver" />
+                                    <field name="status"/>
+                                    <field name="name" string="Role"/>
+                             </list>
+                               <kanban class="o_kanban_mobile">
+                                    <templates>
+                                        <t t-name="card" class="flex-row">
+                                            <field name="user_id"/>
+                                            <t t-if="record.status.raw_value">
+                                                <t t-set="classname" t-value="{'approved': 'text-bg-success', 'submit': 'text-bg-warning', 'refused': 'text-bg-danger'}[record.status.raw_value] || 'text-bg-light'"/>
+                                                <span t-attf-class="ms-auto rounded-pill {{ classname }}">
+                                                    <field name="status"/>
+                                                </span>
+                                            </t>
+                                        </t>
+                                    </templates>
+                              </kanban>
+                         </field>
+                    </page>
+                </notebook>
+            </sheet>
+            <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_hr_expense_sheet" model="ir.actions.act_window">
+        <field name="name">Expense Sheet</field>
+        <field name="res_model">hr.expense.sheet</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hr_expense_sheet"
+              name="Expense Reports"
+              parent="hr_expense.menu_hr_expense_root"
+              action="action_hr_expense_sheet"
+              sequence="3"/>
+
+<!--    <menuitem id="menu_employee_advance" sequence="70" parent="hr_expense.menu_hr_expense_root"-->
+<!--        action="nutrilife_account.action_move_in_invoice_advance" name="Employee Advance" />-->
+
+</odoo>
