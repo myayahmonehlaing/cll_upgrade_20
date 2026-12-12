@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+     <t t-name="cll_hr.GanttRenderer.Pill">
+        <t t-set="renderConnectors" t-value="shouldRenderRecordConnectors(pill.record)" />
+        <div class="o_gantt_pill_wrapper"
+            t-att-class="{
+                o_sample_data_disabled: isDisabled(row),
+                o_draggable: !pill.disableDrag,
+                o_undraggable: pill.disableDrag,
+                o_resizable: !pill.disableStartResize or !pill.disableStopResize,
+                'position-relative': renderConnectors
+            }"
+            t-att-style="getGridPosition(pill.grid)"
+            t-att-data-pill-id="pill.id"
+        >
+            <t t-if="renderConnectors" t-call="{{ constructor.connectorCreatorTemplate }}">
+                <t t-set="alignment" t-value="getConnectorCreatorAlignment('top')" />
+            </t>
+            <div class="o_gantt_pill position-relative h-100 align-items-center"
+                t-att-class="pill.className"
+                t-on-click.synthetic="(ev) => this.onPillClicked(ev, pill)"
+            >
+                <span
+                    t-if="pill._progress"
+                    class="position-absolute h-100 o_gantt_progress"
+                    t-attf-style="width:{{ pill._progress }}%;"
+                />
+                <span class="o_gantt_pill_title text-truncate mx-1" t-esc="pill.displayName" />
+                <div t-if="pill.disableDrag" class="o_gantt_lock fa fa-lock ms-auto me-2" />
+            </div>
+            <t t-if="renderConnectors" t-call="{{ constructor.connectorCreatorTemplate }}">
+                <t t-set="alignment" t-value="getConnectorCreatorAlignment('bottom')" />
+            </t>
+        </div>
+    </t>
+    <t t-name="cll_hr.GanttRenderer.RowContent" t-inherit="web_gantt.GanttRenderer.RowContent" t-inherit-mode="extension">
+        <xpath expr="//t[@t-call='{{ constructor.pillTemplate }}']" position="attributes">
+            <attribute name="t-call">cll_hr.GanttRenderer.Pill</attribute>
+        </xpath>
+
+    </t>
+</templates>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+      <record id="hr_employee_locations_view_map" model="ir.ui.view">
+          <field name="name">hr.employee.locations.view.map</field>
+          <field name="model">hr.employee.locations</field>
+          <field name="arch" type="xml">
+              <map res_partner="partner_id"/>
+          </field>
+      </record>
+
+      <record id="view_hr_employee_locations_search" model="ir.ui.view">
+        <field name="name">hr.employee.locations.search</field>
+        <field name="model">hr.employee.locations</field>
+        <field name="arch" type="xml">
+            <search string="HR Locations">
+                <field name="name" string="Location" filter_domain="[('name', 'ilike', self)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Name" name="name" domain="" context="{'group_by':'name'}"/>
+                </group>
+            </search>
+        </field>
+      </record>
+
+      <record model="ir.ui.view" id="view_hr_employee_locations_tree">
+        <field name="name">hr.employee.locations.tree</field>
+        <field name="model">hr.employee.locations</field>
+        <field name="arch" type="xml">
+          <list>
+            <field name="name"/>
+            <field name="partner_id"/>
+          </list>
+        </field>
+      </record>
+
+      <record model="ir.ui.view" id="view_hr_employee_locations_form">
+        <field name="name">hr.employee.locations.form</field>
+        <field name="model">hr.employee.locations</field>
+        <field name="arch" type="xml">
+          <form>
+            <sheet>
+              <group>
+                <field name="name"/>
+                <field name="partner_latitude"/>
+                <field name="partner_longitude"/>
+                <field name="radius"/>
+              </group>
+            </sheet>
+          </form>
+        </field>
+      </record>
+
+
+      <!-- actions opening views on models -->
+
+      <record id="hr_employee_locations_action_contacts_view_map" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">map</field>
+        <field name="view_id" ref="hr_employee_locations_view_map"/>
+        <field name="act_window_id" ref="cll_hr.action_hr_employee_locations"/>
+      </record>
+  
+      <record id="action_hr_employee_locations_tree" model="ir.actions.act_window.view">
+          <field name="sequence" eval="1"/>
+          <field name="view_mode">list</field>
+          <field name="view_id" ref="view_hr_employee_locations_tree"/>
+          <field name="act_window_id" ref="cll_hr.action_hr_employee_locations"/>
+      </record>
+
+      <record model="ir.actions.act_window" id="action_hr_employee_locations">
+        <field name="name">Hr Locations</field>
+        <field name="res_model">hr.employee.locations</field>
+        <field name="search_view_id" ref="view_hr_employee_locations_search"/>
+        <field name="view_mode">list,form</field>
+
+      </record>
+
+      <!-- menu categories -->
+
+      <menuitem name="Hr Locations" id="menu_cll_hr_employee_locations" parent="hr_attendance.menu_hr_attendance_settings"
+      groups="hr_attendance.group_hr_attendance_manager" action="action_hr_employee_locations" sequence="105"/>
+
+    </data>
+</odoo>

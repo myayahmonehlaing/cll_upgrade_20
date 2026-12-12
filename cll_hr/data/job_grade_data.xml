@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="non_late_deduction" model="hr.job.grade">
+        <field name="name">Non Late Deduction</field>
+        <field name="nab_amount">0</field>
+        <field name="nlb_amount">0</field>
+        <field name="non_absent">True</field>
+    </record>
+    <record id="Executive_jog_grade" model="hr.job.grade">
+        <field name="name">Executive</field>
+        <field name="nab_amount">16000</field>
+        <field name="nlb_amount">16000</field>
+        <field name="non_absent">False</field>
+    </record>
+    <record id="Assistant_job_grade" model="hr.job.grade">
+        <field name="name">Assistant</field>
+        <field name="nab_amount">16000</field>
+        <field name="nlb_amount">16000</field>
+        <field name="non_absent">False</field>
+    </record>
+    <record id="officer_job_grade" model="hr.job.grade">
+        <field name="name">Officer</field>
+        <field name="nab_amount">16000</field>
+        <field name="nlb_amount">16000</field>
+        <field name="non_absent">False</field>
+    </record>
+</odoo>

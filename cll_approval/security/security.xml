@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+       <record id="group_copy_to_po_permission" model="res.groups">
+        <field name="name"> Copy to PO Permission </field>
+       </record>
+
+       <record id="group_create_transfer_permission" model="res.groups">
+            <field name="name"> Create Transfer Permission </field>
+       </record>
+
+<!--       <record id="approval_request_purchase_user_rule" model="ir.rule">-->
+<!--            <field name="name">Approval Request: Purchase User rule</field>-->
+<!--            <field name="model_id" ref="approvals.model_approval_request"/>-->
+<!--            <field name="groups" eval="[(4, ref('purchase.group_purchase_user'))]"/>-->
+<!--            <field name="perm_read" eval="1"/>-->
+<!--            <field name="perm_write" eval="1"/>-->
+<!--            <field name="perm_create" eval="0"/>-->
+<!--            <field name="perm_unlink" eval="0"/>-->
+<!--            <field name="domain_force">[(1, '=', 1)]</field>-->
+<!--        </record>-->
+<!--       <record id="approval_product_line_purchase_user_rule" model="ir.rule">-->
+<!--            <field name="name">Approval Product Line: Purchase User rule</field>-->
+<!--            <field name="model_id" ref="approvals.model_approval_product_line"/>-->
+<!--            <field name="groups" eval="[(4, ref('purchase.group_purchase_user'))]"/>-->
+<!--            <field name="perm_read" eval="1"/>-->
+<!--            <field name="perm_write" eval="1"/>-->
+<!--            <field name="perm_create" eval="0"/>-->
+<!--            <field name="perm_unlink" eval="0"/>-->
+<!--            <field name="domain_force">[(1, '=', 1)]</field>-->
+<!--        </record>-->
+<!--           <record id="approval_approver_purchase_user_rule" model="ir.rule">-->
+<!--            <field name="name">Approval Approver: Purchase User rule</field>-->
+<!--            <field name="model_id" ref="approvals.model_approval_approver"/>-->
+<!--            <field name="groups" eval="[(4, ref('purchase.group_purchase_user'))]"/>-->
+<!--            <field name="perm_read" eval="1"/>-->
+<!--            <field name="perm_write" eval="0"/>-->
+<!--            <field name="perm_create" eval="0"/>-->
+<!--            <field name="perm_unlink" eval="0"/>-->
+<!--            <field name="domain_force">[(1, '=', 1)]</field>-->
+<!--        </record>-->
+<!--       <record id="approval_request_stock_user_rule" model="ir.rule">-->
+<!--            <field name="name">Approval Approver: Stock User rule</field>-->
+<!--            <field name="model_id" ref="approvals.model_approval_request"/>-->
+<!--            <field name="groups" eval="[(4, ref('stock.group_stock_user'))]"/>-->
+<!--            <field name="perm_read" eval="1"/>-->
+<!--            <field name="perm_write" eval="0"/>-->
+<!--            <field name="perm_create" eval="0"/>-->
+<!--            <field name="perm_unlink" eval="0"/>-->
+<!--            <field name="domain_force">[(1, '=', 1)]</field>-->
+<!--        </record>-->
+
+</odoo>

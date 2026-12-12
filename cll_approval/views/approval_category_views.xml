@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <record id="approval_category_view_form_cll_inherit" model="ir.ui.view">
+        <field name="name">approval.category.view.cll.form.inherit</field>
+        <field name="model">approval.category</field>
+        <field name="inherit_id" ref="approvals.approval_category_view_form"/>
+        <field name="arch" type="xml">
+            <field name="create_rfq" position="before">
+                 <field name="approval_type" />
+            </field>
+             <field name="company_id" position="before">
+                    <field name="follower_ids"  widget="many2many_tags"/>
+             </field>
+        </field>
+   </record>
+</odoo>

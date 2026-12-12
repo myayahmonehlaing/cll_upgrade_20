@@ -1,0 +1,47 @@
+<odoo>
+	<data>
+	
+	    <record id="payslip_report_form_view" model="ir.ui.view">
+			<field name="name">payslip.report.wizard.form</field>
+			<field name="model">payslip.report.wizard</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+				
+		        <form string="Stock Report">
+	                <group>
+		        		<group>
+		                    <field name="employee_ids" widget="many2many_tags" options="{'no_create':True, 'no_open':True}"/>
+		                    <field name="department_ids" widget="many2many_tags" options="{'no_create':True, 'no_open':True}"/>
+		                </group>
+		                <group>
+							<label for="from_date" string="Period"/>
+							<div class="o_row">
+                                <field name="from_date" widget="daterange" options="{'end_date_field': 'to_date'}"/>
+                                <field name="to_date" invisible="1"/>
+                            </div>
+		                    <field name="company_id" options="{'no_create':True, 'no_open':True}"/>
+		                </group>
+		        	</group>
+
+	                <footer>
+	                    <button name="print_excel_report" string="Export" type="object" class="oe_highlight"/> or 
+	                    <button string="Cancel" class="oe_link" special="cancel"/>
+	                </footer>
+		          	
+		        </form>
+	    	</field>
+	    </record>
+		
+	    <record id="action_payslip_report_xlsx" model="ir.actions.act_window">
+			<field name="name">Payslip Report</field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">payslip.report.wizard</field>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="payslip_report_form_view"/>
+			<field name="target">new</field>
+	    </record>
+		
+		<menuitem id="menu_report_payslip_xlsx" action="action_payslip_report_xlsx" parent="hr_payroll.menu_hr_payroll_report" sequence="30"/>
+	
+	</data>
+</odoo>

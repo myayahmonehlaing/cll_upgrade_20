@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_zkt_record,access.zkt.record,model_zkt_record,base.group_user,crud,
+acess_zkt_retry_wizard,access.retry.zkt.wizard,model_retry_zkt_wizard,base.group_user,crud,

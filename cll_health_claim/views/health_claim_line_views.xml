@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_health_claim_line_filter" model="ir.ui.view">
+        <field name="name">health.claim.line.filter</field>
+        <field name="model">health.claim.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Benefit Details">
+                <field string="Employee Benefit" name="name" filter_domain="['|', '|', ('claim_id', 'ilike', self), ('name', 'ilike', self), ('product_id', 'ilike', self)]"/>
+                <field name="medical_type_id" string="Medical Type"/>
+                <field name="expense_date" string="Expense Date" widget="date"/>
+                <separator/>
+
+                <group >
+                    <filter name="group_benefit" string="Medical Benefit" context="{'group_by':'claim_id'}"/>
+                    <filter name="group_date" string="Expense Date" context="{'group_by':'expense_date'}"/>
+                    <filter name="group_type" string="Medical Type" context="{'group_by':'medical_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_health_claim_line_form" model="ir.ui.view">
+        <field name="name">health.claim.line.form</field>
+        <field name="model">health.claim.line</field>
+        <field name="arch" type="xml">
+            <form string="Employee Benefit Detail" create="false" duplicate="false" write="false">
+                <header>
+                    <button name="action_view_claim" type="object" string="View Benefit" class="oe_highlight" data-hotkey="w"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <group>
+                            <field name="name"/>
+                            <field name="medical_type_id"/>
+                            <field name="product_id"/>
+                            <field name="expense_date"/>
+                        </group>
+                        <group>
+                            <field name="account_id"/>
+                            <field name="currency_id"/>
+                            <field name="amount"/>
+                            <field name="amount_company_currency"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_health_claim_line_tree" model="ir.ui.view">
+        <field name="name">health.claim.line.tree</field>
+        <field name="model">health.claim.line</field>
+        <field name="arch" type="xml">
+            <list string="Health Claim Lines" create="false" duplicate="false">
+                <field name="name"/>
+                <field name="medical_type_id"/>
+                <field name="product_id"/>
+                <field name="expense_date"/>
+                <field name="account_id"/>
+                <field name="currency_id"/>
+                <field name="amount" string="Amount In Currency"/>
+                <field name="amount_company_currency" string="Amount(MMK)"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_health_claim_line" model="ir.actions.act_window">
+        <field name="name">Employee Benefit Details</field>
+        <field name="res_model">health.claim.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_health_claim_line_filter"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                    No data yet!
+            </p>
+        </field>
+    </record>
+
+</odoo>

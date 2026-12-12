@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+     <record id="view_survey_certification_signature_tree" model="ir.ui.view">
+        <field name="name">survey.certification.signature.tree</field>
+        <field name="model">survey.certification.signature</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="job_position"/>
+                <field name="signature" widget="binary"/>
+            </list>
+        </field>
+    </record>
+
+     <!-- TREE VIEW -->
+    <record id="view_survey_certification_tree" model="ir.ui.view">
+        <field name="name">survey.certification.tree</field>
+        <field name="model">survey.certification</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="channel_id"/>
+                <field name="survey_id"/>
+                <field name="partner_id"/>
+                <field name="channel_user_id"/>
+                <field name="succeeded_input_id"/>
+                <field name="date"/>
+                <field name="certification_template_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_survey_certification_from" model="ir.ui.view">
+        <field name="name">survey.certification.form</field>
+        <field name="model">survey.certification</field>
+        <field name="arch" type="xml">
+           <form string="Certification Template" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                         <group>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="channel_id"/>
+                            <field name="survey_id"/>
+                         </group>
+                         <group>
+                             <field name="partner_id"/>
+                             <field name="channel_user_id"/>
+                            <field name="succeeded_input_id"/>
+                            <field name="certification_template_id" invisible="1"/>
+                         </group>
+                    </group>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="view_certification_template_filter" model="ir.ui.view">
+        <field name="name">survey.certification.filter</field>
+        <field name="model">survey.certification</field>
+        <field name="arch" type="xml">
+            <search string="Survey Certification">
+                <field name="name"/>
+                <field name="channel_id"/>
+                <field name="survey_id"/>
+                <separator/>
+                 <group>
+                    <filter name="group_channel" string="Channel" context="{'group_by':'channel_id'}"/>
+                    <filter name="group_survey" string="Survey" context="{'group_by':'survey_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by':'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+        <!-- TREE VIEW -->
+    <record id="view_certification_template_tree" model="ir.ui.view">
+        <field name="name">survey.certification.template.tree</field>
+        <field name="model">survey.certification.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="prefix"/>
+                <field name="signature_ids" widget="many2many_tags"/>
+                <field name="report_layout_id" optional="hide"/>
+                <field name="sequence_id" optional="hide"/>
+
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_certification_template_form" model="ir.ui.view">
+        <field name="name">survey.certification.template.form</field>
+        <field name="model">survey.certification.template</field>
+        <field name="arch" type="xml">
+            <form string="Certification Template">
+                <sheet>
+                    <group>
+                         <group>
+                              <field name="name"/>
+                              <field name="signature_ids" widget="many2many_tags"/>
+                         </group>
+                         <group>
+                              <field name="sequence_id"/>
+                              <field name="report_layout_id"/>
+                         </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_survey_certification_signature" model="ir.actions.act_window">
+        <field name="name">Signatures</field>
+        <field name="res_model">survey.certification.signature</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_survey_certification" model="ir.actions.act_window">
+        <field name="name">Certifications</field>
+        <field name="res_model">survey.certification</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_certification_template" model="ir.actions.act_window">
+        <field name="name">Certification Templates</field>
+        <field name="res_model">survey.certification.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+        <!-- CERTIFICATIONS -->
+    <menuitem id="menu_survey_certification"
+              name="Certifications"
+              parent="website_slides.website_slides_menu_report"
+              action="action_survey_certification"
+              sequence="10"/>
+
+    <!-- TEMPLATES -->
+    <menuitem id="menu_certification_template"
+              name="Certification Templates"
+              parent="website_slides.website_slides_menu_configuration"
+              action="action_certification_template"
+              sequence="20"/>
+
+    <menuitem id="menu_certification_signature"
+              name="Signatures"
+              parent="website_slides.website_slides_menu_configuration"
+              action="action_survey_certification_signature"
+              sequence="25"/>
+
+
+</odoo>

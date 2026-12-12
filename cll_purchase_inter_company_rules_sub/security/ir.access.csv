@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_inter_center_facility,cll_purchase_inter.cll_purchase_inter,model_inter_center_facility,base.group_user,crud,

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="view_hr_payslip_form_inherit" model="ir.ui.view">
+            <field name="name">hr.payslip.form.inherit</field>
+            <field name="model">hr.payslip</field>
+            <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+            <field name="arch" type="xml">
+                  <field name="paid_date" position="before" >
+                      <field name="overtime_hours" readonly="state in ['done','paid']"/>
+                      <field name="bonus_amount" readonly="state in ['done','paid']"/>
+                  </field>
+                  <field name="paid_date" position="after" >
+                      <field name="can_view_payslip_attachment" />
+                  </field>
+                  <page name="account_info" position="before">
+                      <page name="account_info" string="Paid PIT">>
+                           <field name="pit_line_ids" colspan="4" nolabel="1" readonly="state not in ['draft', 'verify']">
+                                <list string="PIT Lines" editable="bottom" >
+                                    <field name="automatic" column_invisible="1" />
+                                    <field name="name" readonly="automatic"/>
+                                    <field name="code" readonly="automatic"/>
+                                    <field name="amount" readonly="automatic"/>
+                                    <field name="month_count" readonly="automatic" optional="hide"/>
+                                </list>
+                         </field>
+                      </page>
+                  </page>
+            </field>
+        </record>
+        <record id="action_make_view_payslip_attachment" model="ir.actions.server">
+            <field name="name">Grant Payslip Attachment Access </field>
+            <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+            if records:
+                res = records.filtered(lambda ps: ps.state in {'done', 'paid'})
+                res.write({'can_view_payslip_attachment':True})
+            </field>
+        </record>
+</odoo>

@@ -1,0 +1,100 @@
+<odoo>
+    <record id="view_health_claim_filter_report" model="ir.ui.view">
+        <field name="name">health.claim.usage.report.filter</field>
+        <field name="model">health.claim.usage.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Time Off">
+                <field name="employee_id"/>
+                <filter domain="[('allocation_state','in',('confirm','validate'))]" string="To Approve" name="approve"/>
+                <filter string="Approved Allocation" domain="[('allocation_state', '=', 'validate')]" name="validated"/>
+                <separator/>
+                <filter string="Usage" domain="[('line_type', '=', 'usage')]" name="leave_type_timeoff"/>
+                <filter string="Allocations" domain="[('line_type', '=', 'allocation')]" name="leave_type_allocations"/>
+                <separator/>
+                <filter string="My Department" name="department" domain="[('department_id.manager_id.user_id', '=', uid)]" help="My Department"/>
+                <separator/>
+                <separator/>
+                <filter string="My Requests" name="my_leaves" domain="[('employee_id.user_id', '=', uid)]"/>
+                <field name="department_id" operator="child_of"/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by':'line_type'}"/>
+                    <filter name="group_original_currency" string="Currency" context="{'group_by':'original_currency_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter name="group_date_from" string="Start Date" context="{'group_by':'allocation_date_from'}"/>
+                </group>
+                <searchpanel>
+                    <field name="original_currency_id" string="Currency" icon="fa-dollar"/>
+                    <field name="allocation_state" string="Status"/>
+                    <field name="line_type" string="Type"/>
+                    <field name="department_id" string="Department" icon="fa-users"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="health_claim_usage_report_graph" model="ir.ui.view">
+        <field name="name">report.health.claim.usage.report.leave_all.graph</field>
+        <field name="model">health.claim.usage.report</field>
+        <field name="arch" type="xml">
+            <graph string="Health Claim Balance" sample="1">
+                <field name="employee_id"/>
+                <field name="amount" string="Amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="health_claim_usage_report_pivot" model="ir.ui.view">
+        <field name="name">report.health.claim.usage.report.leave_all.pivot</field>
+        <field name="model">health.claim.usage.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Health Claim Balance" sample="1">
+                <field name="employee_id"/>
+                <field name="amount" string="Amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_health_claim_usage_report_tree" model="ir.ui.view">
+        <field name="name">health.claim.usage.report.tree</field>
+        <field name="model">health.claim.usage.report</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="original_currency_id" column_invisible="1"/>
+                <field name="employee_id"/>
+                <field name="fingerprint_id"/>
+                <field name="medical_type_id"/>
+                <field name="line_type"/>
+                <field name="original_amount" sum="Original Amount" widget="monetary" string="Amount In Currency"/>
+                <field name="amount" sum="Remaining Balance" widget="monetary" string="Amount(MMK)"/>
+                <field name="expense_date"/>
+                <field name="allocation_date_from"/>
+                <field name="allocation_date_to"/>
+                <field name="allocation_state"/>
+                <field name="company_id"/>
+                <field name="department_id"/>
+                <field name="allocation_type"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_health_claim_usage_report" model="ir.actions.act_window">
+        <field name="name">Employee Benefit Balance</field>
+        <field name="res_model">health.claim.usage.report</field>
+        <field name="search_view_id" ref="view_health_claim_filter_report"/>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="context">{'search_default_group_type': 1, 'search_default_group_employee': 1, 'search_default_group_original_currency': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data yet!
+            </p>
+        </field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No data to display
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,25 @@
+id,name,model_id,group_id/id,operation,domain
+hr_attendance_request_attendance_manager,Attendance Request Manager,hr.attendance.request,cll_hr.group_hr_attendance_custom_manager,crud,"['|','|','|','|',('employee_id.user_id', '=', user.id),
+                ('employee_id.approver1_super_id.user_id', '=', user.id),
+                ('employee_id.approver1_hod_id.user_id', '=', user.id),
+                ('employee_id.approver2_hr_id.user_id', '=', user.id),
+                ('approver_ids.user_id', '=', user.id)
+                  ]"
+duty_swap_custom_manager,Duty Change: Manager,duty.swap,cll_hr.group_hr_attendance_custom_manager,crud,"['|','|','|','|',('employee1_id.user_id', '=', user.id),
+                   ('employee1_id.approver1_super_id.user_id', '=', user.id),
+                    ('employee1_id.approver1_hod_id.user_id', '=', user.id),
+                    ('employee1_id.approver2_hr_id.user_id', '=', user.id),
+                    ('approver_ids.user_id', '=', user.id)
+                  ]"
+hr_overtime_request_manager,Overtime request : Manager,overtime.request,cll_hr.group_hr_attendance_custom_manager,crud,"['|','|','|','|',('employee_id.user_id', '=', user.id),
+                    ('employee_id.approver1_super_id.user_id', '=', user.id),
+                    ('employee_id.approver1_hod_id.user_id', '=', user.id),
+                    ('employee_id.approver2_hr_id.user_id', '=', user.id),
+                    ('approver_ids.user_id', '=', user.id),
+                  ]"
+hr_holidays.hr_leave_rule_user_read,Time Off All Approver read,hr.leave,hr_holidays.group_hr_holidays_user,crud,"['|','|','|','|',('employee_id.user_id', '=', user.id),
+                    ('employee_id.approver1_super_id.user_id', '=', user.id),
+                    ('employee_id.approver1_hod_id.user_id', '=', user.id),
+                    ('employee_id.approver2_hr_id.user_id', '=', user.id),
+                    ('approver_ids.user_id', '=', user.id)
+                  ]"

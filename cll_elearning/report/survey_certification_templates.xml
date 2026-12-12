@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="cll_survey_certification_report_view">
+            <!-- Style classes to be applied to '#o_survey_certification': [no class](purple), gold, blue -->
+            <div id="o_survey_course_certification" t-att-data-oe-model="c._name" t-att-data-oe-id="c.id"
+                class="article certification-wrapper cll_health">
+                <div class="certification">
+                    <div class="certification-logo">
+                           <img t-att-src="'/cll_elearning/static/src/img/cll_health_logo.png'" width="190"/>
+                    </div>
+
+                    <div class="certification-top">
+                        <h1><b>Certificate</b>
+                            <br/><br/><span t-if="c.succeeded_input_id.scoring_success">of achievement</span>
+                        </h1>
+                    </div>
+
+                    <div class="page certification-content">
+                        <div class="oe_structure"/>
+                        <div t-if="c.succeeded_input_id.scoring_success">
+                        <div class="oe_structure"/>
+                            <p> <span>This certificate is proudly awarded to</span>
+                                <br/>
+                                <t t-set="certif_style" t-value="''"/>
+                                <t t-set="certified_name" t-value="c.partner_id.name or c.partner_id.email or ''"/>
+
+                                <span class="user-name" t-out="certified_name">DEMO_CERTIFIED_NAME</span>
+
+                                <br/> <span> has been successfully completed</span>
+                                <br/><b>“ <span class="certification-name" t-field="c.channel_id.display_name">Functional Training</span> ”</b>
+                                <br/>
+                                 on   <t t-out="c.date.strftime('%B %d, %Y')" />
+                             </p>
+                            <div class="oe_structure"/>
+                        </div>
+                    </div>
+
+                    <div class="certification-sign">
+                        <div class="oe_structure"/>
+                        <t t-set="sign_width" t-value=" 80 / (len(c.certification_template_id.signature_ids) + 1 )"/>
+
+                           <t t-foreach="c.certification_template_id.signature_ids" t-as="sign">
+                                <div class="text-center signature" t-att-style="'width: %s' % sign_width + '%;'">
+                                    <div class="signature-title mt-2">
+                                        <img t-att-src="image_data_uri(sign.signature)"  style="max-width: 170px; max-height: 170px;" />
+                                    </div>
+                                   <div class="signature-name">
+                                        <t t-esc="sign.name"/>
+                                    </div>
+                                    <div class="signature-entity">
+                                        <t t-esc="sign.job_position"/>
+                                    </div>
+                                </div>
+                          </t>
+
+                        <div class="signature text-center" t-att-style="'width: %s' % sign_width + '%;'">
+                                <div class="signature-title mt-2 text-center">
+                                   <t t-raw="c.channel_id.instructor_id.signature"/>
+                                </div>
+                                <div class="signature-name">
+                                    <t t-esc="c.channel_id.instructor_id.name"/>
+                                </div>
+                                <div class="signature-entity">
+                                    Instructor
+                                </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="certification-bottom">
+                     <div class="certification-number" t-if="c.succeeded_input_id.scoring_success">
+                        Certification ID: <span t-out="c.name">0000001</span>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <template id="certification_report_view">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="c">
+                   <t t-if="c.certification_template_id and c.certification_template_id.report_layout_id">
+                        <t t-call="#{c.certification_template_id.report_layout_id.xml_id}"/>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

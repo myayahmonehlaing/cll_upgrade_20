@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_visiting_professional_form" model="ir.ui.view">
+        <field name="name">hr.visiting.professional.form</field>
+        <field name="model">hr.visiting.professional</field>
+        <field name="arch" type="xml">
+            <form string="Visiting Professional">
+                <sheet>
+                    <div class="oe_button_box" name="button_box"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget='image' class="oe_avatar" options="{'size': [128, 128]}"/>
+                    <div class="oe_title mb24">
+                        <field name="active" invisible="1"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field id="individual" name="name" widget="text" class="text-break"
+                                       options="{'line_breaks': False}" default_focus="1" placeholder="e.g. Name"
+                                       nolabel="1" style="font-size: min(4vw, 2.6rem);"/>
+                            </h1>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <label for="visiting_professional_id" string="ID" class="me-2 mb-0"/>
+                            <field name="visiting_professional_id" readonly="1" nolabel="1" class="mb-0"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="work_phone" widget="phone"/>
+                            <field name="work_email" widget="email"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="company_country_id" invisible="1"/>
+                            <field name="company_country_code" invisible="1"/>
+                            <field name="joined_date"/>
+                        </group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                            <field name="id_card_issued_date"/>
+                            <field name="rfid_card_number"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="work_information" string="Work">
+                            <div class="row" id="o_hr_work_information_container">
+                                <div id="o_work_information" class="o_hr_column col-lg-7 d-flex flex-column">
+                                    <group string="Location">
+                                        <field name="address_id"
+                                               context="{'show_address': 1}"
+                                               options='{"highlight_first_line": True}'/>
+                                        <field name="work_location_id"
+                                               context="{'default_address_id': address_id}"
+                                               placeholder="e.g. Building 2, Remote, etc."/>
+                                    </group>
+                                </div>
+                            </div>
+                        </page>
+                        <page name="personal_information" string="Personal" groups="hr.group_hr_user">
+                            <group>
+                                <group string="Private Contact">
+                                    <field name="private_email" placeholder="e.g. myprivateemail@example.com"
+                                           string="Email"/>
+                                    <field name="private_phone" widget="phone" string="Phone"/>
+                                    <field name="emergency_contact"/>
+                                    <field name="emergency_phone" class="o_force_ltr"/>
+                                    <field name="bank_account_no"/>
+                                </group>
+                                <group string="Personal Information" name="hr_birth_group">
+                                    <field name="legal_name"/>
+                                    <label for="birthday"/>
+                                    <div class="o_row" name="div_km_home_work">
+                                        <field name="age" nolabel="1" readonly="1"/>
+                                        <field name="birthday" class="o_hr_narrow_field"/>
+                                        <span invisible="not birthday">
+                                            <label for="birthday_public_display"
+                                                   class="fw-bold text-900 form-check-label ms-3"/>
+                                            <field name="birthday_public_display" class="ms-3"/>
+                                        </span>
+                                    </div>
+                                    <label for="place_of_birth"/>
+                                    <div class="o_row" name="birth_location">
+                                        <field name="place_of_birth" class="oe_inline o_hr_narrow_field" nolabel="1"
+                                               placeholder="City"/>
+                                        <div class="mx-3 flex-grow-0">─</div>
+                                        <field name="country_of_birth" class="oe_inline o_hr_narrow_field" nolabel="1"
+                                               placeholder="Country"/>
+                                    </div>
+                                    <field name="sex" string="Gender"/>
+                                    <field name="lang" string="Payslip Language" placeholder="User Language"/>
+                                </group>
+                                <group string="Medical" name="medical">
+                                    <field name="sama_license_number" widget="url"/>
+                                    <field name="sama_license_expired_date"/>
+                                    <field name="tha_kha_license_number" widget="url"/>
+                                    <field name="tha_kha_license_expired_date"/>
+                                    <field name="tha_na_license_number" widget="url"/>
+                                    <field name="tha_na_license_expired_date"/>
+                                    <field name="mmc_specialist_license_number" widget="url"/>
+                                    <field name="mmc_specialist_license_expired_date"/>
+                                    <field name="graduation_certificate_bachelor" widget="url"/>
+                                    <field name="graduation_certificate_diploma" widget="url"/>
+                                    <field name="graduation_certificate_master" widget="url"/>
+                                    <field name="graduation_certificate_phd" widget="url"/>
+                                    <field name="mmc_certificate_registration" widget="url"/>
+                                    <field name="certificate_other" widget="url"/>
+                                    <field name="current_bls_certification" widget="url"/>
+                                    <field name="current_pals_certification" widget="url"/>
+                                </group>
+                                <group string="Visa &amp; Work Permit">
+                                    <label for="visa_no"/>
+                                    <div class="o_wrap_label d-flex flex-row gap-3 align-items-baseline">
+                                        <field name="visa_no"/>
+                                        <label for="visa_expire" class="flex-shrink-0" invisible="not visa_no"
+                                               string="Expires on"/>
+                                        <field name="visa_expire" invisible="not visa_no"/>
+                                    </div>
+                                    <label for="permit_no"/>
+                                    <div class="o_wrap_label d-flex flex-row gap-3 align-items-baseline">
+                                        <field name="permit_no"/>
+                                        <label for="work_permit_expiration_date" class="flex-shrink-0"
+                                               invisible="not permit_no" string="Expires on"/>
+                                        <field name="work_permit_expiration_date" invisible="not permit_no"/>
+                                    </div>
+                                    <field name="work_permit" widget="url"/>
+
+                                </group>
+                                <group name="citizenship" string="Citizenship">
+                                    <field name="country_id" options='{"no_open": True, "no_create": True}'/>
+                                    <field name="is_non_resident" eval="False"/>
+                                    <field name="identification_id"/>
+                                    <field name="house_hold_list" widget="url"/>
+                                    <field name="ssnid"/>
+                                    <label for="passport_id"/>
+                                    <div class="o_wrap_label d-flex flex-row gap-3 align-items-baseline">
+                                        <field name="passport_id"/>
+                                        <label for="passport_expiration_date" class="flex-shrink-0"
+                                               invisible="not passport_id" string="Expires on"/>
+                                        <field name="passport_expiration_date" invisible="not passport_id"/>
+                                    </div>
+                                </group>
+                                <group string="Location" name="hr_location_group">
+                                    <label for="private_street" string="Private Address"/>
+                                    <div class="o_address_format">
+                                        <field name="private_street" placeholder="Street..." class="o_address_street"/>
+                                        <field name="private_street2" placeholder="Street 2..."
+                                               class="o_address_street"/>
+                                        <field name="private_city" placeholder="City" class="o_address_city"/>
+                                        <field name="private_state_id" class="o_address_state" placeholder="State"
+                                               options='{"no_open": True, "no_create": True}'
+                                               context="{'default_country_id': private_country_id}"
+                                               domain="[('id', 'in', allowed_country_state_ids)]"/>
+                                        <field name="private_zip" placeholder="ZIP" class="o_address_zip"/>
+                                        <field name="private_country_id" placeholder="Country" class="o_address_country"
+                                               options='{"no_open": True, "no_create": True}'/>
+                                    </div>
+                                    <label for="distance_home_work"/>
+                                    <div class="o_row" name="div_km_home_work">
+                                        <field name="distance_home_work" class="o_hr_narrow_field"/>
+                                        <span>
+                                            <field name="distance_home_work_unit"/>
+                                        </span>
+                                    </div>
+                                </group>
+                                <group string="Family" name="hr_family_group">
+                                    <field name="disabled"/>
+                                    <field name="marital"/>
+                                    <field name="spouse"/>
+                                    <field name="spouse_complete_name"
+                                           invisible="marital not in ['married', 'cohabitant']"/>
+                                    <field name="spouse_birthdate"
+                                           invisible="marital not in ['married', 'cohabitant']"/>
+                                    <field name="children"/>
+                                    <field name="children_under_18"/>
+                                    <field name="father_name"/>
+                                </group>
+                                <group string="Education" name="hr_education_group">
+                                    <field name="certificate"/>
+                                    <field name="study_field"/>
+                                    <field name="phd" widget="url"/>
+                                    <field name="master" widget="url"/>
+                                    <field name="overseas_training" widget="url"/>
+                                    <field name="degree" widget="url"/>
+                                    <field name="university"/>
+                                    <field name="diploma" widget="url"/>
+                                    <field name="certificates" widget="url"/>
+                                </group>
+                                <group string="Documents" name="hr_document_group">
+                                    <field name="id_card"/>
+                                    <field name="driving_license"/>
+                                    <field name="sim_card"/>
+                                    <field name="internet_invoice"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_visiting_professional_tree" model="ir.ui.view">
+        <field name="name">hr.visiting.professional.tree</field>
+        <field name="model">hr.visiting.professional</field>
+        <field name="arch" type="xml">
+            <list string="Visiting Professionals">
+                <field name="visiting_professional_id"/>
+                <field name="name"/>
+                <field name="work_phone"/>
+                <field name="work_email"/>
+                <field name="company_id"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="id_card_issued_date"/>
+                <field name="rfid_card_number"/>
+                <field name="joined_date"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_visiting_professional_kanban" model="ir.ui.view">
+        <field name="name">hr.visiting.professional.kanban</field>
+        <field name="model">hr.visiting.professional</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="image_1920"/>
+                <field name="visiting_professional_id"/>
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="work_phone"/>
+                <field name="work_email"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <field name="image_1920"
+                                           widget="image"
+                                           class="oe_avatar"
+                                           options="{'size': [80, 80]}"/>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold fs-4 mb-2">
+                                        <field name="name"/>
+                                    </div>
+                                    <div t-if="record.job_id.raw_value" class="mb-1">
+                                        <i class="fa fa-briefcase me-2 text-primary" title="Job Position"/>
+                                        <field name="job_id"/>
+                                    </div>
+                                    <div t-if="record.work_phone.raw_value" class="mb-1">
+                                        <i class="fa fa-phone me-2 text-primary" title="Phone"/>
+                                        <field name="work_phone"/>
+                                    </div>
+                                    <div t-if="record.work_email.raw_value" class="text-truncate">
+                                        <i class="fa fa-envelope me-2 text-primary"
+                                           title="Email"/>
+                                        <field name="work_email"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_visiting_professional_search" model="ir.ui.view">
+        <field name="name">hr.visiting.professional.search</field>
+        <field name="model">hr.visiting.professional</field>
+        <field name="arch" type="xml">
+            <search string="Visiting Professionals">
+                <field name="visiting_professional_id"/>
+                <field name="name"/>
+                <field name="work_phone"/>
+                <field name="work_email"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="company_id"/>
+                <field name="rfid_card_number"/>
+                <separator/>
+                <filter name="filter_active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_job" string="Job Position" context="{'group_by': 'job_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_visiting_professional" model="ir.actions.act_window">
+        <field name="name">Visiting Professional</field>
+        <field name="res_model">hr.visiting.professional</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_visiting_professional_search"/>
+    </record>
+    <menuitem id="menu_visiting_professional"
+              name="Visiting Professional"
+              parent="hr.menu_hr_root"
+              action="action_visiting_professional"
+              sequence="94"
+              groups="cll_hr_visiting_doctor.visiting_professional_user"/>
+</odoo>

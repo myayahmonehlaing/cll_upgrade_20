@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- SLIDE.CHANNEL VIEWS -->
+        <record model="ir.ui.view" id="view_slide_channel_form">
+            <field name="name">slide.channel.view.form</field>
+            <field name="model">slide.channel</field>
+            <field name="inherit_id" ref="website_slides.view_slide_channel_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_submit" string="Submit" type="object" class="oe_highlight"
+                            invisible="status !='draft'"/>
+                    <button name="action_publish" string="Publish" type="object" class="oe_highlight"
+                            invisible="status !='pending'" groups="cll_elearning.group_website_slides_pc_hr"/>
+                    <button name="action_draft" string="Set to Draft" type="object" class="oe_highlight"
+                            invisible="status !='publish'" groups="cll_elearning.group_website_slides_pc_hr"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,pending,publish"/>
+                </xpath>
+                <field name="name" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                 <field name="tag_ids" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <xpath expr="//div[hasclass('oe_title')]" position="after">
+                    <div class="oe_title">
+                        <label for="category_id" string="Course Category"/>
+                        <h1>
+                            <field name="category_id"/>
+                        </h1>
+                    </div>
+                </xpath>
+                <field name="slide_ids" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <xpath expr="//notebook" position="inside">
+                    <page name="course_skill_manage" string="Course Skill Manage">
+                        <group string="Skill on Completion">
+                            <field name="skill_line_ids" nolabel="1" colspan="2">
+                                <list editable="bottom">
+                                    <field name="skill_type_id"/>
+                                    <field name="skill_id"/>
+                                    <field name="target_level_id"/>
+                                </list>
+                            </field>
+                        </group>
+                    </page>
+                </xpath>
+                <field name="user_id" position="after">
+                    <field name="instructor_id" readonly="status == 'publish'"/>
+                </field>
+                <field name="is_published" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_pc_hr</attribute>
+                </field>
+                <button name="action_channel_enroll" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_pc_hr</attribute>
+                </button>
+                <button name="action_channel_invite" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_pc_hr</attribute>
+                </button>
+                <button icon="visibility" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_instructor</attribute>
+                </button>
+                <button name="action_view_slides" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_instructor</attribute>
+                </button>
+                <button name="action_redirect_to_completed_members" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_instructor</attribute>
+                </button>
+                <button name="action_redirect_to_members" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_instructor</attribute>
+                </button>
+                <button name="action_view_ratings" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_instructor</attribute>
+                </button>
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                    <attribute name="force_save">1</attribute>
+                </xpath>
+
+                 <field name="prerequisite_channel_ids" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="prerequisite_of_channel_ids" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="visibility" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="enroll" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="upload_group_ids" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="enroll_group_ids" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="enroll_msg" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="allow_comment" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="share_slide_template_id" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="share_channel_template_id" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="publish_template_id" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="completed_template_id" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="channel_type" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="promote_strategy" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="promoted_slide_id" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                 <field name="karma_gen_channel_rank" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="karma_gen_channel_finish" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                 <field name="karma_review" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="karma_slide_comment" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+                <field name="karma_slide_vote" position="attributes">
+                    <attribute name="readonly">status == 'publish'</attribute>
+                </field>
+
+            </field>
+        </record>
+
+        <!-- SLIDE.CHANNEL VIEWS -->
+        <record model="ir.ui.view" id="view_website_slides_forum_channel_inherit_view_form">
+            <field name="name">website.slides_forum.view.form.cll.inherit.slide.channel</field>
+            <field name="model">slide.channel</field>
+            <field name="inherit_id" ref="website_slides_forum.website_slides_forum_channel_inherit_view_form"/>
+             <field name="arch" type="xml">
+                    <field name="forum_id" position="attributes">
+                        <attribute name="readonly">status == 'publish'</attribute>
+                    </field>
+             </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_slide_slide_form">
+            <field name="name">slide.slide.view.form</field>
+            <field name="model">slide.slide</field>
+            <field name="inherit_id" ref="website_slides.view_slide_slide_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                    <attribute name="force_save">1</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="website_slides.website_slides_menu_root" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('cll_elearning.group_website_slides_instructor'))]"/>
+        </record>
+
+        <record id="website_slides.website_slides_menu_configuration" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('cll_elearning.group_website_slides_pc_hr'))]"/>
+        </record>
+        <record id="website_slides.website_slides_menu_report" model="ir.ui.menu">
+            <field name="group_ids" eval="[(4, ref('cll_elearning.group_website_slides_pc_hr'))]"/>
+        </record>
+
+        <record model="ir.ui.view" id="slide_channel_partner_view_tree_inherit">
+            <field name="name">slide.channel.partner.tree.form.inherith</field>
+            <field name="model">slide.channel.partner</field>
+            <field name="inherit_id" ref="website_slides.slide_channel_partner_view_tree"/>
+            <field name="arch" type="xml">
+                <field name="completion" position="after">
+                    <field name="instructor_id" widget="many2one_avatar_user" optional="show"/>
+                    <field name="total_learning_hours" widget="float_time" optional="show"/>
+                    <field name="completed_learning_hours" widget="float_time" optional="show"/>
+                    <field name="certified_date"/>
+                </field>
+            </field>
+        </record>
+
+        <record id="slide_channel_view_kanban_inherit" model="ir.ui.view">
+            <field name="name">slide.channel.view.kanban.inherit</field>
+            <field name="model">slide.channel</field>
+            <field name="inherit_id" ref="website_slides.slide_channel_view_kanban"/>
+            <field name="arch" type="xml">
+                <a name="action_channel_enroll" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_pc_hr</attribute>
+                </a>
+                <a name="action_channel_invite" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_pc_hr</attribute>
+                </a>
+                <button name="open_website_url" position="attributes">
+                    <attribute name="groups">cll_elearning.group_website_slides_pc_hr</attribute>
+                </button>
+
+            </field>
+        </record>
+
+        <record id="view_slide_channel_tree_inherit_status" model="ir.ui.view">
+            <field name="name">slide.channel.tree.inherit.status</field>
+            <field name="model">slide.channel</field>
+            <field name="inherit_id" ref="website_slides.slide_channel_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='channel_type']" position="after">
+                    <field name="status" widget="badge"
+                           decoration-success="status == 'publish'"
+                           decoration-warning="status == 'pending'"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="slide_channel_invite_view_form_inherit_placeholder" model="ir.ui.view">
+            <field name="name">slide.channel.invite.view.form.employee.placeholder</field>
+            <field name="model">slide.channel.invite</field>
+            <field name="inherit_id" ref="website_slides.slide_channel_invite_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_ids']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_ids']" position="after">
+                    <field name="employee_ids" widget="many2many_tags" placeholder="Add employees..."
+                           options="{'no_quick_create': True}"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

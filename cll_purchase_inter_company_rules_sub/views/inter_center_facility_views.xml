@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="inter_center_facility_search_view" model="ir.ui.view">
+        <field name="name">inter.center.facility.search</field>
+        <field name="model">inter.center.facility</field>
+        <field name="arch" type="xml">
+            <search string="Search">
+                <field name="name" decoration-bf="1"/>
+                <field name="center_id"/>
+                <field name="company_id"/>
+                <field name="create_date" widget="date"/>
+                <group >
+                    <filter string="Center" name="location" domain="[]" context="{'group_by':'center_id'}"/>
+                    <filter string="Company" name="company" domain="[]" context="{'group_by':'company_id'}"/>
+                    <filter string="Facility" name="facility" domain="[]" context="{'group_by':'facility_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="inter_center_facility_view_form" model="ir.ui.view">
+        <field name="name">inter.center.facility.form</field>
+        <field name="model">inter.center.facility</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Intercompany Name"/></h1>
+                    </div>
+                    <group>
+                         <group>
+                            <field name="company_id" required="True" options="{'no_create_edit': True,'no_create': True}"/>
+                            <field name="facility_id" options="{'no_create_edit': True,'no_create': True}"/>
+
+                        </group>
+                        <group>
+                            <field name="center_id" options="{'no_create_edit': True,'no_create': True}" required="True"/>
+                            <field name="partner_id" />
+
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="inter_center_facility_view_tree" model="ir.ui.view">
+        <field name="name">inter.center.facility.tree</field>
+        <field name="model">inter.center.facility</field>
+        <field name="arch" type="xml">
+            <list string="InterCompany Centers" >
+                <field name="name"/>
+                <field name="center_id"/>
+                <field name="facility_id"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="inter_center_facility_action" model="ir.actions.act_window">
+        <field name="name">InterCompany Centers</field>
+        <field name="res_model">inter.center.facility</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+     <menuitem id="inter_center_facility_menu_action" name="Inter Centers" action="inter_center_facility_action" parent="cll_right_sale.menu_sale_center_product" sequence="100"/>
+</odoo>

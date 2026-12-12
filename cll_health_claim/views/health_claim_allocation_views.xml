@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_health_claim_allocation_filter" model="ir.ui.view">
+        <field name="name">health.allocation.filter.allocations</field>
+        <field name="model">health.claim.allocation</field>
+        <field name="arch" type="xml">
+            <search string="Search allocations">
+                <field name="employee_id" string="Employee" filter_domain="['|',('employee_id', 'ilike', self), ('employee_ids.name', 'ilike', self)]"/>
+                <field name="name"/>
+                <field name="conditional_type"/>
+                <filter domain="[('state', '=', 'confirm')]" string="To Approve" name="second_approval"/>
+                <filter string="Approved" domain="[('state', '=', 'validate')]" name="validated"/>
+                <separator/>
+                <filter name="year" string="Currently Valid" domain="[
+                        ('date_from', '&lt;=', context_today().strftime('%Y-%m-%d')),
+                        '|',
+                        ('date_to', '=', False),
+                        ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d')),
+                    ]" help="Active Allocations"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+                <separator/>
+                <filter name="approved_state" string="To Approve or Approved Allocations" invisible="1" domain="[('state', 'in', ('confirm', 'validate'))]"/>
+                <separator/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by':'employee_id'}"/>
+                    <filter name="group_employees" string="Employees" context="{'group_by':'employee_ids'}"/>
+                    <filter name="group_allocation_type" string="Allocation Type" context="{'group_by':'conditional_type'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+                <searchpanel>
+                    <field name="state" string="Status"/>
+                    <field name="department_id" string="Department" icon="fa-users"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_health_claim_allocation_tree" model="ir.ui.view">
+        <field name="name">health.claim.allocation.view.tree</field>
+        <field name="model">health.claim.allocation</field>
+        <field name="arch" type="xml">
+            <list string="Allocation" sample="1">
+                <field name="active_employee" column_invisible="1"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="employee_id" decoration-muted="not active_employee" readonly="state not in ('confirm', 'refuse')"/>
+                <field name="name"/>
+                <field name="company_id" optional="hide" readonly="state not in ('confirm', 'refuse')"/>
+                <field name="department_id" optional="hide" readonly="state not in ('confirm', 'refuse')"/>
+                <field name="amount" widget="monetary" string="Amount"/>
+                <field name="date_from" string="Validity Start" optional="hide"/>
+                <field name="date_to" string="Validity Stop" optional="hide" readonly="state not in ('confirm', 'refuse')"/>
+                <field name="conditional_type" widget="badge" readonly="state not in ('confirm', 'refuse')"/>
+                <field name="state" widget="badge" decoration-warning="state == 'confirm'" decoration-success="state == 'validate'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_health_claim_allocation_form" model="ir.ui.view">
+        <field name="name">health.claim.allocation.form</field>
+        <field name="model">health.claim.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Health Claim Allocation">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <!-- <button name="action_confirm" type="object" groups="cll_health_claim.group_health_claim_hr" string="Draft" class="btn-secondary" invisible="state != 'validate'"/> -->
+                    <button name="action_validate" type="object" string="Validate" groups="cll_health_claim.group_health_claim_hr" class="btn-primary" invisible="state not in ['confirm', 'refuse']"/>
+                    <button name="action_refuse" type="object" groups="cll_health_claim.group_health_claim_hr" string="Refuse" class="btn-secondary" invisible="state != 'validate'"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="state not in ('confirm', 'refuse')" required="1"/>
+                            <field name="medical_type_id" readonly="state not in ('confirm', 'refuse')" required="1" options="{'no_create':1,'no_create_edit':1, 'no_open': 1}"/>
+                            <div class="o_td_label" name="validity_label">
+                                <label for="date_from" string="Validity Period"/>
+                            </div>
+                            <div class="o_row" name="validity">
+                                <field name="date_from" widget="date" nolabel="1" readonly="state not in ('confirm', 'refuse')" required="1"/>
+                                <i class="fa fa-long-arrow-right mx-2" aria-label="Arrow icon" title="Arrow"/>
+                                <label class="mx-2" for="date_to" string="Run until"/>
+                                <field name="date_to" widget="date" nolabel="1" placeholder="No Limit" readonly="state not in ('confirm', 'refuse')" required="1"/>
+                            </div>
+                            <field name="currency_id" readonly="state not in ('confirm', 'refuse')" required="1" options="{'no_create':1,'no_create_edit':1, 'no_open': 1}"/>
+                            <field name="amount" widget="monetary" readonly="state not in ('confirm', 'refuse')" required="1"/>
+                        </group>
+                        <group>
+                            <field name="conditional_type" readonly="state not in ('confirm', 'refuse')"/>
+                            <field name="department_id" invisible="conditional_type != 'department'" readonly="state not in ('confirm', 'refuse')" required="conditional_type == 'department'"/>
+                            <field name="company_id" invisible="conditional_type != 'company'" readonly="state not in ('confirm', 'refuse')" required="conditional_type == 'company'"/>
+                            <field name="employee_id" groups="hr_holidays.group_hr_holidays_user" invisible="conditional_type != 'employee' or not employee_id or state== 'confirm'" readonly="state in ('confirm', 'refuse')" />
+                            <field name="employee_ids" invisible="conditional_type != 'employee'" widget="many2many_tags" readonly="state not in ('confirm', 'refuse')" required="conditional_type == 'employee'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_health_claim_allocation" model="ir.actions.act_window">
+        <field name="name">Health Claim Allocation</field>
+        <field name="res_model">health.claim.allocation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="cll_health_claim.view_health_claim_allocation_filter"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new time off allocation
+            </p>
+            <p>
+                Time Off Officers allocate time off days to employees (e.g. paid time off).<br/>
+                Employees request allocations to Time Off Officers (e.g. recuperation days).
+            </p>
+        </field>
+    </record>
+
+</odoo>

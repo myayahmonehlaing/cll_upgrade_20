@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <data >
+<!--         <record id="duty_swap_employee_company" model="ir.rule">-->
+<!--            <field name="name">Duty Change/Swap Request multi company rule</field>-->
+<!--            <field name="model_id" ref="model_duty_swap"/>-->
+<!--            <field name="global" eval="True"/>-->
+<!--            <field name="perm_read" eval="1"/>-->
+<!--            <field name="perm_write" eval="1"/>-->
+<!--            <field name="perm_create" eval="1"/>-->
+<!--            <field name="perm_unlink" eval="0"/>-->
+<!--            <field name="domain_force">['|', '|', '|',('employee1_id.company_id','=',False),('employee1_id.company_id', 'in', company_ids), ('employee2_id.company_id','=',False),('employee2_id.company_id', 'in', company_ids)]</field>-->
+<!--        </record>-->
+
+<!--         <record id="duty_swap_hr_manager" model="ir.rule">-->
+<!--            <field name="name">duty change/swap request : HR </field>-->
+<!--            <field name="model_id" ref="model_duty_swap"/>-->
+<!--            <field name="domain_force">-->
+<!--                 [(1,'=',1)]-->
+
+<!--               </field>-->
+<!--            <field name="groups" eval="[(4,ref('cll_hr.group_hr_attendance_hr_manager'))]"/>-->
+<!--        </record>-->
+
+
+
+<!--         <record id="duty_swap_manual" model="ir.rule">-->
+<!--            <field name="name">Manual Duty Change/Swap Request: own Request</field>-->
+<!--            <field name="model_id" ref="model_duty_swap"/>-->
+<!--            <field name="domain_force">[('employee1_id.user_id', '=', user.id)]</field>-->
+<!--            <field name="perm_read" eval="1"/>-->
+<!--            <field name="perm_write" eval="1"/>-->
+<!--            <field name="perm_create" eval="1"/>-->
+<!--            <field name="perm_unlink" eval="0"/>-->
+<!--            <field name="groups" eval="[(4,ref('hr_attendance.group_hr_attendance_own_reader'))]"/>-->
+<!--        </record>-->
+<!--        <record id="duty_swap_employee" model="ir.rule">-->
+<!--            <field name="name">user: read and modify own duty change/swap request only</field>-->
+<!--            <field name="model_id" ref="model_duty_swap"/>-->
+<!--            <field name="domain_force">[('employee1_id.user_id','=',user.id)]</field>-->
+<!--            <field name="perm_read" eval="1"/>-->
+<!--            <field name="perm_write" eval="0"/>-->
+<!--            <field name="perm_create" eval="0"/>-->
+<!--            <field name="perm_unlink" eval="0"/>-->
+<!--            <field name="groups" eval="[(4,ref('base.group_user'))]"/>-->
+<!--        </record>-->
+
+     </data>
+</odoo>

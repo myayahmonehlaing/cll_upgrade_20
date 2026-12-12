@@ -1,0 +1,12 @@
+<odoo>
+    <menuitem id="menu_health_claim_root" name="Employee Benefit" sequence="10" web_icon="cll_health_claim,static/description/icon.png"/>
+<!--    <menuitem id="menu_health_claim_line" name="Employee Benefit Details" parent="menu_health_claim_root"  action="cll_health_claim.action_health_claim_line" groups="base.group_no_one" sequence="15"/>-->
+    <menuitem id="menu_health_claim_form" name="Employee Benefits" parent="menu_health_claim_root" action="cll_health_claim.action_health_claim_form" sequence="20"/>
+    <menuitem id="menu_health_claim_allocation" name="Employee Benefit Allocations" parent="menu_health_claim_root" action="cll_health_claim.action_health_claim_allocation" sequence="30"/>
+    <menuitem id="menu_health_claim_configuration" name="Configuration" parent="menu_health_claim_root" action="cll_health_claim.action_health_claim_configuration" sequence="50" groups="cll_health_claim.group_health_claim_config"/>
+    <menuitem id="menu_health_claim_global_settings" name="Settings" parent="menu_health_claim_configuration" action="cll_health_claim.action_health_claim_configuration" sequence="10" groups="cll_health_claim.group_health_claim_config"/>
+    <menuitem id="menu_health_claim_medical_type" name="Medical Types" parent="menu_health_claim_configuration" action="cll_health_claim.action_health_medical_type" sequence="20" />
+    <menuitem id="menu_health_claim_approval_rule" name="Approval Rule" parent="menu_health_claim_configuration" action="cll_health_claim.action_health_claim_approval_rule" sequence="30" />
+    <menuitem id="menu_health_claim_report" name="Reports" parent="menu_health_claim_root" sequence="40"/>
+    <menuitem id="menu_health_claim_usage_report" name="Employee Benefit Balance" parent="menu_health_claim_report" action="cll_health_claim.action_health_claim_report_wizard"/>
+</odoo>

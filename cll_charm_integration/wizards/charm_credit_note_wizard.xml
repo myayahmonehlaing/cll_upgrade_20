@@ -1,0 +1,42 @@
+<odoo>
+    <record id="view_charm_credit_note_wizard" model="ir.ui.view">
+        <field name="name">charm.credit.note.wizard.form</field>
+        <field name="model">charm.credit.note.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="from_date"/>
+                        <field name="to_date"/>
+                        <!-- <field name="facility_id" placeholder="Optional: Facility Code"/> -->
+                        <field name="state" invisible="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_import_credit_notes" 
+                                string="Import Credit Notes" 
+                                type="object" 
+                                class="btn-primary"
+                                confirm="This will fetch and process all Credit Notes in the selected date range. Continue?"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_charm_credit_note_wizard" model="ir.actions.act_window">
+        <field name="name">Import Credit Notes from Charm</field>
+        <field name="res_model">charm.credit.note.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_view_types">form</field>
+    </record>
+
+    <menuitem id="menu_charm_credit_note_import" 
+              name="Import Credit Notes" 
+              parent="cll_charm_integration.menu_charm_root" 
+              action="action_charm_credit_note_wizard" 
+              sequence="30"
+              groups="cll_charm_integration.group_charm_admin"/>
+</odoo>

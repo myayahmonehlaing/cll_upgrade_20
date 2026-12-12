@@ -1,0 +1,32 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_health_claim_allocation_user,access_health_claim_allocation,model_health_claim_allocation,cll_health_claim.group_health_claim_user,r,"['|',('company_id','=',False),('company_id', 'in', company_ids)]"
+access_health_claim_account_user,access_health_claim_account,account.model_account_move,cll_health_claim.group_health_claim_user,r,
+access_health_claim_form_user,access_health_claim,model_health_claim,cll_health_claim.group_health_claim_user,cru,"['|', '|', ('employee_id.user_id', '=', user.id), ('company_id','=',False),('company_id', 'in', company_ids)]"
+access_health_claim_line_user,access_health_claim_line,model_health_claim_line,cll_health_claim.group_health_claim_user,crud,"['|', '|', ('claim_id.employee_id.user_id', '=', user.id), ('company_id','=',False),('company_id', 'in', company_ids)]"
+access_health_claim_medical_type_user,access_health_claim_medical_type,model_health_claim_medical_type,cll_health_claim.group_health_claim_user,r,
+access_health_claim_usage_report_user,access_health_claim_usage_report,model_health_claim_usage_report,cll_health_claim.group_health_claim_user,r,"['|', '|', ('company_id','=',False),('company_id', 'in', company_ids), ('employee_id.user_id', '=', user.id)]"
+access_health_claim_allocation_manager,access_health_claim_allocation_manager,model_health_claim_allocation,cll_health_claim.group_health_claim_manager,r,"['|','|',
+        ('employee_id.parent_id.user_id', '=', user.id),
+        ('employee_id.user_id', '=', user.id),
+        ('department_id.parent_id.manager_id.user_id', '=', user.id)
+    ]"
+access_health_claim_form_manager,access_health_claim_manager,model_health_claim,cll_health_claim.group_health_claim_manager,cru,"['|', ('employee_id.user_id', '=', user.id), ('approver_ids.user_id', '=', user.id)]"
+access_health_claim_line_manager,access_health_claim_line_manager,model_health_claim_line,cll_health_claim.group_health_claim_manager,crud,"['|', '|', ('claim_id.employee_id.parent_id.user_id', '=', user.id), ('claim_id.employee_id.user_id', '=', user.id), ('claim_id.approver_ids.user_id', '=', user.id)]"
+access_health_claim_medical_type_manager,access_health_claim_medical_type_manager,model_health_claim_medical_type,cll_health_claim.group_health_claim_manager,cru,
+access_health_claim_usage_report_manager,access_health_claim_usage_report_manager,model_health_claim_usage_report,cll_health_claim.group_health_claim_manager,r,"['|', ('employee_id.parent_id.user_id', '=', user.id), ('employee_id.user_id', '=', user.id)]"
+access_health_claim_allocation_finance,access_health_claim_allocation_finance,model_health_claim_allocation,cll_health_claim.group_health_claim_finance,r,
+access_health_claim_form_finance,access_health_claim_finance,model_health_claim,cll_health_claim.group_health_claim_finance,cru,
+access_health_claim_line_finance,access_health_claim_line_finance,model_health_claim_line,cll_health_claim.group_health_claim_finance,crud,
+access_health_claim_medical_type_finance,access_health_claim_medical_type_finance,model_health_claim_medical_type,cll_health_claim.group_health_claim_finance,cru,
+access_health_claim_usage_report_finance,access_health_claim_usage_report_finance,model_health_claim_usage_report,cll_health_claim.group_health_claim_finance,r,
+access_health_claim_allocation_hr,access_health_claim_allocation_hr,model_health_claim_allocation,cll_health_claim.group_health_claim_hr,cru,
+access_health_claim_form_hr,access_health_claim_hr,model_health_claim,cll_health_claim.group_health_claim_hr,cru,
+access_health_claim_line_hr,access_health_claim_line_hr,model_health_claim_line,cll_health_claim.group_health_claim_hr,crud,
+access_health_claim_medical_type_hr,access_health_claim_medical_type_hr,model_health_claim_medical_type,cll_health_claim.group_health_claim_hr,cru,
+access_health_claim_usage_report_hr,access_health_claim_usage_report_hr,model_health_claim_usage_report,cll_health_claim.group_health_claim_hr,r,
+access_health_claim_allocation_admin,access_health_claim_allocation_admin,model_health_claim_allocation,cll_health_claim.group_health_claim_admin,crud,
+access_health_claim_form_admin,access_health_claim_admin,model_health_claim,cll_health_claim.group_health_claim_admin,crud,
+access_health_claim_medical_type_admin,access_health_claim_medical_type_admin,model_health_claim_medical_type,cll_health_claim.group_health_claim_admin,crud,
+access_health_claim_medical_type_config,access_health_claim_medical_type_config,model_health_claim_medical_type,cll_health_claim.group_health_claim_config,d,
+access_health_claim_usage_report_wizard,access_health_claim_usage_report_wizard,model_health_claim_usage_report_wizard,base.group_user,crud,
+access_health_claim_config_settings,access_health_claim_config_settings,base.model_res_config_settings,cll_health_claim.group_health_claim_config,r,

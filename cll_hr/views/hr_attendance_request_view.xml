@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_hr_attendance_attendances" name="Attendances" parent="hr_attendance.menu_hr_attendance_root" sequence="10" groups="hr_attendance.group_hr_attendance_own_reader" />
+        <record id="view_attendance_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.tree.inherit</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree" />
+        <field name="arch" type="xml">
+             <field name="worked_hours" position="after">
+<!--                  <field name="late"  optional="hide"/>-->
+<!--                  <field name="early_out"   optional="hide"/>-->
+                  <field name="attendance_status_id" optional="hide"/>
+             </field>
+        </field>
+     </record>
+
+     <record id="hr_attendance_request_view_form" model="ir.ui.view">
+        <field name="name">hr.attendance.request.view.form</field>
+        <field name="model">hr.attendance.request</field>
+        <field name="priority">32</field>
+        <field name="arch" type="xml">
+                <form duplicate="false" string="Attendance Request">
+                     <header>
+                            <field name="can_approve" invisible="1"/>
+                            <field name="first_approve" invisible="1"/>
+                            <button string="Approve" name="action_first_approve" type="object" class="oe_highlight" invisible="state != 'draft' or not first_approve"/>
+                            <button string="Approve" name="action_approve" type="object" class="oe_highlight" invisible="state != 'validate' or not can_approve"/>
+                            <button string="Refuse" name="action_refuse" type="object" invisible="state in ('refuse', 'cancel') or not can_approve"/>
+                            <button string="Refuse" name="action_refuse" type="object" invisible="state != 'draft' or not first_approve or can_approve"/>
+                            <field name="state" widget="statusbar" statusbar_visible="draft,validate,validate1"/>
+                    </header>
+                     <sheet>
+                         <div class="oe_button_box" name="button_box">
+                              <button class="oe_stat_button" type="object"
+                                name="action_view_in_attendance" icon="fa-check" invisible ="state != 'validate1'">
+                                <field name="attendance_in_count" widget="statinfo" string="In Attendances"/>
+                            </button>
+                             <button class="oe_stat_button" type="object"
+                                name="action_view_out_attendance" icon="fa-check" invisible ="state != 'validate1'">
+                                <field name="attendance_out_count" widget="statinfo" string="Out Attendances"/>
+                            </button>
+                         </div>
+                            <field name="tz" invisible="1"/>
+                            <field name="tz_mismatch" invisible="1"/>
+                         <div class="oe_title oe_read_only" invisible="display_name == False" name="title">
+                            <h1>
+                                <field name="display_name"/>
+                            </h1>
+                         </div>
+                         <div class="row" style="margin-left:5px" >
+                            <!-- <label class="col-2 mr-0" for="attendance_status_id"/>-->
+                            <!-- RLI FIXME: we should avoid redefining the domain in the view when there already is a domain on the model -->
+
+                                 <field name="attendance_status_id"
+                                   widget="radio" options="{'no_create': True, 'no_open': True,'horizontal': True}"
+                                   context="{'employee_id':employee_id}"  class="col-9 pl-0" nolabel="1"/>
+                             </div>
+                        <group>
+                            <group>
+
+
+                             <field name="attendance_type_attendance_entry" invisible="1"/>
+                            <!-- half day or custom hours: only show one date -->
+                            <label for="request_date"  string="Date" />
+                            <div class="o_row">
+                                <field name="request_date" class="oe_inline" string="Date"/>
+                            </div>
+                                  <field name="notes" string="Reason" widget="text"/>
+                                  <field name="remark" widget="text" invisible="state != 'refuse'"/>
+                            </group>
+                            <group name="col_right">
+                                <field name="employee_id" />
+                                <field name="department_id" groups="hr_attendance.group_hr_attendance_own_reader" />
+                            </group>
+
+                        </group>
+
+                    </sheet>
+                    <chatter/>
+                </form>
+        </field>
+    </record>
+
+    <record id="hr_attendance_requestl_tree" model="ir.ui.view">
+        <field name="name">hr.attendance.request.normal.tree</field>
+        <field name="model">hr.attendance.request</field>
+        <field name="arch" type="xml">
+            <list duplicate="false" string="Attendance Request">
+                <field name="employee_id"/>
+                <field name="attendance_status_id"/>
+                <field name="notes"/>
+                <field name="request_date" string="Date"/>
+                <field name="date_from" optional="hide"/>
+                <field name="date_to" optional="hide"/>
+                <field name="state"  widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'validate'" decoration-danger="state == 'refuse'"/>
+                <field name="remark" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+     <record id="hr_attendance_request_search_view" model="ir.ui.view">
+        <field name="name">hr.attendance.request.search</field>
+        <field name="model">hr.attendance.request</field>
+        <field name="arch" type="xml">
+            <search string="Attendance Request">
+                <field name="employee_id"/>
+                <field name="name"/>
+                 <group>
+                     <filter string="Employee" name="group_by_employee" domain="[]" context="{'group_by': 'employee_id'}"/>
+                      <filter string="Date" name="groupby_date" context="{'group_by': 'request_date:week'}"/>
+                     <filter string="Status" name="group_by_state" domain="[]" context="{'group_by': 'state'}"/>
+                 </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="open_view_attendance_request" model="ir.actions.act_window">
+        <field name="name">Attendance Request</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.attendance.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="hr_attendance.menu_hr_attendance_attendances_overview"  parent="menu_hr_attendance_attendances" name="Attendances" />
+    <menuitem id="hr_attendance.menu_hr_attendance_view_attendances"  parent="menu_hr_attendance_attendances" name="Attendances" />
+
+    <menuitem
+        id="hr_attendance_request_menu"
+        action="open_view_attendance_request"
+        name="Attendance Requests"
+        parent="menu_hr_attendance_attendances"
+        groups="hr_attendance.group_hr_attendance_own_reader"
+        sequence="20"/>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_activity_data_duty_swap_approval" model="mail.activity.type">
+            <field name="name">Duty Change Approval</field>
+            <field name="icon">fa-check-circle</field>
+            <field name="sequence">7</field>
+            <field name="res_model">duty.swap</field>
+        </record>
+
+        <record id="mail_activity_data_overtime_approval" model="mail.activity.type">
+            <field name="name">Overtime Request Approval</field>
+            <field name="icon">fa-check-circle</field>
+            <field name="sequence">7</field>
+            <field name="res_model">overtime.request</field>
+        </record>
+
+        <record id="mail_activity_data_attendance_approval" model="mail.activity.type">
+            <field name="name">Attendance Request Approval</field>
+            <field name="icon">fa-check-circle</field>
+            <field name="sequence">7</field>
+            <field name="res_model">hr.attendance.request</field>
+        </record>
+
+        <record id="mail_activity_time_off_approval" model="mail.activity.type">
+            <field name="name">Time-Off Approval</field>
+            <field name="icon">fa-check-circle</field>
+            <field name="sequence">7</field>
+            <field name="res_model">hr.leave</field>
+        </record>
+    </data>
+</odoo>

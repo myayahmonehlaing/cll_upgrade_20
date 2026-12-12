@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="survey_survey_view_form_inherit_certification" model="ir.ui.view">
+        <field name="name">survey.survey.view.form.inherit.certification</field>
+        <field name="model">survey.survey</field>
+        <field name="inherit_id" ref="survey.survey_survey_view_form"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                   <field name="instructor_id"/>
+            </field>
+            <xpath expr="//field[@name='certification_report_layout']" position="replace">
+                 <field name="certification_template_id"/>
+            </xpath>
+             <button name="action_survey_preview_certification_template" position="replace"/>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <field name="intercompany_debit_note_id" invisible="1"/>
+                <button name="action_open_intercompany_debit_note_view"
+                        class="oe_stat_button"
+                        icon="fa-file-text-o"
+                        type="object"
+                        invisible="not intercompany_debit_note_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Debit Note Form</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <xpath expr="//form/sheet/group/group[@id='header_right_group']" position="inside">
+                <field name="intercompany_generated_bill_id" invisible="1" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                <field name="intercompany_source_invoice_id" invisible="1" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+           </xpath>
+        </field>
+    </record>
+
+    <record id="view_invoice_tree_inherit_edc_pay_inte" model="ir.ui.view">
+        <field name="name">account.move.tree.edc_pay_inte</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list//field[@name='name']" position="after">
+                <field name="partner_id" string="Customer" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

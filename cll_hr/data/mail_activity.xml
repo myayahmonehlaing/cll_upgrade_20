@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_activity_leave_allocation_date_reached" model="mail.activity.type">
+        <field name="name">Alert leave Date</field>
+        <field name="category">default</field>
+        <field name="res_model">hr.contract</field>
+        <field name="icon">fa-tasks</field>
+        <field name="delay_count">0</field>
+    </record>
+
+    <record id="mail_activity_employee_permanent_alert" model="mail.activity.type">
+        <field name="name">Employee Permanent Alert</field>
+        <field name="category">default</field>
+        <field name="res_model">hr.employee</field>
+        <field name="icon">fa-tasks</field>
+        <field name="delay_count">0</field>
+    </record>
+</odoo>

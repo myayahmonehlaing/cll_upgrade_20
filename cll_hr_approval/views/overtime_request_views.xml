@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_overtime_request_tree_inherit" model="ir.ui.view">
+        <field name="name">overtime.request.tree.inherit</field>
+        <field name="model">overtime.request</field>
+        <field name="inherit_id" ref="cll_hr.view_overtime_request_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="create">1</attribute>
+                <attribute name="decoration-info">state in ('confirm', 'submit')</attribute>
+            </xpath>
+            <field name="state" position="after">
+                <field name="approval_condition_status" widget="badge" decoration-success="1"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_overtime_request_search_inherit" model="ir.ui.view">
+        <field name="name">overtime.request.search.inherit</field>
+        <field name="model">overtime.request</field>
+        <field name="inherit_id" ref="cll_hr.view_overtime_request_search"/>
+        <field name="arch" type="xml">
+            <filter name="state" position="after">
+                   <filter name="group_by_approval_status" string="Approval Status" context="{'group_by': 'approval_condition_status'}"/>
+             </filter>
+        </field>
+    </record>
+
+    <record id="view_overtime_request_form_inherit" model="ir.ui.view">
+        <field name="name">overtime.request.form.inherit</field>
+        <field name="model">overtime.request</field>
+        <field name="inherit_id" ref="cll_hr.view_overtime_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="replace">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="confirm,approve1,approve"/>
+                    <field name="user_status" invisible="1"/>
+                    <field name="can_cancel" invisible="1"/>
+                    <field name="can_edit" invisible="1"/>
+                    <button string="Cancel" name="action_cancel"  type="object"  invisible="not can_cancel or state != 'submit'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" class="btn-secondary" invisible="1"/>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'confirm'"/>
+                    <button name="approve_approval_approver" type="object" string="Approve" class="oe_highlight" invisible="user_status != 'submit'"/>
+                    <button name="%(cll_base_approval_rule.approval_refuse_wizard_action)d" type="action" string="Refuse" class="btn-secondary" invisible="user_status != 'submit'"/>
+                </header>
+            </xpath>
+
+            <!-- Add readonly to first group fields -->
+            <field name="employee_id" position="attributes">
+                <attribute name="readonly">
+                    state != 'confirm' and not can_edit
+                </attribute>
+            </field>
+            <field name="duty_from_dt" position="attributes">
+                <attribute name="readonly">
+                    state != 'confirm' and not can_edit
+                </attribute>
+                <attribute name="class"></attribute>
+
+            </field>
+            <field name="duty_to_dt" position="attributes">
+                <attribute name="readonly">
+                     state != 'confirm' and not can_edit
+                </attribute>
+                <attribute name="class"></attribute>
+
+            </field>
+            <field name="from_time_dt" position="attributes">
+                <attribute name="readonly">
+                      state != 'confirm' and not can_edit
+                </attribute>
+                <attribute name="class"></attribute>
+
+            </field>
+            <field name="to_time_dt" position="attributes">
+                <attribute name="readonly">
+                     state != 'confirm' and not can_edit
+                </attribute>
+
+            </field>
+
+            <field name="description" position="attributes">
+                <attribute name="readonly">
+                     state != 'confirm' and not can_edit
+                </attribute>
+            </field>
+
+            <field name="remark" position="attributes">
+                <attribute name="readonly">
+                      state != 'confirm' and not can_edit
+                </attribute>
+            </field>
+
+            <xpath expr="//group[@name='col_left']" position="before">
+                <field name="approval_condition_status" nolabel="1" class="float-end fs-6" widget="badge" decoration-success="1"/>
+            </xpath>
+
+            <xpath expr="//group[@name='col_left']" position="attributes">
+                <attribute name="class"></attribute>
+            </xpath>
+
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Approver(s)" name="approvers">
+                        <group>
+                            <field name="approval_rule_id" readonly="1"  options="{'no_create': True,'no_open': True}" force_save="1"/>
+                        </group>
+
+                        <field name="approver_ids" mode="list,mode" readonly="1">
+                            <list editable="bottom" decoration-success="status=='approve'" decoration-warning="status in ['submit','waiting']" decoration-danger="status=='cancel'">
+                                <field name="company_id" column_invisible="True"/>
+                                <field name="user_id" string="Approver" />
+                                <field name="status"/>
+                                <field name="name" string="Role"/>
+                            </list>
+                            <kanban class="o_kanban_mobile">
+                                <field name="user_id"/>
+                                <field name="status"/>
+                                <field name="name"/>
+                                <templates>
+                                     <t t-name="card" class="flex-row">
+                                        <field name="user_id"/>
+                                        <t t-if="record.status.raw_value">
+                                            <t t-set="classname" t-value="{'approve': 'text-bg-success', 'submit': 'text-bg-warning', 'waiting': 'text-bg-warning', 'cancel': 'text-bg-danger'}[record.status.raw_value] || 'text-bg-light'"/>
+                                            <span t-attf-class="ms-auto rounded-pill {{ classname }}">
+                                                <field name="status"/>
+                                            </span>
+                                        </t>
+                                    </t>
+
+                                </templates>
+                            </kanban>
+                            <form>
+                                <group>
+                                    <field name="user_id"/>
+                                    <field name="company_id" invisible="1"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

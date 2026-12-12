@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hr_leave_view_tree_inherit_cll_hr_approval" model="ir.ui.view">
+        <field name="name">hr.leave.tree.inherit.cll.hr.approval</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_tree"/>
+        <field name="priority" eval="360"/>
+        <field name="arch" type="xml">
+            <field name="state" position="after">
+                <field name="approval_condition_status" widget="badge" decoration-success="1"/>
+            </field>
+            <xpath expr="//button[@name='action_approve']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_refuse']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_hr_holidays_filter_inherit" model="ir.ui.view">
+        <field name="name">hr.holidays.filter.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.view_hr_holidays_filter"/>
+        <field name="arch" type="xml">
+            <filter name="group_state" position="after">
+                   <filter name="group_by_approval_status" string="Approval Status" context="{'group_by': 'approval_condition_status'}"/>
+             </filter>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_form_inherit_cll_hr_approval" model="ir.ui.view">
+        <field name="name">hr.leave.form.inherit.cll.hr.approval</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="replace">
+                <header>
+                    <button string="Validate" name="action_approve" invisible="not can_validate or can_approve or not id or state != 'validate1'" type="object" class="oe_highlight"/>
+                    <button string="Back to Approval" name="action_back_to_approval" type="object" invisible="not can_back_to_approve or not id"/>
+                    <button string="Refuse" name="action_refuse" type="object" invisible="1"/>
+                    <button string="Cancel" name="action_cancel"  type="object"  invisible="not can_cancel or state != 'submit' or not id" />
+                    <field name="state" widget="statusbar" statusbar_visible="confirm,validate,validate1" invisible="validation_type != 'both'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="confirm,validate" invisible="validation_type == 'both'"/>
+                    <field name="user_status" invisible="1"/>
+                    <field name="can_cancel" invisible="1"/>
+                    <field name="can_edit" invisible="1"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" class="btn-secondary" invisible="not can_cancel or state not in ('submit','cancel')"/>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state not in ('draft', 'confirm')"/>
+                    <button name="approve_approval_approver" type="object" string="Approve" class="oe_highlight" invisible="user_status != 'submit'"/>
+                    <button name="%(cll_base_approval_rule.approval_refuse_wizard_action)d" type="action" string="Refuse" class="btn-secondary" invisible="user_status != 'submit'"/>
+                </header>
+            </xpath>
+
+            <xpath expr="//widget[@name='web_ribbon']" position="after">
+                <field name="approval_condition_status" class="float-end fs-6" widget="badge" decoration-success="1"/>
+            </xpath>
+              <xpath expr="//field[@name='request_date_from']" position="attributes">
+                 <attribute name="readonly">state not in ['confirm', 'draft'] and not can_edit </attribute>
+              </xpath>
+              <xpath expr="//field[@name='request_date_from']" position="attributes">
+                <attribute name="readonly">state not in ['confirm', 'draft'] and not can_edit </attribute>
+              </xpath>
+
+              <xpath expr="//field[@name='request_date_to']" position="attributes">
+                <attribute name="readonly">state not in ['confirm', 'draft'] and not can_edit </attribute>
+              </xpath>
+
+            <!-- Add readonly to group fields -->
+            <field name="request_date_from" position="attributes">
+                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit
+                </attribute>
+            </field>
+
+<!--            <field name="holiday_type" position="attributes">-->
+<!--                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit-->
+<!--                </attribute>-->
+<!--            </field>-->
+<!--            <field name="employee_ids" position="attributes">-->
+<!--                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit-->
+<!--                </attribute>-->
+<!--            </field>-->
+            <field name="work_entry_type_id" position="attributes">
+                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit </attribute>
+            </field>
+
+            <field name="request_date_from_period" position="attributes">
+                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit
+                </attribute>
+            </field>
+
+<!--            <field name="request_unit_half" position="attributes">-->
+<!--                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit-->
+<!--                </attribute>-->
+<!--            </field>-->
+
+            <field name="request_hour_from" position="attributes">
+                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit
+                </attribute>
+            </field>
+
+            <field name="request_hour_from" position="attributes">
+                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit
+                </attribute>
+            </field>
+
+            <field name="request_hour_to" position="attributes">
+                <attribute name="readonly"> state not in ['confirm', 'draft'] and not can_edit
+                </attribute>
+            </field>
+
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="force_save">1</attribute>
+                <attribute name="readonly">state not in ['confirm', 'draft'] and not can_edit</attribute>
+              </xpath>
+
+<!--             <field name="attachment_ids"  position="attributes">-->
+<!--                <attribute name="force_save">1</attribute>-->
+<!--                <attribute name="invisible">state not in ["draft", "confirm", "validate1", "submit", "validate"]</attribute>-->
+<!--            </field>-->
+
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Approver(s)" name="approvers">
+                        <group>
+                            <group>
+                            <field name="approval_rule_id" readonly="1"  options="{'no_create': True,'no_open': True}" force_save="1"/>
+                            </group>
+                            <group>
+                                <field name="approval_condition_ids" widget="many2many_checkboxes"  force_save="1" readonly="1"/>
+                            </group>
+                        </group>
+
+                        <field name="approver_ids" mode="list,mode" readonly="1">
+                            <list editable="bottom" decoration-success="status=='approve'" decoration-warning="status in ['submit','waiting']" decoration-danger="status=='cancel'">
+                                <field name="company_id" column_invisible="True"/>
+                                <field name="user_id" string="Approver" />
+                                <field name="status"/>
+                                <field name="name" string="Role"/>
+                            </list>
+                            <kanban class="o_kanban_mobile">
+                                <field name="user_id"/>
+                                <field name="status"/>
+                                <field name="name"/>
+                                <templates>
+                                    <t t-name="card" class="flex-row">
+                                        <field name="user_id"/>
+                                        <t t-if="record.status.raw_value">
+                                            <t t-set="classname" t-value="{'approve': 'text-bg-success', 'submit': 'text-bg-warning', 'waiting': 'text-bg-warning', 'cancel': 'text-bg-danger'}[record.status.raw_value] || 'text-bg-light'"/>
+                                            <span t-attf-class="ms-auto rounded-pill {{ classname }}">
+                                                <field name="status"/>
+                                            </span>
+                                        </t>
+                                    </t>
+                                </templates>
+                            </kanban>
+                            <form>
+                                <group>
+                                    <field name="user_id"/>
+                                    <field name="company_id" invisible="1"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_leave_view_form_manager_inherit" model="ir.ui.view">
+        <field name="name">hr.leave.view.form.manager.inherit</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_view_form_manager"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name'][@widget='text']" position="attributes">
+                 <attribute name="readonly">state not in ['confirm', 'draft'] and not can_edit</attribute>
+            </xpath>
+<!--            <xpath expr="//field[@name='payslip_state']" position="attributes">-->
+<!--                 <attribute name="readonly">1</attribute>-->
+<!--                 <attribute name="force_save">1</attribute>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+     <record id="hr_holidays.hr_leave_menu_new_request" model="ir.ui.menu">
+         <field name="active" eval="False"/>
+    </record>
+
+    <record id="hr_holidays.menu_hr_holidays_configuration" model="ir.ui.menu">
+                <field name="group_ids" eval="[(6, 0,
+              [ref('group_hr_holidays_configuration'),
+              ])]"/>
+    </record>
+
+<!--     <record id="hr_holidays.hr_leave_action_action_approve_department" model="ir.actions.act_window">-->
+<!--        <field name="domain">['|', '|', '|', '|', ('employee_id.company_id', 'in', allowed_company_ids),-->
+<!--                                    '&amp;', ('multi_employee', '=', True),-->
+<!--                                    '&amp;', ('state', 'in', ['draft','cancel','confirm', 'validate1']),-->
+<!--                                    ('employee_ids.company_id', 'in', allowed_company_ids),-->
+<!--                                    '&amp;', ('holiday_type', '=', 'company'),-->
+<!--                                    ('mode_company_id', 'in', allowed_company_ids),-->
+<!--                                    ('holiday_type', '=', 'department'),-->
+<!--                                    ('holiday_type', '=', 'category')]</field>-->
+<!--    </record>-->
+
+
+</odoo>

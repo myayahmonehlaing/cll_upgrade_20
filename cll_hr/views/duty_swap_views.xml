@@ -1,0 +1,112 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <record id="view_duty_swap_search" model="ir.ui.view">
+        <field name="name">duty.swap.search</field>
+        <field name="model">duty.swap</field>
+        <field name="arch" type="xml">
+            <search string="Duty Swap/Changes">
+                <field name="employee1_id" string="Employee" filter_domain="['|', ('employee1_id', 'ilike', self), ('employee2_id', 'ilike', self)]"/>
+                <group >
+                    <filter string="Status" name="state" domain="" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_duty_swap_tree">
+      <field name="name">duty.swap.tree</field>
+      <field name="model">duty.swap</field>
+      <field name="arch" type="xml">
+        <list duplicate="false" edit="false"
+          decoration-info="state == 'confirm'"
+          decoration-success="state == 'approve'"
+          decoration-danger="state == 'refuse'"
+          decoration-warning="state =='approve1'"
+          decoration-muted="state == 'cancel'">
+          <field name="employee1_id"/>
+          <field name="from_start_dt_start1"/>
+          <field name="from_start_dt_end1" />
+          <field name="off_start_dt_start1"/>
+          <field name="off_start_dt_end1" />
+          <field name="from_start_dt_start2" />
+          <field name="from_start_dt_end2"/>
+          <field name="employee2_id" optional="False"/>
+          <field name="to_start_dt_start1" optional="False"/>
+          <field name="to_start_dt_end1" optional="False"/>
+          <field name="off_start_dt_start2" optional="False"/>
+          <field name="off_start_dt_end2" optional="False"/>
+          <field name="to_start_dt_start2" optional="False"/>
+          <field name="to_start_dt_end2" optional="False"/>
+          <field name="state" widget="badge" decoration-info="state == 'confirm'" decoration-warning="state == 'approve1'" decoration-success="state == 'approve'" decoration-danger="state == 'refuse'"
+          decoration-muted="state == 'cancel'"/>
+          <field name="note" optional="False"/>
+          <field name="remark" optional="False"/>
+          <!-- <button type="object" name="action_approve" invisible="state != 'confirm'" string="Approve" class="oe_highlight"/>
+          <button type="object" name="action_validate" invisible=" state != 'approve1'" string="Validate" class="oe_highlight"/>
+          <button type="object" name="action_refuse" invisible=" state != 'confirm'" string="Refuse"/> -->
+
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_duty_swap_form">
+      <field name="name">duty.swap.form</field>
+      <field name="model">duty.swap</field>
+      <field name="arch" type="xml">
+        <form duplicate="false">
+          <header>
+            <field name="can_approve" invisible="1"/>
+            <field name="first_approve" invisible="1"/>
+            <button type="object" name="action_approve" invisible=" state != 'confirm' or not first_approve" string="Approve" class="oe_highlight"/>
+            <button type="object" name="action_validate" invisible=" state != 'approve1' or not can_approve" string="Validate" class="oe_highlight"/>
+            <button type="object" name="action_refuse" invisible=" state in ('refuse', 'cancel') or not can_approve" string="Refuse"/>
+            <button type="object" name="action_refuse" invisible=" state != 'confirm' or not first_approve or can_approve" string="Refuse"/>
+            <field name="state" widget="statusbar"/>
+          </header>
+          <sheet>
+            <group>
+              <group>
+                <field name="employee1_id" required="True"/>
+                <field name="from_start_dt_start1" required="True"/>
+                <field name="from_start_dt_end1" required="True" />
+                <field name="off_start_dt_start1" required="True"/>
+                <field name="off_start_dt_end1" required="True" />
+                <field name="from_start_dt_start2" required="True" />
+                <field name="from_start_dt_end2" required="True"/>
+                <field name="is_swap" widget="boolean_toggle" invisible="1"/>
+                <field name="remark" placeholder="Add a Remark..." widget="text" invisible="state != 'refuse'"/>
+              </group>
+              <group invisible="not is_swap">
+                <field name="employee2_id" required="is_swap"/>
+                <field name="to_start_dt_start1" required="is_swap"/>
+                <field name="to_start_dt_end1" required="is_swap" />
+                <field name="off_start_dt_start2" required="is_swap"/>
+                <field name="off_start_dt_end2" required="is_swap" />
+                <field name="to_start_dt_start2" required="is_swap" />
+                <field name="to_start_dt_end2" required="is_swap"/>
+              </group>
+              <field name="note" placeholder="Add a note..." widget="text"/>
+            </group>
+          </sheet>
+           <chatter/>
+        </form>
+      </field>
+    </record>
+
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="action_duty_swap">
+      <field name="name">Duty Change</field>
+      <field name="res_model">duty.swap</field>
+      <field name="search_view_id" ref="view_duty_swap_search"/>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- menu categories -->
+
+    <menuitem name="Duty Changes" id="menu_cll_duty_swap" parent="cll_hr.menu_hr_attendance_attendances" action="action_duty_swap" sequence="22"/>
+
+  </data>
+</odoo>

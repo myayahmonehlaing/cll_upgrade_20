@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_menu_layout" name="Custom Menu Layout" inherit_id="website.layout" priority="60">
+        <xpath expr="//div[hasclass('dropdown-menu')]" position="replace">
+               <div class="dropdown-menu o_frontend_to_backend_apps_menu" role="menu">
+                        <a role="menuitem" class="dropdown-item" t-esc="menu['name']" t-as="menu" t-foreach="env['ir.ui.menu'].with_context(force_action=True).sudo().load_menus_root()['children']" t-attf-href="/web#menu_id=#{menu['id']}&amp;action=#{menu['action'] and menu['action'].split(',')[1] or ''}"/>
+               </div>
+        </xpath>
+    </template>
+</odoo>

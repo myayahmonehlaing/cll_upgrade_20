@@ -1,0 +1,28 @@
+<odoo>
+
+    <record id="health_claim_report_wizard_form" model="ir.ui.view">
+        <field name="name">health.claim.usage.report.wizard.form</field>
+        <field name="model">health.claim.usage.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group name="criteria">
+                    <group>
+                        <field name="company_id" options="{'no_open': True, 'no_create': True}" readonly="1" widget="many2many_tags"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="button_view" string="View" type="object" class="oe_highlight" />
+                    <button string="Cancel" class="oe_link" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_health_claim_report_wizard" model="ir.actions.act_window">
+        <field name="name">Employee Benefit Balance</field>
+        <field name="res_model">health.claim.usage.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

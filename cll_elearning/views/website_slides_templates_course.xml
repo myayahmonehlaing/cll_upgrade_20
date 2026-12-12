@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="course_sidebar_inherit_instructor"
+              inherit_id="website_slides.course_sidebar">
+        <xpath expr="//tr[td/span[@t-out='channel.user_id.display_name']]" position="after">
+            <tr t-if="channel.instructor_id">
+                <th class="border-top-0">Instructor</th>
+                <td class="border-top-0 text-break">
+                    <span t-esc="channel.instructor_id.display_name"/>
+                </td>
+            </tr>
+        </xpath>
+    </template>
+</odoo>

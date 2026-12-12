@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+
+    <record id="seq_debit_note" model="ir.sequence">
+        <field name="name">Intercompany Debit Note</field>
+        <field name="code">intercompany.debit.note</field>
+        <field name="prefix"></field>
+        <field name="padding">6</field>
+        <field name="use_date_range">True</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

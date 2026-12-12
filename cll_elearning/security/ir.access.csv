@@ -1,0 +1,36 @@
+id,name,model_id,group_id/id,operation,domain
+access_survey_certification_base_user,survey_certification_base_user,survey.certification,base.group_user,r
+access_survey_certification_user,survey_certification_user,survey.certification,survey.group_survey_user,crud
+access_survey_certification_template_user,survey_certification_template_user,survey.certification.template,survey.group_survey_user,crud
+access_survey_certification_signature_base_user,survey_certification_signature_base_user,survey.certification.signature,base.group_user,r
+access_survey_certification_signature_user,survey_certification_signature_user,survey.certification.signature,survey.group_survey_user,crud
+access_slide_channel_instructor,slide.channel.instructor,slide.channel,cll_elearning.group_website_slides_instructor,crud,"[('instructor_id', '=',user.id)]"
+access_slide_slide_instructor,slide.slide.instructor,slide.slide,cll_elearning.group_website_slides_instructor,crud,"[('channel_id.instructor_id', '=',user.id)]"
+access_survey_survey_instructor,survey.survey.instructor,survey.survey,cll_elearning.group_website_slides_instructor,crud,"[('instructor_id', '=',user.id)]"
+access_survey_user_input_instructor,survey.user_input.instructor,survey.user_input,cll_elearning.group_website_slides_instructor,crud,"[('survey_id.instructor_id', '=',user.id)]"
+access_survey_user_input_line_instructor,survey.user_input.line.instructor,survey.user_input.line,cll_elearning.group_website_slides_instructor,crud,"[('survey_id.instructor_id', '=',user.id)]"
+access_survey_question_instructor,survey.survey_question.instructor,survey.question,cll_elearning.group_website_slides_instructor,crud,"[('survey_id.instructor_id', '=',user.id)]"
+access_survey_certification_instructor,survey_certification_instructor,survey.certification,cll_elearning.group_website_slides_instructor,cru
+access_slide_channel_partners_instructor,slide.channel.partner.instructor,slide.channel.partner,cll_elearning.group_website_slides_instructor,cru
+website_slides.access_slide_channel_invite,access.slide.channel.invite,slide.channel.invite,cll_elearning.group_website_slides_pc_hr,cru
+access_survey_question_answer_instructor,survey_question_answer.instructor,survey.question.answer,cll_elearning.group_website_slides_instructor,crud,"[('question_id.survey_id.instructor_id', '=',user.id)]"
+access_slide_channel_category_user,slide.channel.category user,slide.channel.category,base.group_user,crud
+access_slide_channel_skill_user,slide.channel.skill user,slide.channel.skill,base.group_user,crud
+access_hr_skill_type_instructor,hr.skill.type instructor,hr.skill.type,cll_elearning.group_website_slides_instructor,crud
+access_hr_skill_level_instructor,hr.skill.level instructor,hr.skill.level,cll_elearning.group_website_slides_instructor,crud
+access_forum_forum_instructor,forum.forum.instructor,forum.forum,cll_elearning.group_website_slides_instructor,crud
+access_slide_channel_tag_instructor,slide.channel.tag.instructor,slide.channel.tag,cll_elearning.group_website_slides_instructor,crud
+access_slide_tag_instructor,slide.tag.instructor,slide.tag,cll_elearning.group_website_slides_instructor,crud
+access_slide_question_instructor,slide.question.instructor,slide.question,cll_elearning.group_website_slides_instructor,crud
+access_slide_answer_instructor,slide.answer.instructor,slide.answer,cll_elearning.group_website_slides_instructor,crud
+access_slide_slide_partner_instructor,Slide Partner : Instructor,slide.slide.partner,cll_elearning.group_website_slides_instructor,crud,"[('channel_id.instructor_id', '=',user.id)]"
+access_slide_channel_partner_instructor,Slide Channel Partner : Instructor,slide.channel.partner,cll_elearning.group_website_slides_instructor,r,"[('channel_id.instructor_id', '=',user.id)]"
+access_slide_channel_pc_hr,Channel: P&amp;C/HR,slide.channel,cll_elearning.group_website_slides_pc_hr,crud
+access_survey_survey_pc_hr,Survey: P&amp;C/HR,survey.survey,cll_elearning.group_website_slides_pc_hr,crud
+access_slide_slide_pc_hr,Slide : P&amp;C/HR,slide.slide,cll_elearning.group_website_slides_pc_hr,crud
+access_survey_user_input_pc_hr,Survey Input : P&amp;C/HR,survey.user_input,cll_elearning.group_website_slides_pc_hr,crud
+access_survey_user_input_line_pc_hr,Survey Input Line : P&amp;C/HR,survey.user_input.line,cll_elearning.group_website_slides_pc_hr,crud
+access_survey_question_answer_pc_hr,Survey Answer : P&amp;C/HR,survey.question.answer,cll_elearning.group_website_slides_pc_hr,crud
+access_survey_question_pc_hr,Survey Question : P&amp;C/HR,survey.question,cll_elearning.group_website_slides_pc_hr,crud
+access_slide_slide_partner_pc_hr,Slide Partner : P&amp;C/HR,slide.slide.partner,cll_elearning.group_website_slides_pc_hr,crud
+access_slide_channel_partner_pc_hr,Slide Channel Partner : pc_hr,slide.channel.partner,cll_elearning.group_website_slides_pc_hr,crud
