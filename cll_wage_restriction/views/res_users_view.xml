@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<odoo>
+       <record id="res_users_view_form_preferences_inherit" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.inherit</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="hr.res_users_view_form_simple_modif"/>
+        <field name="arch" type="xml">
+                <form position="attributes">
+                    <attribute name="edit">false</attribute>
+                </form>
+
+             <xpath expr="//page[@name='calendar']" position="after">
+                   <page name="salary_attachments" string="Salary Attachment">
+                            <field name="payslip_attachment_ids" context="{'list_view_ref':'cll_wage_restriction.view_attachment_payslip_tree'}" />
+                   </page>
+             </xpath>
+        </field>
+    </record>
+
+    <record id="view_attachment_payslip_tree" model="ir.ui.view">
+         <field name="name">ir.attachment.inherit.payslip</field>
+        <field name="model">ir.attachment</field>
+        <field name="arch" type="xml">
+            <list string="Attachments">
+                <field name="name"/>
+                <field name="db_datas" widget="binary"/>
+                <field name="file_size"/>
+                <field name="res_id" optional="hide"/>
+                <field name="create_uid" optional="hide"/>
+                <field name="create_date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+</odoo>

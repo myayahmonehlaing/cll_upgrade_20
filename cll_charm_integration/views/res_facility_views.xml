@@ -8,7 +8,7 @@
             <field name="code" position="after">
                 <field name="is_sync"/>
                 <!-- <field name="charm_facility_id" invisible="not is_sync"/> -->
-                <div class="alert alert-warning" invisible="is_sync">
+                <div class="alert alert-warning" role="alert" invisible="is_sync" >
                     <i class="fa fa-exclamation-triangle" style="color: #f39c12;"/>
                     <strong>Note:</strong>
                         This facility will not receive CharmHealth webhook data

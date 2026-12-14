@@ -81,6 +81,7 @@ def create_punch_dict(num_states=6) -> dict:
 
 class CllZKApi(models.Model):
     _name = "cll.zk.api"
+    _description = "ZKT API"
 
     name = fields.Char(string="Name", required=True)
     ip = fields.Char(string="IP", required=True)
