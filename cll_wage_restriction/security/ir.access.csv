@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_wage_history_user,access.wage.history,wage.history,base.group_user,crud
+access_daily_allowance_user,access.daily.allowance,daily.allowance.history,base.group_user,crud
+access_profession_fee_user,access.profession.fee,profession.fee.history,base.group_user,crud
+access_insurance_fees_user,access.insurance.fees,insurance.fees.history,base.group_user,crud
+access_hr_payslip_user,hr.payslip.user,hr.payslip,base.group_user,r

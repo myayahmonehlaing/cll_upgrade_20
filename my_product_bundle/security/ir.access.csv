@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_product_bundle_line,product.bundle.line,product.bundle.line,,crud
+access_product_bundle_price_mapping,product.bundle.price.mapping,product.bundle.price.mapping,,crud

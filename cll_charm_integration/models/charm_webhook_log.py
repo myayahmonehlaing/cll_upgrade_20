@@ -158,7 +158,7 @@ class CharmWebhookLog(models.Model):
         help="Name of the model associated with this log entry created/updated",
     )
 
-    odoo_record_id = fields.Integer(
+    odoo_record_id = fields.Many2oneReference(
         model_field="odoo_model",
         string="Record ID",
         help="ID of created/updated record in Odoo",

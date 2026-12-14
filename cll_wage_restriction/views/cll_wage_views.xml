@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+         <record id="view_hr_contract_form_inherit" model="ir.ui.view">
+            <field name="name">hr.contract.form.inherit</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form/sheet/notebook/page[@name='information']" position="attributes" >
+                     <attribute name="groups">
+                         cll_wage_restriction.group_contract_wage_permission
+                     </attribute>
+                 </xpath>
+                 <field name="wage_type" position="before">
+                     <field name="payslip_enabled"/>
+                </field>
+            </field>
+         </record>
+        <record id="view_hr_contract_tree_inherit" model="ir.ui.view">
+            <field name="name">hr.contract.tree.inherit</field>
+            <field name="model">hr.contract</field>
+            <field name="inherit_id" ref="hr_contract.hr_contract_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree/field[@name='wage']" position="attributes">
+                    <attribute name="groups">cll_wage_restriction.group_contract_wage_permission</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

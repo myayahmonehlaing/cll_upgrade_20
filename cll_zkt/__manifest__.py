@@ -9,9 +9,9 @@
      Module for resource management.
     ===============================
 
-
+    
         """,
-
+    'author': "smei",
     'company': 'SME Intellect Co.,Ltd',
     'website': "https://www.smeintellect.com",
     'depends': ['cll_hr'],

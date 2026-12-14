@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_employee_view_form_inherit_wage" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.inherit.wage</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+             <xpath expr="//field[@name='wage_type']" position="attributes">
+                     <attribute name="groups">cll_wage_restriction.group_contract_wage_permission</attribute>
+             </xpath>
+             <xpath expr="//label[@for='wage']" position="attributes">
+                     <attribute name="groups">cll_wage_restriction.group_contract_wage_permission</attribute>
+             </xpath>
+              <xpath expr="//div[@name='wage']" position="attributes">
+                     <attribute name="groups">cll_wage_restriction.group_contract_wage_permission</attribute>
+             </xpath>
+             <xpath expr="//label[@for='hourly_wage']" position="attributes">
+                     <attribute name="groups">cll_wage_restriction.group_contract_wage_permission</attribute>
+             </xpath>
+              <xpath expr="//div[@name='hourly_wage']" position="attributes">
+                     <attribute name="groups">cll_wage_restriction.group_contract_wage_permission</attribute>
+             </xpath>
+
+             <xpath expr="/form//group[@name='external_codes']" position="before">
+                 <group name="contract_others" string="Contract Others" groups="cll_wage_restriction.group_contract_wage_permission">
+                    <label for="insurance_fees" groups="cll_wage_restriction.group_contract_wage_permission"/>
+                    <div class="o_row" name="insurance_fees" groups="cll_wage_restriction.group_contract_wage_permission">
+                        <field class="o_hr_narrow_field" name="insurance_fees" nolabel="1"/>
+                        <span>/ month</span>
+                    </div>
+                    <label for="daily_allowance" groups="cll_wage_restriction.group_contract_wage_permission"/>
+                    <div class="o_row" name="daily_allowance" groups="cll_wage_restriction.group_contract_wage_permission">
+                        <field class="o_hr_narrow_field" name="daily_allowance" nolabel="1"/>
+                        <span>/ Month</span>
+                    </div>
+                    <label for="profession_fee" groups="cll_wage_restriction.group_contract_wage_permission"/>
+                    <div class="o_row" name="profession_fee" groups="cll_wage_restriction.group_contract_wage_permission">
+                        <field class="o_hr_narrow_field" name="profession_fee" nolabel="1"/>
+                        <span>/ Month</span>
+                    </div>
+                    <field name="payslip_enabled"/>
+
+                </group>
+              </xpath>
+             <xpath expr="/form//page[@name='hr_settings']" position="before">
+                    <page name="wage_history" string="Wage History" groups="cll_wage_restriction.group_contract_wage_permission">
+                        <field name="wage_history_ids" readonly="1">
+                            <list create="false" edit="false" delete="false">
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="original_amount"/>
+                                <field name="amount"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page name="insurance_fees_history"  string="Insurance Fees History" groups="cll_wage_restriction.group_contract_wage_permission">
+                        <field name="insurance_fees_ids" readonly="1">
+                             <list create="0" edit="0" delete="0">
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="original_amount"/>
+                                <field name="amount"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page name="daily_allowance_history" string="Daily Allowance History" groups="cll_wage_restriction.group_contract_wage_permission">
+                        <field name="daily_allowance_ids" readonly="1">
+                            <list create="0" edit="0" delete="0">
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="original_amount"/>
+                                <field name="amount"/>
+                            </list>
+                        </field>
+                    </page>
+                    <page name="profession_fee_history" string="Profession Fee History" groups="cll_wage_restriction.group_contract_wage_permission">
+                        <field name="profession_fee_ids" readonly="1">
+                            <list create="0" edit="0" delete="0">
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="original_amount"/>
+                                <field name="amount"/>
+                            </list>
+                        </field>
+                    </page>
+             </xpath>
+
+        </field>
+    </record>
+</odoo>
