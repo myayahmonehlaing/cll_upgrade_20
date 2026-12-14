@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<odoo>
+    <record id="helpdesk_tickets_view_tree_inherit" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.tree.inherit</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_tickets_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="rating_avg_text" position="replace">
+                <field name="rating_avg_text" string="Rating" decoration-danger="rating_avg_text in ('sko','ko')"
+                    decoration-warning="rating_avg_text == 'ok'" decoration-success="rating_avg_text in ('stop','top')"
+                    invisible="rating_avg_text == 'none'"
+                    class="fw-bold" widget="badge" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="helpdesk_ticket_view_form_inherit" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.inherit</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_ratings']" position="replace">
+                <button name="action_open_ratings" type="object" class="oe_stat_button" icon="" invisible="rating_count == 0">
+                    <i class="fa fa-fw o_button_icon fa-smile-o text-success"
+                       invisible="rating_avg &lt; 5"
+                       title="Strongly Satisfied"/>
+
+                    <i class="fa fa-fw o_button_icon fa-smile-o text-success"
+                       invisible="rating_avg &lt; 4 or rating_avg &gt;= 5"
+                       title="Satisfied"/>
+
+                    <i class="fa fa-fw o_button_icon fa-meh-o text-warning"
+                       invisible="rating_avg &lt; 3 or rating_avg &gt;= 4"
+                       title="Okay"/>
+
+                    <i class="fa fa-fw o_button_icon fa-frown-o text-danger"
+                       invisible="rating_avg &lt; 2 or rating_avg &gt;= 3"
+                       title="Dissatisfied"/>
+
+                    <i class="fa fa-fw o_button_icon fa-frown-o text-danger"
+                       invisible="rating_avg &gt;= 2"
+                       title="Strongly Dissatisfied"/>
+
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="rating_avg_text" nolabel="1"/></span>
+                        <span class="o_stat_text">Rating</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+

@@ -24,8 +24,8 @@ class DutySwap(models.Model):
     to_start_dt_start1 = fields.Datetime(string="Duty Start", tracking =True)
     to_start_dt_end1 = fields.Datetime(string="Duty End", tracking =True)
 
-    off_start_dt_start2 = fields.Datetime(string="Off Start", tracking =True)
-    off_start_dt_end2 = fields.Datetime(string="Off End", tracking =True)
+    off_start_dt_start2 = fields.Datetime(string="Off Start -2", tracking =True)
+    off_start_dt_end2 = fields.Datetime(string="Off End -2", tracking =True)
 
     to_start_dt_start2 = fields.Datetime(string="Swap Start", tracking =True)
     to_start_dt_end2 = fields.Datetime(string="Swap End", tracking =True)

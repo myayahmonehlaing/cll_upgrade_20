@@ -92,13 +92,13 @@
                                         <t t-name="card">
                                             <div class="oe_kanban_card oe_kanban_global_click">
                                                 <div class="o_kanban_content">
-                                                    <t t-esc="record.user_id.value"/>
+                                                    <t t-out="record.user_id.value"/>
                                                     <div>
-                                                        <t t-esc="record.name.value"/>
+                                                        <t t-out="record.name.value"/>
                                                     </div>
                                                     <t t-if="record.status.raw_value">
                                                         <t t-set="classname" t-value="{'approve': 'text-bg-success', 'submit': 'text-bg-warning', 'waiting': 'text-bg-warning', 'cancel': 'text-bg-danger'}[record.status.raw_value] or 'text-bg-light'"/>
-                                                        <span t-esc="record.status.value" t-attf-class="float-end rounded-pill {{ classname }}"/>
+                                                        <span t-out="record.status.value" t-attf-class="float-end rounded-pill {{ classname }}"/>
                                                     </t>
                                                 </div>
                                             </div>

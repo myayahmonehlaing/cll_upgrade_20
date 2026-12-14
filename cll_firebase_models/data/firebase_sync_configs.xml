@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Record for Firebase Sync Config -->
+        <record id="firebase_sync_config_1" model="firebase.sync.config">
+            <field name="collection_name">employees</field>
+            <field name="model_name">hr.employee</field>
+            <field name="field_list">['id','name','work_email','work_phone','pin','company_id','department_id','image_1024', 'parent_id', 'coach_id', 'work_location_ids', 'approver1_super_id', 'approver1_hod_id', 'approver2_hr_id', 'super_child_ids', 'hod_child_ids', 'hr_child_ids', 'resource_calendar_id', 'is_free_location']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_2" model="firebase.sync.config">
+            <field name="collection_name">leave-types</field>
+            <field name="model_name">hr.leave.type</field>
+            <field name="field_list">['id','name','support_document','requires_allocation','create_date', 'company_id']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_3" model="firebase.sync.config">
+            <field name="collection_name">allocations</field>
+            <field name="model_name">hr.leave.allocation</field>
+            <field name="field_list">['id','employee_id', 'holiday_status_id']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_4" model="firebase.sync.config">
+            <field name="collection_name">leave-reports</field>
+            <field name="model_name">hr.leave.report</field>
+            <field name="field_list">['id','employee_id','leave_type','holiday_status_id','number_of_days']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_5" model="firebase.sync.config">
+            <field name="collection_name">leaves</field>
+            <field name="model_name">hr.leave</field>
+            <field name="field_list">['id','name','date_from','date_to','holiday_status_id','duration_display','state','request_unit_half','request_date_from','request_date_to','tz','leave_type_request_unit','request_date_from_period', 'employee_id']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_6" model="firebase.sync.config">
+            <field name="collection_name">attendances</field>
+            <field name="model_name">hr.attendance</field>
+            <field name="field_list">['id','employee_id','check_in','check_out']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_7" model="firebase.sync.config">
+            <field name="collection_name">calendar-attendances</field>
+            <field name="model_name">resource.calendar.attendance</field>
+            <field name="field_list">['id','name','calendar_id','date_from','date_to','hour_from','hour_to','day_period']</field>
+        </record>
+
+         <!-- Add more records as needed -->
+        <record id="firebase_sync_config_8" model="firebase.sync.config">
+            <field name="collection_name">contracts</field>
+            <field name="model_name">hr.contract</field>
+            <field name="field_list">['id','name','employee_id','date_start','date_end','resource_calendar_id','state']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_9" model="firebase.sync.config">
+            <field name="collection_name">attendance-requests</field>
+            <field name="model_name">hr.attendance.request</field>
+            <field name="field_list">['id','attendance_status_id','employee_id','date_from','date_to','request_date','notes','state', 'remark']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_10" model="firebase.sync.config">
+            <field name="collection_name">overtime-requests</field>
+            <field name="model_name">overtime.request</field>
+            <field name="field_list">['id','employee_id','duty_from_dt','duty_to_dt','from_time_dt', 'to_time_dt', 'duration_float', 'description','state', 'remark']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_11" model="firebase.sync.config">
+            <field name="collection_name">duty-swaps</field>
+            <field name="model_name">duty.swap</field>
+            <field name="field_list">['id','employee1_id','employee2_id', 'from_start_dt_start1', 'from_start_dt_end1', 'from_start_dt_start2', 'from_start_dt_end2', 'to_start_dt_start1', 'to_start_dt_end1', 'to_start_dt_start2','to_start_dt_end2','note','state', 'remark']</field>
+        </record>
+
+        <!-- Add more records as needed -->
+        <record id="firebase_sync_config_12" model="firebase.sync.config">
+            <field name="collection_name">attendance-types</field>
+            <field name="model_name">hr.attendance.type</field>
+            <field name="field_list">['id','attendance_entry','company_id','active']</field>
+        </record>
+
+         <!-- Add more records as needed -->
+        <record id="firebase_sync_config_13" model="firebase.sync.config">
+            <field name="collection_name">work-locations</field>
+            <field name="model_name">hr.work.location</field>
+            <field name="field_list">['id','name','partner_latitude','partner_longitude', 'radius', 'company_id']</field>
+        </record>
+    </data>
+</odoo>

@@ -95,7 +95,6 @@
                                 </tr>
                             </tbody>
                         </table>
-
                     </div>
                 </t>
             </t>
@@ -107,7 +106,6 @@
         <field name="model">hr.employee</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">cll_employee_access_control.report_employee_system_overview</field>
-        <field name="report_file">cll_employee_access_control.report_employee_system_overview</field>
         <field name="print_report_name">'System Overview - %s' % (object.name)</field>
         <field name="binding_model_id" ref="hr.model_hr_employee"/>
     </record>

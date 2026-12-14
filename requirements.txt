@@ -1,0 +1,5 @@
+firebase_admin
+pandas
+pydantic
+python-dotenv
+openupgradelib

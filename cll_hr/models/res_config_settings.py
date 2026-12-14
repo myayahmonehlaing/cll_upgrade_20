@@ -108,7 +108,7 @@ class LateCheckinSettings(models.TransientModel):
         }
 
         for key, val in values.items():
-            params.set_param(key, val)
+            params.set_str(key, val)
 
         return res
 

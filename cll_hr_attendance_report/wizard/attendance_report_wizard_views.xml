@@ -1,0 +1,51 @@
+<odoo>
+	<data>
+	    <record id="attendance_report_form_view" model="ir.ui.view">
+			<field name="name">attendance.report.wizard.form</field>
+			<field name="model">attendance.report.wizard</field>
+			<field name="type">form</field>
+			<field name="arch" type="xml">
+		        <form string="Stock Report">
+	                <group>
+		        		<group>
+							<field name="report_type"  />
+		                    <field name="employee_ids" invisible="report_type == 'department'" required="report_type == 'employee'" widget="many2many_tags" options="{'no_create':True, 'no_open':True}"/>
+		                    <field name="department_ids"  invisible="report_type == 'employee'"  required="report_type == 'department'" widget="many2many_tags" options="{'no_create':True, 'no_open':True}"/>
+		                </group>
+		                <group>
+							<label for="from_date" string="Period"/>
+							<div class="o_row">
+                                <field name="from_date" widget="daterange" options="{'end_date_field': 'to_date'}"/>
+                                <field name="to_date" invisible="1"/>
+                            </div>
+		                    <field name="company_id" options="{'no_create':True, 'no_open':True}"/>
+		                </group>
+		        	</group>
+
+	                <footer>
+	                    <button name="button_view" string="View" type="object" class="oe_highlight"/> or
+	                    <button string="Cancel" class="oe_link" special="cancel"/>
+	                </footer>
+		          	
+		        </form>
+	    	</field>
+	    </record>
+		
+	    <record id="action_attendance_report" model="ir.actions.act_window">
+			<field name="name">Attendance , Off and Leave </field>
+			<field name="type">ir.actions.act_window</field>
+			<field name="res_model">attendance.report.wizard</field>
+			<field name="view_mode">form</field>
+			<field name="view_id" ref="attendance_report_form_view"/>
+			<field name="target">new</field>
+	    </record>
+
+		<menuitem id="hr_attendance.menu_hr_attendance_reporting" name="Reporting" parent="hr_attendance.menu_hr_attendance_root" />
+
+		<menuitem id="menu_hr_attendance_reporting_1" name="Attendance" action="hr_attendance.hr_attendance_reporting" parent="hr_attendance.menu_hr_attendance_reporting" sequence="15" groups="hr_attendance.group_hr_attendance_officer"/>
+
+		<menuitem id="menu_attendance_report_payslip" name="Attendance ,Off and Leave" action="action_attendance_report" parent="hr_attendance.menu_hr_attendance_reporting" sequence="30"/>
+
+
+	</data>
+</odoo>

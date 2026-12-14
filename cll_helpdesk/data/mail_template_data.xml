@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'helpdesk'), ('name', '=', 'rating_ticket_request_email_template')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="helpdesk.rating_ticket_request_email_template" model="mail.template">
+    <field name="body_html" type="html">
+<div>
+    <t t-set="access_token" t-value="object._rating_get_access_token()"/>
+    <t t-set="partner" t-value="object._rating_get_partner()"/>
+    <table border="0" cellpadding="0" cellspacing="0" style="width:100%; margin:0;">
+    <tbody>
+        <tr><td valign="top" style="font-size: 14px;">
+            <t t-if="partner.name">
+                Hello <t t-out="partner.name or ''">Brandon Freeman</t>,<br/><br/>
+            </t>
+            <t t-else="">
+                Hello,<br/>
+            </t>
+            Please take a moment to rate our services related to the ticket "<strong t-out="object.name or ''">Table legs are unbalanced</strong>"
+            <t t-if="object._rating_get_operator().name">
+                assigned to <strong t-out="object._rating_get_operator().name or ''">Mitchell Admin</strong>.<br/><br/>
+            </t>
+            <t t-else="">
+                .<br/><br/>
+            </t>
+        </td></tr>
+        <tr><td style="text-align: center;">
+            <table border="0" cellpadding="0" cellspacing="0" summary="o_mail_notification" style="width:100%; margin: 32px 0px 32px 0px;">
+                <tr><td style="font-size: 14px;">
+                    <strong>Tell us how you feel about our services</strong><br/>
+                    <span style="text-color: #888888">(click on one of these smileys)</span>
+                </td></tr>
+                <tr><td style="font-size: 14px;">
+                    <table style="width:100%;text-align:center;margin-top:2rem;">
+                        <tr>
+                            <td style="width:20%">
+                                <a t-attf-href="/rate/{{ access_token }}/6">
+                                    <img alt="Strongly Satisfied" src="/cll_helpdesk/static/src/img/rating_6.png" title="Strongly Satisfied"/>
+                                </a>
+                            </td>
+                            <td style="width:20%">
+                                <a t-attf-href="/rate/{{ access_token }}/5">
+                                    <img alt="Satisfied" src="/rating/static/src/img/rating_5.png" title="Satisfied"/>
+                                </a>
+                            </td>
+                            <td style="width:20%">
+                                <a t-attf-href="/rate/{{ access_token }}/3">
+                                    <img alt="Okay" src="/rating/static/src/img/rating_3.png" title="Okay"/>
+                                </a>
+                            </td>
+                            <td style="width:20%">
+                                <a t-attf-href="/rate/{{ access_token }}/2">
+                                    <img alt="Dissatisfied" src="/cll_helpdesk/static/src/img/rating_2.png" title="Dissatisfied"/>
+                                </a>
+                            </td>
+                            <td style="width:20%">
+                                <a t-attf-href="/rate/{{ access_token }}/1">
+                                    <img alt="Strongly Dissatisfied" src="/cll_helpdesk/static/src/img/rating_1.png" title="Strongly Dissatisfied"/>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Strongly Satisfied</td>
+                            <td>Satisfied </td>
+                            <td>Okay </td>
+                            <td>Dissatisfied </td>
+                            <td>Strongly Dissatisfied </td>
+                        </tr>
+                    </table>
+                </td></tr>
+            </table>
+        </td></tr>
+        <tr><td valign="top" style="font-size: 14px;">
+            We appreciate your feedback. It helps us improve continuously.
+            <br/><br/><span style="margin: 0px 0px 0px 0px; font-size: 12px; opacity: 0.5; color: #454748;">This customer survey has been sent because your ticket has been moved to the stage <b t-out="object.stage_id.name or ''">In Progress</b>.</span>
+        </td></tr>
+    </tbody>
+    </table>
+</div>
+
+     </field>
+    </record>
+
+    <template id="rating_external_page_submit_inherit"
+          inherit_id="rating.rating_external_page_submit">
+          <xpath expr="//img" position="replace">
+             <t t-if="rate_name in (1,2,6) ">
+                 <img t-attf-src='/cll_helpdesk/static/src/img/rating_#{rate_name}.svg'
+                         t-att-alt="rate_name_value"
+                         t-att-title="rate_name_value"
+                         t-attf-class="o_{{rate_name_value.lower()}}" style="height:86px"/>
+
+             </t>
+              <t t-else="">
+                      <img t-attf-src='/rating/static/src/img/rating_#{rate_name}.svg'
+                         t-att-alt="rate_name_value"
+                         t-att-title="rate_name_value"
+                         t-attf-class="o_{{rate_name_value.lower()}}" style="height:86px"/>
+              </t>
+               <span class="d-block mt-2">
+                    <t t-esc="rate_name_value"/>
+                </span>
+
+
+            </xpath>
+    </template>
+</odoo>

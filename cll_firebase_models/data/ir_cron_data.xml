@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_firebase_remove_sync" model="ir.cron">
+            <field name="name">Remove unnecessary Firebase data</field>
+            <field name="model_id" ref="firebase_sync_mixin.model_firebase_model"/>
+            <field name="state">code</field>
+            <field name="code">model.remove_firebase_sync(collection_list=[])</field>
+            <field name="interval_number">3</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+        </record>
+
+        <!--The daily function late_check_in_records verifies whether employees are tardy.-->
+        <record forcecreate="True" id="ir_cron_cll_sync_model" model="ir.cron">
+            <field name="name"> Migration CLL to Firebase</field>
+            <field name="model_id" ref="firebase_sync_mixin.model_firebase_model"/>
+            <field name="state">code</field>
+            <field name="code">#model.sync_with_firebase(collection='employees', model='hr.employee', fields=['id','name','work_email','work_phone','pin','company_id','department_id','parent_id','coach_id','leave_manager_id','image_1024', 'work_location_ids', 'approver1_super_id', 'approver1_hod_id', 'approver2_hr_id', 'super_child_ids', 'hod_child_ids', 'hr_child_ids', 'resource_calendar_id','is_free_location'])
+
+#model.sync_with_firebase(collection='leave-types', model='hr.leave.type', fields=['id','name','support_document','requires_allocation','create_date', 'company_id'])
+
+#model.sync_with_firebase(collection='allocations', model='hr.leave.allocation', fields=['id','employee_id', 'holiday_status_id'])
+
+#model.sync_with_firebase(collection='leave-reports', model='hr.leave.report', fields=['id','employee_id','leave_type','holiday_status_id','number_of_days'])
+
+#model.sync_with_firebase(collection='leaves', model='hr.leave', fields=['id','name','date_from','date_to','holiday_status_id','duration_display','state','request_unit_half','request_date_from','request_date_to','tz','leave_type_request_unit','request_date_from_period', 'employee_id', 'create_date','remark'])
+
+#model.sync_with_firebase(collection='attendances', model='hr.attendance', fields=['id','employee_id','check_in','check_out'])
+
+#model.sync_with_firebase(collection='calendar-attendances', model='resource.calendar.attendance', fields=['id','name','calendar_id','date_from','date_to','hour_from','hour_to','day_period'])
+
+#model.sync_with_firebase(collection='contracts', model='hr.contract', fields=['id','name','employee_id','date_start','date_end','resource_calendar_id','state'])
+
+#model.sync_with_firebase(collection='attendance-requests', model='hr.attendance.request', fields=['id','employee_id','date_from','date_to','request_date','notes','state','create_date','remark'])
+
+#model.sync_with_firebase(collection='attendance-types', model='hr.attendance.type', fields=['id','name','attendance_entry','company_id','active'])
+
+#model.sync_with_firebase(collection='overtime-requests', model='overtime.request', fields=['id','employee_id','duty_from_dt','duty_to_dt','from_time_dt', 'to_time_dt', 'duration_float', 'description','state','create_date','remark'])
+
+#model.sync_with_firebase(collection='duty-swaps', model='duty.swap', fields=['id','employee1_id','employee2_id', 'from_start_dt_start1', 'from_start_dt_end1', 'from_start_dt_start2', 'from_start_dt_end2', 'to_start_dt_start1', 'to_start_dt_end1', 'to_start_dt_start2','to_start_dt_end2', 'off_start_dt_start1', 'off_start_dt_start2', 'off_start_dt_end1', 'off_start_dt_end2', 'note','state', 'create_date','remark'])
+
+#model.sync_with_firebase(collection='work-locations', model='hr.work.location', fields=['id','name','partner_latitude','partner_longitude', 'radius', 'company_id'])
+            </field>
+            <field name="user_id" ref="base.user_root" />
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field eval="False" name="active" />
+        </record>
+
+        <record id="ir_cron_firebase_sync_retry" model="ir.cron">
+            <field name="name">Firebase Sync Retry</field>
+            <field name="model_id" ref="firebase_sync_mixin.model_firebase_sync_queue"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_retry_sync()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>  <!-- This means every minute -->
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>
