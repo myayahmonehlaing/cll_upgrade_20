@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="duty_change_view_form" model="ir.ui.view">
+        <field name="name">duty.change.form</field>
+        <field name="model">duty.change</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="can_approve" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <button type="object" name="action_approve"  string="Approve" invisible="state != 'confirm'" class="oe_highlight"/>
+                    <button type="object" name="action_validate"  string="Validate" invisible="state != 'approve1' or not can_approve" class="oe_highlight"/>
+                    <button type="object" name="action_refuse"  string="Refuse" invisible="state not in ('confirm', 'approve1') or not can_approve"/>
+                    <button type="object" name="action_cancel"  string="Cancel" invisible="state != 'confirm'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                 <div class="oe_title">
+                    <h1><field name="display_name"/></h1>
+                 </div>
+                 <div class="clearfix">
+                    <div class="row">
+                        <div class="mb-3 col-6">
+                            <label for="request_type" class="form-label fw-bold small mb-1"/>
+                            <field name="request_type" nolabel="1" class="w-100 o_swap_select" readonly="state != 'draft'"/>
+                        </div>
+                        <div class="col-6"  invisible="not preview">
+                            <div class="border rounded p-3 mb-3" style="background-color: #f8f9fa;">
+                                <span class="fw-bold">New Schedule Preview</span>
+                                <br/>
+                                <field name="preview" nolabel="1" readonly="1" class="oe_inline w-100"/>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+                <group>
+                    <group>
+                        <field name="swap_type" invisible="1"/>
+                        <div class="col-12 col-md-6 d-flex align-items-end gap-4" >
+                            <div class="d-flex align-items-center gap-2" invisible="request_type == 'off_day_swap'">
+                                <field name="is_swap" widget="boolean" nolabel="1"  readonly="state != 'draft'"/>
+                                <label for="is_swap" string="Swap"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2" invisible="request_type == 'off_day_swap'" >
+                                <field name="is_change" widget="boolean" nolabel="1"  readonly="state != 'draft'"/>
+                                <label for="is_change" string="Change" />
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex align-items-end gap-4" invisible="1">
+                             <div class="d-flex align-items-center gap-2">
+                                <field name="is_off_swap" widget="boolean" nolabel="1" readonly="state != 'draft'"/>
+                                <label for="is_off_swap" string="Off"/>
+                            </div>
+                        </div>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="employee_id" readonly="state != 'draft'"/>
+                    </group>
+                </group>
+                <separator string="ORIGINAL SHIFT"/>
+                <group>
+                    <group>
+                        <field name="original_date" string="Date" widget="date" readonly="state != 'draft'"/>
+                    </group>
+                    <group>
+                        <field name="available_slot_ids" invisible="1" />
+                        <field name="original_shift_id"  domain="[('id', 'in', available_slot_ids)]" required="1"
+                               options="{'no_create': True, 'no_open': True}"  readonly="state != 'draft'"/>
+                    </group>
+                </group>
+                <separator string="TARGET SHIFT"/>
+                <group>
+                    <group>
+                        <field name="target_date" string="Date" widget="date" readonly="state != 'draft'"/>
+                    </group>
+                    <group>
+                        <field name="target_shift_id" placeholder="eg. N(2:00 15:00)"
+                               invisible="request_type != 'shift_change'"
+                               required="request_type == 'shift_change'"
+                               readonly="state != 'draft'" />
+                        <field name="target_available_slot_ids" invisible="1"/>
+                        <field name="target_slot_id"
+                               required="request_type == 'shift_swap'"
+                               placeholder="eg. N(2:00 15:00)"
+                               options="{'no_create': True, 'no_open': True}"
+                               domain="[('id', 'in', target_available_slot_ids)]"
+                               invisible="request_type == 'shift_change' or (request_type == 'off_day_swap' and not target_slot_id)"
+                               readonly="state != 'draft'"
+                               groups="!planning.group_planning_manager"/>
+                        <field name="target_slot_id"
+                               required="request_type == 'shift_swap'"
+                               placeholder="eg. N(2:00 15:00)"
+                               domain="[('id', 'in', target_available_slot_ids)]"
+                               invisible="request_type == 'shift_change' or (request_type == 'off_day_swap' and not target_slot_id)"
+                               readonly="state != 'draft'"
+                               groups="planning.group_planning_manager"/>
+                        <field name="role_id"
+                               string="Target Shift Details"
+                               options="{'no_create': True, 'no_open': True}"
+                               invisible="request_type == 'shift_change' or request_type == 'shift_swap' or target_slot_id"
+                               required="request_type == 'off_day_swap'"
+                               readonly="state != 'draft'"
+                               groups="!planning.group_planning_manager"/>
+                        <field name="role_id"
+                               string="Target Shift Details"
+                               invisible="request_type == 'shift_change' or request_type == 'shift_swap' or target_slot_id"
+                               required="request_type == 'off_day_swap'"
+                               readonly="state != 'draft'"
+                               groups="planning.group_planning_manager"/>
+                    </group>
+                </group>
+                <group>
+                    <group>
+                        <field name="remark" readonly="state != 'draft'" invisible="state != 'refuse'"/>
+                        <field name="description" nolabel="1" colspan="2" placeholder="Add a note..." readonly="state != 'draft'"/>
+                    </group>
+                </group>
+                </sheet>
+                <chatter/>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="duty_change_view_list" model="ir.ui.view">
+        <field name="name">duty.change.list</field>
+        <field name="model">duty.change</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state in ('refuse','cancel')">
+                <field name="employee_id"/>
+                <field name="company_id" optional="hide"/>
+                <field name="swap_type"/>
+                <field name="description"/>
+                <field name="remark"/>
+                <field name="original_date"/>
+                <field name="target_date"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_duty_change_search" model="ir.ui.view">
+        <field name="name">duty.change.search</field>
+        <field name="model">duty.change</field>
+        <field name="arch" type="xml">
+            <search string="Duty Swap/Change">
+                <field name="display_name"/>
+                <field name="employee_id" string="Employee"/>
+                <group>
+                    <filter string="Status" name="state" domain="" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="duty_change_action" model="ir.actions.act_window">
+        <field name="name">Duty Swap / Change</field>
+        <field name="res_model">duty.change</field>
+        <field name="search_view_id" ref="view_duty_change_search"/>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_duty_change" name="Duty Change"
+              parent="cll_hr.menu_hr_attendance_attendances"
+              action="duty_change_action" sequence="40"/>
+</odoo>

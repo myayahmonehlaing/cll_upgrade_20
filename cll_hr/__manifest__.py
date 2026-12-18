@@ -67,6 +67,7 @@
         'views/hr_payslip_views.xml',
         'views/hr_payslip_run_views.xml',
         'views/menu_items.xml',
+        'views/duty_change_views.xml'
     ],
     'assets': {
         'web.assets_backend': [

@@ -18,3 +18,4 @@ from . import resource_calendar
 from . import hr_expense
 from . import planning_slot
 from . import hr_payslip_run
+from . import duty_change

@@ -21,3 +21,4 @@ class HrLeave(models.Model):
         if 'state' in values and values['state'] == 'cancel':
             self = self.sudo()
         return super(HrLeave, self).write(values)
+

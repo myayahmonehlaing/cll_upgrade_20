@@ -58,4 +58,10 @@ hr_attendance_request_attendance_manual,Attendance Request: own Request,hr.atten
 hr_overtime_request_employee_company,Overtime Request multi company rule,overtime.request,,cru,"['|',('employee_id.company_id','=',False),('employee_id.company_id', 'in', company_ids)]"
 hr_overtime_hr_manager,Overtime request : HR,overtime.request,cll_hr.group_hr_attendance_hr_manager,crud
 hr_overtime_request_user,Overtime Request: own Request,overtime.request,cll_hr.group_hr_attendance_user,crud,"[('employee_id.user_id', '=', user.id)]"
-
+access_duty_change_own_reader,duty.change.user,duty.change,hr_attendance.group_hr_attendance_own_reader,r
+access_duty_change_employee,duty.change.employee,duty.change,hr_attendance.group_hr_attendance_manager,crud
+access_duty_change_user,duty.change user,duty.change,group_hr_attendance_user,cru
+access_duty_change_manager,duty.change manager,duty.change,group_hr_attendance_hr_manager,crud
+duty_change_employee_company,Duty Change/Swap Request multi company rule,duty.change,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+duty_change_manual,Manual Duty Change/Swap Request: own Request,duty.change,hr_attendance.group_hr_attendance_own_reader,crud,"[('employee_id.user_id', '=', user.id)]"
+duty_change_employee,user: read and modify own duty change/swap request only,duty.change,base.group_user,r,"[('employee_id.user_id','=',user.id)]"

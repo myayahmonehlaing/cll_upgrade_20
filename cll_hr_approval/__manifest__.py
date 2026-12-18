@@ -25,6 +25,7 @@ Approval for CLL HR module customization for Leave, Approval Request and Duty Sw
         "views/attendance_request_views.xml",
         "views/hr_leave_views.xml",
         "views/hr_leave_type_views.xml",
+        "views/duty_change_views.xml",
 
 
     ],

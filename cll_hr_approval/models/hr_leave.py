@@ -217,3 +217,7 @@ class HrLeave(models.Model):
                     _("You cannot cancel this request because at least one approver has already approved it."))
             leave.do_reset_approval()
             leave.state = "cancel"
+
+    def action_back_to_approval(self):
+        self.do_reset_approval()
+        return super(HrLeave, self).action_back_to_approval()
