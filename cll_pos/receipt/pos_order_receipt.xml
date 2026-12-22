@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="pos_order_receipt" inherit_id="point_of_sale.pos_order_receipt">
+        <xpath expr="//t[@t-call='point_of_sale.pos_order_receipt_header']" position="replace">
+            <div style="width: 60%;">
+                <t t-call="point_of_sale.pos_order_receipt_header"/>
+            </div>
+        </xpath>
+        <xpath expr="//tr[contains(@name, 'subtotal')]" position="replace">
+           <table style="width: 60% !important; table-layout: fixed !important;">
+               <!-- Separator -->
+                 <tr>
+                    <td colspan="3" style="padding: 6px 0; width: 100%;">
+                        <div style="width: 100%; border-top: 2px dashed #000; box-sizing: border-box;">
+                        </div>
+                    </td>
+                </tr>
+                <tr name="subtotal" style="font-size: 12px !important; width: 100% !important;">
+                    <td style="text-align: left !important; white-space: nowrap !important;">
+                        <span t-out="extra_data['total_item_count']" style="margin-right: 8px;"/>
+                        <span>Total (Including Tax):</span>
+                    </td>
+                    <td colspan="2"
+                        style="text-align: right !important; white-space: nowrap !important;
+                               padding-right: 0 !important;">
+                        <t t-out="extra_data['prices']['total_amount']"/>
+                    </td>
+                </tr>
+                <!-- Net amount -->
+                <tr name="net_amount" style="font-size: 12px !important;">
+                    <td colspan="2" style="width: 70%; text-align: left;">
+                        Net Amount:
+                    </td>
+                    <td style="width: 30%; text-align: right; white-space: nowrap;">
+                        <t t-out="extra_data['prices']['total_amount']"/>
+                    </td>
+                </tr>
+               <!-- Separator -->
+                 <tr>
+                    <td colspan="3" style="padding: 6px 0; width: 100%;">
+                        <div style="width: 100%; border-top: 2px dashed #000; box-sizing: border-box;">
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </xpath>
+        <xpath expr="//table[.//t[@t-call='point_of_sale.pos_orderline_receipt']]" position="attributes">
+            <attribute name="style">width:60% !important; table-layout:fixed; margin:0 !important; padding:0 !important; border-spacing:0 !important;</attribute>
+        </xpath>
+        <xpath expr="//tr[td[@name='total']]" position="replace">
+        </xpath>
+        <xpath expr="//t[@name='taxes_foreach']" position="replace">
+        </xpath>
+        <xpath expr="//t[@name='payments']" position="replace">
+            <table style="width: 60% !important;
+                          table-layout: fixed !important;
+                          border-collapse: collapse !important;">
+
+                <tbody>
+                    <t t-foreach="payments" t-as="payment" name="payments">
+                        <tr class="payment-line"
+                            style="font-size: 12px !important;">
+                            <!-- Payment method: 70% -->
+                            <td style="width: 70% !important;
+                                       text-align: left !important;
+                                       white-space: nowrap !important;
+                                       padding: 2px 0 !important;">
+                                <span>Paid by: (</span>
+                                <t t-out="payment['payment_method_data']['name']"/>
+                                <span>)</span>
+                            </td>
+                            <!-- Payment amount: 30% -->
+                            <td style="width: 30% !important;
+                                       text-align: right !important;
+                                       white-space: nowrap !important;
+                                       padding: 2px 0 !important;">
+                                <t t-out="payment['amount']"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="padding: 6px 0; width: 100%;">
+                                <div style="width: 100%; border-top: 2px dashed #000; box-sizing: border-box;">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr style="font-size: 12px !important;">
+                            <td class="text-start w-70" name="change">Change:</td>
+                            <td class="text-end w-30 change-amount font-monospace" t-out="extra_data['change_amount'] or 0" />
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="padding: 6px 0; width: 100%;">
+                                <div style="width: 100%; border-top: 2px dashed #000; box-sizing: border-box;">
+                                </div>
+                            </td>
+                        </tr>
+
+
+                        <!-- Member Ship below the dashed separator -->
+                        <t t-if="extra_data.get('loyalties') and len(extra_data['loyalties']) > 0">
+                            <tr>
+                                <td colspan="2"
+                                    style="text-align: center !important;
+                                           font-size: 12px !important;
+                                           padding: 4px 0 !important;">
+                                    Member Ship
+                                </td>
+                            </tr>
+
+                            <tr t-foreach="extra_data['loyalties']"
+                                t-as="loyalty"
+                                class="loyalty"
+                                style="font-size: 12px !important;">
+                                <td style="text-align: left !important;
+                                           padding: 2px 0 !important;"
+                                    t-out="loyalty['name'] + ' ' + loyalty['type']"/>
+
+                                <td style="text-align: right !important;
+                                           padding: 2px 0 !important;"
+                                    t-out="loyalty['points']"/>
+                            </tr>
+                        </t>
+                        <tr t-if="partner" style="font-size: 12px !important;">
+                            <td class="text-start w-70" name="change">Customer</td>
+                            <td class="text-end w-30 change-amount font-monospace" t-out="partner.get('name')" />
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+        </xpath>
+        <xpath expr="//table[@name='total_item_count']" position="replace">
+        </xpath>
+        <xpath expr="//div[contains(@t-if, 'use_self_invoicing')]/table" position="replace">
+             <table style="width: 60% !important; text-align: center !important;">
+                <tbody>
+                    <tr>
+                        <td style="text-align: center !important;
+                                   font-size: 12px !important;
+                                   padding-top: 5px !important;">
+                            <span>
+                                Scan me to request an invoice for your purchase.
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr t-if="conditions['display_qr_code']">
+                        <td style="text-align: center !important;">
+                            <img class="invoice-qr-code"
+                                 t-att-src="image['invoice_qr_code']"/>
+                        </td>
+                    </tr>
+                </tbody>
+             </table>
+        </xpath>
+    </template>
+
+    <template id="pos_order_receipt_style_custom" inherit_id="point_of_sale.pos_order_receipt_style">
+        <xpath expr="//style" position="after">
+            <style>
+                @font-face {
+                    font-family: 'ReceiptOpenSans';
+                    src: url('/cll_pos/static/src/fonts/OpenSans-Regular.woff2') format('woff2');
+                    font-weight: normal;
+                }
+                @font-face {
+                    font-family: 'ReceiptOpenSans';
+                    src: url('/cll_pos/static/src/fonts/OpenSans-Bold.woff2') format('woff2');
+                    font-weight: bold;
+                }
+                #pos-receipt, #pos-receipt * {
+                    font-family: 'ReceiptOpenSans', Arial, sans-serif !important;
+                }
+            </style>
+        </xpath>
+    </template>
+
+    <template id="pos_order_receipt_header_custom" inherit_id="point_of_sale.pos_order_receipt_header">
+        <xpath expr="//div[@name='ticket_reference']" position="replace">
+            <div t-if="company.get('name')"
+                 style="text-align:center; font-size:12px !important;
+                        margin:0 !important; padding:1px 0 !important; line-height:1.2 !important;">
+                <span t-out="company.get('name')"/>
+            </div>
+            <div t-if="company.get('phone')"
+                 style="text-align:center; font-size:12px !important;
+                        margin:0 !important; padding:1px 0 !important; line-height:1.2 !important;">
+                <span>Phone: </span><span t-out="company.get('phone')"/>
+            </div>
+            <div t-if="company.get('vat')"
+                 style="text-align:center; font-size:12px !important;
+                 margin:0 !important; padding:1px 0 !important; line-height:1.2 !important;">
+                <span>Taxpayer ID No: </span><span t-out="company.get('vat')"/>
+            </div>
+        </xpath>
+        <xpath expr="//span[contains(@t-out, 'formated_date_order')]" position="replace">
+        </xpath>
+        <xpath expr="//div[@name='cashier_name']" position="replace" />
+        <xpath expr="//div[@name='partner_info']" position="replace" />
+        <xpath expr="//div[@name='tracking-number']" position="replace" />
+        <xpath expr="//div[@name='header']" position="replace" />
+        <xpath expr="//div[@name='pro_forma_receipt']" position="replace" />
+        <xpath expr="//div[contains(@t-out, 'receipt_header')]" position="attributes">
+             <attribute name="style">font-size: 12px !important; line-height:1.2 !important;</attribute>
+        </xpath>
+        <xpath expr="//div[contains(@t-out, 'receipt_header')]" position="after">
+            <div class="receipt-info"  style="display:flex; justify-content:space-between; gap:4px; font-size:12px !important;">
+                <div class="receipt-left"
+                     style="flex:1; line-height:1.7 !important;">
+                    <div class="row-2">
+                        <span>Slip No :</span>
+                        <span t-out="order['pos_reference']"/>
+                    </div>
+
+                    <div class="row-2">
+                        <span>Counter :</span>
+                        <span t-out="config['display_name']"/>
+                    </div>
+
+                    <div class="row-2">
+                        <span>Cashier ID :</span>
+                        <span t-out="order['cashier']"/>
+                    </div>
+                </div>
+                <div class="receipt-right"
+                     style="flex:1; text-align:right; line-height:1.7 !important;">
+                    <div class="row-2">
+                        <span>Time :</span>
+                        <span t-out="order['date_order']?.split(' ')[1] || ''"/>
+                    </div>
+
+                    <div class="row-2">
+                        <span>Date :</span>
+                        <span t-out="order['date_order']?.split(' ')[0] || ''"/>
+                    </div>
+                </div>
+            </div>
+            <div t-if="extra_data.get('isSentOnce')" class="text-center"
+                 style="font-weight: 900; font-size: 20px;">
+                ##REPRINT##
+            </div>
+            <div style="width: 100%; border-top: 2px dashed #000; box-sizing: border-box;">
+            </div>
+        </xpath>
+    </template>
+
+    <template id="pos_orderline_receipt_custom" inherit_id="point_of_sale.pos_orderline_receipt">
+        <xpath expr="//tr[contains(@t-if, 'combo_parent_id')]" position="replace">
+            <td class="text-start w-10 top"
+                style="width: 10% !important; text-align: left !important; padding: 1px 0 !important; line-height: 1.2 !important; vertical-align: top;">
+                <span style="font-size:12px !important;"><t t-out="line['qty']" /></span>
+            </td>
+            <td class="text-start w-40 top"
+                style="width: 15% !important; text-align: left !important; padding: 1px 0 !important; line-height: 1.2 !important; vertical-align: top;">
+                <t t-if="line.get('custom_uom_id')">
+                    <span name="product-uom" style="font-size: 12px !important;" t-out="line['custom_uom_id']"/>
+                </t>
+                <t t-else="">
+                    <span name="product-uom" style="font-size: 12px !important;" t-out="line['product_uom_name']"/>
+                </t>
+            </td>
+            <td class="text-start w-40 top"
+                style="width: 35% !important; text-align: left !important; padding: 1px 0 !important; line-height: 1.2 !important; vertical-align: top;">
+                <span name="product-name" style="font-size: 12px !important;" t-out="line['product_data']['display_name']"/>
+            </td>
+            <td class="text-start w-40 top"
+                style="width: 20% !important; text-align: right !important; padding: 1px 0 !important; line-height: 1.2 !important; vertical-align: top;">
+                <span name="product-unit-price"  style="font-size: 12px !important;" t-out="line['unit_price']"/>
+            </td>
+            <td class="text-start w-40 top"
+                style="width: 20% !important; text-align: right !important; padding: 1px 0 !important; line-height: 1.2 !important; vertical-align: top;">
+                <span name="price_subtotal_incl" style="font-size: 12px !important;" t-out="line['price_subtotal_incl']"/>
+            </td>
+            <tr t-if="line.get('customer_note')" style="font-size:11px !important;">
+                <td colspan="2"/>
+                <td colspan="3" style="text-align:left; white-space:pre-line;">
+                    <strong>Note: </strong><span t-out="line['customer_note']"/>
+                </td>
+            </tr>
+        </xpath>
+        <xpath expr="//tr[@name='combo-child-line']" position="replace"></xpath>
+     </template>
+
+    <template id="pos_order_receipt_footer_custom" inherit_id="point_of_sale.pos_order_receipt_footer">
+        <xpath expr="//div[contains(@class, 'text-center') and contains(@class, 'mt-3') and contains(@class, 'w-100')]"
+           position="replace">
+            <div style="width: 60% !important;">
+                <div t-if="config['receipt_footer']"
+                     style="text-align: center !important;
+                            font-size: 12px !important;
+                            font-weight: bold !important;"
+                     t-out="config['receipt_footer']" />
+            </div>
+        </xpath>
+    </template>
+
+    <template id="remove_loyalty_and_coupons" inherit_id="pos_loyalty.pos_order_receipt">
+         <xpath expr="//table[@t-if=&quot;extra_data.get('loyalties')&quot;]"
+               position="replace">
+        </xpath>
+
+        <!-- Remove the coupon table -->
+        <xpath expr="//table[@t-if=&quot;extra_data.get('new_coupons')&quot;]"
+               position="replace">
+        </xpath>
+    </template>
+
+</odoo>

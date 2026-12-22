@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record model="ir.ui.view" id="custom_bi_pos_product_cost_price_form_view">
+        <field name="name">res.config.setting.form.product.cost.price.view</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_pricing_section']" position="inside">
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_left_pane">
+                        <field name="pos_product_multi_uom"/>
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="pos_product_multi_uom" string="Product Multi UOM"/>
+                        <div class="text-muted">
+                            Show Product Multi UOM On POS Screen.
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_inherit_form" model="ir.ui.view">
+        <field name="name">product.product.pack</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_tag_ids']" position="after">
+                <field name="point_of_sale_uom" string="Point of sale Uom"/>
+            </xpath>
+            <xpath expr="//page[@name='pos']/group/group[@name='pos']" position="inside">
+                <div invisible = 'point_of_sale_uom == False'> </div>
+                <div class="g-col-sm-2"  invisible = 'point_of_sale_uom == False'>
+                    <div class="o_group row align-items-start">
+                        <field name="product_uom_ids" colspan="4" nolabel="1">
+                            <list string="Point Of Sale UOM" editable="bottom" >
+                                <field name="custom_id" column_invisible="True"/>
+                                <field name="custom_id"/>
+                                <field name="unit_of_measure_id"/>
+                                <field name="sale_price"/>
+                            </list>
+                        </field>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="report_pos_order_view_pivot_uom" model="ir.ui.view">
+        <field name="name">report.pos.order.view.tree.inherit.multi.uom</field>
+        <field name="model">report.pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_report_pos_order_pivot"/>
+        <field name="arch" type="xml">
+            <field name="product_qty" position="after">
+                <field name="second_uom_id" string="Second Uom" type="row"/>
+            </field>
+        </field>
+    </record>
+</odoo>

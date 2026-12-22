@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="bi_pos_multi_uom.MultiUOMPopup">
+        <Dialog title="this.props.title">
+            <div class="modal-header">
+            </div>
+
+            <div class="modal-body">
+                <div class="selection btn-group-vertical justify-content-start w-100 p-3 overflow-y-auto">
+<!--                    <t t-log="this.props.list"/>-->
+                    <t t-foreach="this.props.list" t-as="item" t-key="item_index">
+                        <div class="selection-item d-flex align-items-center justify-content-between btn btn-lg btn-outline-secondary w-100 p-3 text-start" t-on-click="() => this.selectItem(item.id, item.sale_price, item.label, item.selected_orderline)">
+                            <t t-out="item.symbol"/>
+                            <t t-out="item.sale_price"/>
+                            /<t t-out="item.label"/>
+                            <br/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <t t-set-slot="footer">
+                <button class="btn btn-secondary btn-lg lh-lg o-default-button" t-on-click="this.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

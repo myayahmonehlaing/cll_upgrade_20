@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<templates id="pos_line_division_template" inherit_id="point_of_sale.template" xml:space="preserve">
+
+	<t t-name="bi_pos_multi_uom.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension" owl="1">
+        <xpath expr="//ul[hasclass('info-list')]/li[hasclass('price-per-unit')]" position="replace">
+             <li class="price-per-unit" t-if="this.lineScreenValues.displayPriceUnit">
+                <t t-out="this.line.currencyDisplayPriceUnit"/>
+                /
+                <t t-if="this.line.custom_uom_id" t-out="this.line.custom_uom_id"/>
+                <t t-else="" t-out="this.line.product_id?.uom_id?.name"/>
+            </li>
+        </xpath>
+    </t>
+</templates>
