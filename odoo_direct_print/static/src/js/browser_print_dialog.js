@@ -79,7 +79,9 @@ registry.category("ir.actions.report handlers").add("open_print_dialog_handler",
     if (action.report_type === "qweb-pdf") {
         // check the state of wkhtmltopdf before proceeding
         if (!wkhtmltopdfStateProm) {
-            wkhtmltopdfStateProm = rpc("/report/check_wkhtmltopdf");
+            wkhtmltopdfStateProm = rpc("/report/get_pdf_engine_state", {
+                engine_name: "wkhtmltopdf",
+            });
         }
         const state = await wkhtmltopdfStateProm;
         // display a notification according to wkhtmltopdf's state

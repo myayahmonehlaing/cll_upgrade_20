@@ -1,7 +1,7 @@
 from odoo import api, fields, models, tools, SUPERUSER_ID, _, Command
 
 
-class Users(models.Model):
+class ResUsers(models.Model):
     """ User class. A res.users record models an OpenERP user and is different
         from an employee.
 

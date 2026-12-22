@@ -20,9 +20,9 @@
     ],
     "assets": {
         "web.assets_backend": [
-            "/odoo_direct_print/static/lib/print.min.js",
-            "/odoo_direct_print/static/lib/print.min.css",
-            "/odoo_direct_print/static/src/js/browser_print_dialog.js",
+            "odoo_direct_print/static/src/lib/print_min.js",
+            "odoo_direct_print/static/src/lib/print_min.css",
+            "odoo_direct_print/static/src/js/browser_print_dialog.js",
         ],
         "web.assets_qweb": [],
     },

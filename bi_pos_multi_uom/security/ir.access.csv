@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_product_template_uom_line,Product Template UOM Line,product.template.uom.line,base.group_user,crud,
